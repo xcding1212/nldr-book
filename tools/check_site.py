@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import zipfile
 
+from version_assets import version_asset_urls
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
@@ -29,6 +31,7 @@ class Page(HTMLParser):
 
 
 def check():
+    assert not version_asset_urls(DOCS, write=False), "Stale stylesheet or script version in page URLs"
     page = Page()
     html = (DOCS / "index.html").read_text(encoding="utf-8")
     page.feed(html)

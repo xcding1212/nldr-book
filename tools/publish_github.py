@@ -8,6 +8,8 @@ import subprocess
 import time
 from urllib import error, request
 
+from version_assets import version_asset_urls
+
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "xcding1212"
 NAME = "nldr-book"
@@ -51,6 +53,7 @@ def api(token, method, path, body=None, *, missing_ok=False):
 
 
 def publish():
+    version_asset_urls(ROOT / "docs")
     token = get_credential()
     user = api(token, "GET", "/user")
     if user["login"].lower() != OWNER:
