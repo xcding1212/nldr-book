@@ -1,0 +1,12 @@
+{
+  "figure": "1.2",
+  "observations": 2700,
+  "coordinate_source": "Original vector figure; converted back to data units using its printed axis ticks.",
+  "source_pdf": "manu/figures/intro_single_cell_embedding.pdf",
+  "source_pdf_sha256": "9e1ca32ace0f19c281fb3e102130cae627f7fab842f662b40889cb524f1a5c48",
+  "matrix_sha256": "7d92358b9d29128a225c50f2a662d6ccca9c71bc665e0af82692ed1361eb94e4",
+  "maximum_roundtrip_error_pdf_points": 2.842170943040401e-14,
+  "cell_correspondence_verified_from_pca": true,
+  "recompute_available": true,
+  "note": "Archived coordinates preserve the reviewed display; numerical refits can differ slightly across environments."
+}

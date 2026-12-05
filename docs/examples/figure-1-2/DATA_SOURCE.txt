@@ -1,0 +1,28 @@
+Figure 1.2 data attribution
+
+Source: 10x Genomics, "3k PBMCs from a Healthy Donor", Cell Ranger 1.1.0,
+published May 26, 2016; 2,700 detected cells.
+https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0
+
+Original filtered matrix:
+https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz
+
+The source dataset is provided by 10x Genomics under Creative Commons
+Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Associated technology paper:
+Zheng, G. X. Y., et al. (2017). Massively parallel digital transcriptional
+profiling of single cells. Nature Communications 8, 14049.
+https://doi.org/10.1038/ncomms14049
+
+Derived files supplied here: two PCA display coordinates, two t-SNE display
+coordinates, and unsupervised cluster assignments for each observation.
+The source data were normalized, log-transformed, and reduced to 30 PCs before
+clustering and t-SNE. Archived plotting coordinates were recovered from the
+original vector artwork to preserve the reviewed display, with finite PDF
+precision. These are not raw count measurements or annotated cell types.
+Provenance and source hashes are in data/intro_embedding_coordinates.json.
+
+10x Genomics does not endorse this book or its analyses. The dataset license
+does not assign a license to the author's software or book manuscript.

@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed example currently available: Figure 1.1.
+- Reviewed examples currently available: Figures 1.1 and 1.2.
 
 ## Website
 
@@ -38,5 +38,28 @@ Do not commit restricted datasets, credentials, unpublished manuscript files,
 publisher correspondence, or machine-specific environment folders.
 
 The software license is not yet specified. No third-party dataset is
-redistributed with the current example. Rights to book text and published
-artwork are separate from this companion repository.
+redistributed as raw counts. Figure 1.2 includes derived coordinates and
+cluster assignments from the CC BY 4.0 10x Genomics PBMC 3K dataset; see its
+DATA_SOURCE.txt for attribution and transformations. Rights to book text and
+published artwork are separate from this companion repository.
+
+## Reproduce Figure 1.2
+
+Download its complete example or open `docs/examples/figure-1-2/`. In that folder:
+
+```sh
+python -m pip install -r requirements.txt
+python figure_1_2.py --rgb --output-dir outputs
+```
+
+Archived coordinates reproduce the reviewed figure without a raw-data download.
+The notebook calls the same script. Add `--recompute` to fit the documented
+pipeline to the original counts; small numerical differences can affect t-SNE.
+
+## Update the Figure 1.2 Download
+
+From this repository, run `python tools/prepare_figure_1_2.py --figure-dir PATH
+--preview IMAGE`, pointing to the finalized author folder and its approved PNG.
+Then run `python tools/version_assets.py` and `python tools/check_site.py`.
+The packager includes only code, notebook, requirements, attribution, and the
+two archived data files. Do not add raw counts or manuscript sources.

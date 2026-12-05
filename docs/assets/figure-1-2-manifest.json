@@ -1,0 +1,15 @@
+{
+  "figure": "1.2",
+  "observations": 2700,
+  "raw_counts_included": false,
+  "files": {
+    "examples/figure-1-2/figure_1_2.py": "dbb7ea408c2d4ca44650dc2b39e41cc2e509479eb0b02f3ea10d8f7bb150c1a0",
+    "examples/figure-1-2/figure_1_2.ipynb": "ea6610b219d94f5da833537e891d23c091a79f46f69f744fb4d6ceb402c45085",
+    "examples/figure-1-2/requirements.txt": "168ec6bddeecc4ebed0bc18e6b99bae3be3c3921b5ad199fc89d5e6897b1999a",
+    "examples/figure-1-2/README.txt": "837499c53683828bb464a3d20bc0a97a55b607017887396b920204f559e9d8bc",
+    "examples/figure-1-2/DATA_SOURCE.txt": "02ec8c350236e69e12bbc9cb178ba53cb00abac79f3322e1f44c5e94c6e33522",
+    "examples/figure-1-2/data/intro_embedding_coordinates.npz": "0b4d24ebb36f0870c2b8e9e31405731247c3539ee40531872e11a1d6891e83e7",
+    "examples/figure-1-2/data/intro_embedding_coordinates.json": "e20efbae1a8ab228df3110e6cf86f1c7169310d6acd7ed7be501e198f193d7ec",
+    "assets/figure-1-2.png": "f5d7486e47590712332d6af804b8a2e3d44837559454647fdc9ab9f50ec93a5a"
+  }
+}
