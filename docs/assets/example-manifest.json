@@ -1,0 +1,10 @@
+{
+  "figure": "1.1",
+  "seed": 7,
+  "observations": 2400,
+  "files": {
+    "examples/figure-1-1/figure_1_1.py": "6c2a2876020ed3260a0b541f256ac607c61dec09d4fb476f57b4291c6652936a",
+    "examples/figure-1-1/figure_1_1.ipynb": "a43d45d1fd167c7d0024e4205f0265d66dbe8e9c3e7264adef3873e8f3dd85f6",
+    "assets/figure-1-1.png": "6ad7bf664521f1b404fbbc83248440be20ddc73878984dc166c940e13aadf272"
+  }
+}
