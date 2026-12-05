@@ -1,0 +1,34 @@
+Figure 1.3: Simulation and coordinate provenance
+
+The sample is simulated locally; there is no external dataset to download.
+The 650 observations use NumPy default_rng with seed 18. Draw t uniformly
+on [1.5*pi, 4.5*pi) and height uniformly on [-9, 9), then set
+  X = (t*cos(t), height, t*sin(t)).
+The color of an observation encodes t consistently across all six panels.
+
+The included archive contains ambient observations, the color parameter,
+six two-dimensional display configurations, method names, and descriptions.
+The original vector artwork was calibrated using its printed numerical
+ticks to retain the reviewed display during formatting changes. The adjacent
+JSON records the source-artwork SHA-256 and reconstruction precision.
+These are display coordinates, not freshly computed algorithm output.
+
+Original refitting pipeline (--recompute):
+- MDS: metric stress minimization on Euclidean dissimilarities, two output
+  dimensions, one initialization, 300 maximum iterations, random_state=7.
+  This panel is sklearn.manifold.MDS, not a classical double-centering fit.
+- Isomap: 12 neighbors, two output dimensions.
+- Standard LLE: 12 neighbors, two output dimensions, random_state=7.
+- Laplacian eigenmaps: sklearn SpectralEmbedding, nearest-neighbor affinity,
+  12 neighbors, two output dimensions, random_state=7.
+- Diffusion maps: union-symmetrized Gaussian 12-nearest-neighbor weights,
+  scale equal to the median nonself neighbor distance, symmetric degree
+  normalization, first two nontrivial eigenvectors divided by sqrt(degree)
+  and multiplied by their eigenvalues (diffusion time 1).
+- t-SNE: two output dimensions, perplexity 35, PCA initialization,
+  automatic learning rate, 1,000 maximum iterations, random_state=7.
+
+Other estimator options retain the defaults of the pinned scikit-learn
+version. This illustrative setup is not a benchmark claiming optimal tuning
+for every method. No private manuscript or original book PDF is distributed
+in the public example.

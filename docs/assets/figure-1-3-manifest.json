@@ -1,0 +1,17 @@
+{
+  "figure": "1.3",
+  "observations": 650,
+  "data_seed": 18,
+  "data_source": "locally simulated Swiss roll",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-1-3/figure_1_3.py": "207e3308182d5e2e982d8ab3657b95bf1be669c686f48b70d138acb14be49c9d",
+    "examples/figure-1-3/figure_1_3.ipynb": "c77219e5015af075438a662b5665349cd8aad57e7f05d63ceac3f0120ebf3483",
+    "examples/figure-1-3/requirements.txt": "168ec6bddeecc4ebed0bc18e6b99bae3be3c3921b5ad199fc89d5e6897b1999a",
+    "examples/figure-1-3/README.txt": "70cff048288c87e1b7c119faac5c96ac9e5fc8d746a463202795a9c0b9aa4c53",
+    "examples/figure-1-3/DATA_SOURCE.txt": "deb9c12815a6635e6d0ac6ea99f49347967baa68f6781f2eac9a258f3ca47793",
+    "examples/figure-1-3/data/reviewed_coordinates.npz": "0ce07dbeaa8db30ac81a6c4ccf621b580aacb52a1554a1233fb54df4cfa0fe56",
+    "examples/figure-1-3/data/reviewed_coordinates.json": "7959e3b3064c0b5fb1ae02776ba2b54d8053969530c8ff7148c2e80c06e2c92f",
+    "assets/figure-1-3.png": "30c695e4f69f1826c677c9837009329cf738eb4f57f5ce9985ae354937ea4069"
+  }
+}

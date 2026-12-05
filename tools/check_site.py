@@ -70,6 +70,8 @@ def check():
         "figure-1-1": ("figure_1_1", {"figure_1_1.py", "figure_1_1.ipynb", "requirements.txt", "README.txt"}),
         "figure-1-2": ("figure_1_2", {"figure_1_2.py", "figure_1_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                    "data/intro_embedding_coordinates.npz", "data/intro_embedding_coordinates.json"}),
+        "figure-1-3": ("figure_1_3", {"figure_1_3.py", "figure_1_3.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                   "data/reviewed_coordinates.npz", "data/reviewed_coordinates.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids
@@ -81,14 +83,15 @@ def check():
             assert set(archive.namelist()) == expected
             for name in archive.namelist():
                 assert archive.read(name) == (DOCS / "examples" / folder / name).read_bytes()
-    manifest = json.loads((DOCS / "assets/figure-1-2-manifest.json").read_text(encoding="utf-8"))
-    for name, digest in manifest["files"].items():
-        assert sha256((DOCS / name).read_bytes()).hexdigest() == digest, name
+    for slug in ("figure-1-2", "figure-1-3"):
+        manifest = json.loads((DOCS / "assets" / (slug + "-manifest.json")).read_text(encoding="utf-8"))
+        for name, digest in manifest["files"].items():
+            assert sha256((DOCS / name).read_bytes()).hexdigest() == digest, name
     assert not list((DOCS / "examples").rglob("matrix.mtx*")), "Do not bundle raw counts"
     assert not list(ROOT.rglob("*.tex"))
     assert not list(ROOT.rglob("*.pdf")), "Book PDFs must not be published"
     count = sum(len(item.links) for item in pages.values())
-    print(f"PASS: {len(pages)} pages and {count} links/assets checked; one homepage illustration; existing downloads and both notebooks validated.")
+    print(f"PASS: {len(pages)} pages and {count} links/assets checked; one homepage illustration; all {len(examples)} example packages validated.")
 
 
 if __name__ == "__main__":

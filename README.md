@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1 and 1.2.
+- Reviewed examples currently available: Figures 1.1, 1.2, and 1.3.
 
 ## Website
 
@@ -47,6 +47,15 @@ python figure_1_1.py --rgb --output-dir outputs
 The notebook uses the same implementation. All observations are generated
 locally with seed 7; no dataset download is required. The third panel shows
 known generating coordinates, not an estimated nonlinear embedding.
+
+## Reproduce Figure 1.3
+
+Download the complete example or open `docs/examples/figure-1-3/`. Install its
+requirements, then run `python figure_1_3.py --rgb --output-dir outputs`.
+The notebook uses the same implementation and included reviewed coordinates.
+Use `--recompute` to regenerate the Swiss-roll sample and refit all six
+methods with the original settings. No external dataset is required.
+The display illustrates different objectives, not a universal method ranking.
 
 ## Updates
 

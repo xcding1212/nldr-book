@@ -45,6 +45,13 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_figures([self.figures[0], deepcopy(self.figures[0])])
 
+    def test_simulation_refit_does_not_claim_to_download_counts(self):
+        figure = next(item for item in self.figures if item["number"] == "1.3")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("No dataset download is required", html)
+        self.assertNotIn("downloads the original counts", html)
+        self.assertIn("figure_1_3.py --recompute --rgb", html)
+
     def test_unsafe_image_path_is_rejected(self):
         figure = deepcopy(self.figures[0])
         figure["image"] = "../../bookpub/main.pdf"
