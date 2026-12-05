@@ -16,6 +16,24 @@ external font requests, runtime dependencies, or private manuscript files.
 Preview from this repository using `python -m http.server 8000 --directory docs`.
 Check files and links using `python tools/check_site.py`.
 
+The homepage is a compact chapter directory with one representative illustration.
+Each figure opens a separate page under `docs/figures/`; full figure images do
+not load on the homepage. Existing download URLs and homepage figure anchors
+remain valid.
+
+## Add a Figure to the Directory
+
+After packaging a reviewed example, add its metadata to `docs/data/figures.json`.
+Run `python tools/build_catalog.py`, `python tools/version_assets.py`, and
+`python tools/check_site.py`. The chapter groups, search fields, and individual
+pages are generated from that registry; do not hand-edit generated figure pages.
+The homepage content outside its catalog markers is preserved.
+
+Run the regression checks with `python -m unittest discover -s tools -p
+"test_*.py"` and `node --test tools/test_catalog_search.cjs`. They include a
+100-figure catalog check. Publishing also rebuilds the directory and refreshes
+CSS/JavaScript version URLs on all figure pages.
+
 ## Reproduce Figure 1.1
 
 Download the complete example from the website, or open

@@ -1,4 +1,11 @@
 "use strict";
+function figureMatches(text, query) {
+  const normalize = (value) => value.toLowerCase().replace(/[-_]/g, "");
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const haystack = normalize(text);
+  return terms.every((term) => haystack.includes(term));
+}
+
 document.documentElement.classList.add("js-ready");
 
 const menu = document.querySelector(".menu-toggle");
@@ -50,4 +57,61 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     }
     window.setTimeout(() => { button.textContent = "Copy"; }, 2500);
   });
+}
+
+const catalog = document.querySelector("[data-figure-catalog]");
+if (catalog) {
+  const search = catalog.querySelector("[data-figure-search]");
+  const chapter = catalog.querySelector("[data-chapter-filter]");
+  const groups = [...catalog.querySelectorAll("[data-chapter-group]")];
+  const initialOpen = new Map(groups.map((group) => [group, group.open]));
+  const total = catalog.querySelectorAll("[data-figure-row]").length;
+  const count = catalog.querySelector("[data-catalog-count]");
+  const empty = catalog.querySelector("[data-catalog-empty]");
+
+  function filterFigures() {
+    let visible = 0;
+    const filtering = Boolean(search.value.trim() || chapter.value);
+    for (const group of groups) {
+      let matches = 0;
+      const rows = [...group.querySelectorAll("[data-figure-row]")];
+      for (const row of rows) {
+        const chapterMatches = !chapter.value || group.dataset.chapter === chapter.value;
+        row.hidden = !chapterMatches || !figureMatches(row.dataset.search, search.value);
+        if (!row.hidden) matches += 1;
+      }
+      visible += matches;
+      group.hidden = matches === 0;
+      group.open = filtering ? matches > 0 : initialOpen.get(group);
+      group.querySelector("[data-chapter-count]").textContent = `${matches} ${matches === 1 ? "figure" : "figures"}`;
+    }
+    count.textContent = `${visible} of ${total} reviewed ${total === 1 ? "figure" : "figures"}`;
+    empty.hidden = visible !== 0;
+  }
+
+  function clearFilters() {
+    search.value = "";
+    chapter.value = "";
+    filterFigures();
+  }
+
+  function revealFigureHash() {
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+    const row = document.getElementById(id);
+    if (row && catalog.contains(row) && row.matches("[data-figure-row]")) {
+      clearFilters();
+      row.closest("[data-chapter-group]").open = true;
+      window.requestAnimationFrame(() => row.scrollIntoView({ block: "nearest" }));
+    }
+  }
+
+  catalog.querySelector("[data-catalog-controls]").hidden = false;
+  search.addEventListener("input", filterFigures);
+  search.addEventListener("search", filterFigures);
+  chapter.addEventListener("change", filterFigures);
+  catalog.querySelector("[data-catalog-reset]").addEventListener("click", clearFilters);
+  window.addEventListener("hashchange", revealFigureHash);
+  filterFigures();
+  revealFigureHash();
 }

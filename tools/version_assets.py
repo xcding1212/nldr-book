@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+import os
 from pathlib import Path
 import re
 
@@ -14,19 +15,24 @@ def asset_version(path):
 
 
 def version_asset_urls(directory=DOCS, *, write=True):
-    index = directory / "index.html"
-    original = index.read_text(encoding="utf-8")
-    html = original
-    for asset in ASSETS:
-        version = asset_version(directory / asset)
-        pattern = r'((?:href|src)=")' + re.escape(asset) + r'(?:\?[^"\s]*)?(\")'
-        html, count = re.subn(pattern, lambda match: f'{match[1]}{asset}?v={version}{match[2]}', html)
-        if count != 1:
-            raise ValueError(f"Expected one reference to {asset}; found {count}.")
-    changed = html != original
-    if changed and write:
-        index.write_text(html, encoding="utf-8", newline="\n")
-    return changed
+    pages = [directory / "index.html", *sorted((directory / "figures").glob("*.html"))]
+    updates = {}
+    for page in pages:
+        original = page.read_text(encoding="utf-8")
+        html = original
+        for asset in ASSETS:
+            relative = os.path.relpath(directory / asset, page.parent).replace("\\", "/")
+            version = asset_version(directory / asset)
+            pattern = r'((?:href|src)=")' + re.escape(relative) + r'(?:\?[^"\s]*)?(\")'
+            html, count = re.subn(pattern, lambda match: f'{match[1]}{relative}?v={version}{match[2]}', html)
+            if count != 1:
+                raise ValueError(f"Expected one reference to {asset} in {page.name}; found {count}.")
+        if html != original:
+            updates[page] = html
+    if write:
+        for page, html in updates.items():
+            page.write_text(html, encoding="utf-8", newline="\n")
+    return bool(updates)
 
 
 if __name__ == "__main__":

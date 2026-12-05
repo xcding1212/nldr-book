@@ -8,6 +8,7 @@ from urllib.parse import unquote, urlsplit
 import zipfile
 
 from version_assets import version_asset_urls
+from build_catalog import build_catalog, load_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -18,6 +19,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -29,9 +31,11 @@ class Page(HTMLParser):
                 self.links.append(attrs[attribute])
         if tag == "img":
             assert attrs.get("alt"), "An image lacks alternative text"
+            self.images.append(attrs.get("src"))
 
 
 def check():
+    build_catalog(DOCS, check=True)
     assert not version_asset_urls(DOCS, write=False), "Stale stylesheet or script version in page URLs"
     page = Page()
     html = (DOCS / "index.html").read_text(encoding="utf-8")
@@ -39,16 +43,29 @@ def check():
     assert html.index('class="byline"') < html.index('class="code-credit"') < html.index('class="hero-description"')
     assert 'aria-labelledby="code-credit-heading"' in html
     assert "Code Review and Testing" in html and "<strong>Liyi Ding</strong>" in html
-    for link in page.links:
-        parsed = urlsplit(link)
-        if parsed.scheme or parsed.netloc:
-            continue
-        if parsed.path:
-            target = (DOCS / unquote(parsed.path)).resolve()
-            assert target.is_relative_to(DOCS), "Link leaves site: " + link
+    assert page.images == ["assets/swiss-roll.svg"], "Keep just one illustration on the homepage"
+    assert 'data-figure-catalog' in html and 'data-figure-search' in html
+    pages = {(DOCS / "index.html").resolve(): page}
+    figures = load_figures(DOCS)
+    for figure in figures:
+        path = (DOCS / "figures" / (figure["slug"] + ".html")).resolve()
+        detail = Page()
+        detail.feed(path.read_text(encoding="utf-8"))
+        assert detail.images == ["../" + figure["image"]]
+        assert figure["slug"] in page.ids, "Keep existing figure anchors"
+        assert f'figures/{figure["slug"]}.html' in page.links
+        assert f'../downloads/{figure["slug"]}.zip' in detail.links
+        pages[path] = detail
+    for origin, parsed_page in pages.items():
+        for link in parsed_page.links:
+            parsed = urlsplit(link)
+            if parsed.scheme or parsed.netloc:
+                continue
+            target = (origin.parent / unquote(parsed.path)).resolve() if parsed.path else origin
+            assert target.is_relative_to(DOCS.resolve()), "Link leaves site: " + link
             assert target.is_file(), "Missing linked file: " + link
-        elif parsed.fragment:
-            assert parsed.fragment in page.ids, "Missing section: " + link
+            if parsed.fragment:
+                assert target in pages and unquote(parsed.fragment) in pages[target].ids, "Missing section: " + link
     examples = {
         "figure-1-1": ("figure_1_1", {"figure_1_1.py", "figure_1_1.ipynb", "requirements.txt", "README.txt"}),
         "figure-1-2": ("figure_1_2", {"figure_1_2.py", "figure_1_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
@@ -70,7 +87,8 @@ def check():
     assert not list((DOCS / "examples").rglob("matrix.mtx*")), "Do not bundle raw counts"
     assert not list(ROOT.rglob("*.tex"))
     assert not list(ROOT.rglob("*.pdf")), "Book PDFs must not be published"
-    print(f"PASS: {len(page.links)} links/assets checked; both notebooks, ZIPs, and the Figure 1.2 manifest validated; no manuscript files.")
+    count = sum(len(item.links) for item in pages.values())
+    print(f"PASS: {len(pages)} pages and {count} links/assets checked; one homepage illustration; existing downloads and both notebooks validated.")
 
 
 if __name__ == "__main__":

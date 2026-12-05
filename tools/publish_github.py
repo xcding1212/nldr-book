@@ -9,6 +9,7 @@ import time
 from urllib import error, request
 
 from version_assets import version_asset_urls
+from build_catalog import build_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "xcding1212"
@@ -53,6 +54,7 @@ def api(token, method, path, body=None, *, missing_ok=False):
 
 
 def publish():
+    build_catalog(ROOT / "docs")
     version_asset_urls(ROOT / "docs")
     token = get_credential()
     user = api(token, "GET", "/user")
@@ -113,7 +115,7 @@ def publish():
             try:
                 with request.urlopen(request.Request(url, headers={"User-Agent": "nldr-book-companion-setup"}), timeout=25) as response:
                     html = response.read().decode()
-                    if "From page to experiment." in html and "figure-1-1.zip" in html:
+                    if "data-figure-catalog" in html and "figures/figure-1-1.html" in html:
                         state["live_verified"] = True
                         state_file.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
                         print(json.dumps(state, indent=2), flush=True)

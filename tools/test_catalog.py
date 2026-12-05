@@ -1,0 +1,65 @@
+"""Check that the figure collection scales without a homepage image gallery."""
+
+from copy import deepcopy
+import unittest
+
+from build_catalog import DOCS, build_catalog, load_figures, render_catalog, render_figure, validate_figures
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.figures = load_figures()
+
+    def test_catalog_keeps_old_anchors_and_links_to_dedicated_pages(self):
+        html = render_catalog(self.figures)
+        self.assertNotIn("<img", html)
+        for figure in self.figures:
+            self.assertIn(f'id="{figure["slug"]}"', html)
+            self.assertIn(f'href="figures/{figure["slug"]}.html"', html)
+            self.assertIn(f'aria-label="View Figure {figure["number"]}"', html)
+
+    def test_one_hundred_figures_still_have_no_embedded_images(self):
+        figures = []
+        for chapter in range(1, 11):
+            for number in range(1, 11):
+                item = deepcopy(self.figures[0])
+                item.update(chapter=chapter, chapter_title=f"Test chapter {chapter}",
+                            number=f"{chapter}.{number}", slug=f"figure-{chapter}-{number}")
+                figures.append(item)
+        html = render_catalog(figures)
+        self.assertEqual(html.count("data-figure-row "), 100)
+        self.assertEqual(html.count("data-chapter-group "), 10)
+        self.assertNotIn("<img", html)
+        self.assertLess(len(html), 100_000)
+
+    def test_detail_page_has_figure_downloads_and_home_links(self):
+        for figure in self.figures:
+            html = render_figure(figure, '<header><a href="#code">Catalog</a></header>', '<footer>Book companion</footer>')
+            self.assertIn(f'src="../{figure["image"]}"', html)
+            self.assertIn(f'../downloads/{figure["slug"]}.zip', html)
+            self.assertIn('../index.html#code', html)
+            self.assertIn(figure["stem"] + '.py --rgb --output-dir outputs', html)
+            self.assertEqual(html.count('<img '), 1)
+
+    def test_duplicate_slugs_are_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_figures([self.figures[0], deepcopy(self.figures[0])])
+
+    def test_unsafe_image_path_is_rejected(self):
+        figure = deepcopy(self.figures[0])
+        figure["image"] = "../../bookpub/main.pdf"
+        with self.assertRaises(ValueError):
+            validate_figures([figure])
+
+    def test_text_is_escaped(self):
+        figure = deepcopy(self.figures[0])
+        figure["title"] = '<script>alert("test")</script>'
+        self.assertNotIn('<script>alert', render_catalog([figure]))
+        self.assertIn('&lt;script&gt;', render_catalog([figure]))
+
+    def test_generated_pages_are_current(self):
+        self.assertEqual(len(build_catalog(DOCS, check=True)), len(self.figures) + 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

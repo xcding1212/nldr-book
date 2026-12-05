@@ -45,6 +45,25 @@ class AssetVersionsTest(unittest.TestCase):
             version_asset_urls(self.directory)
         self.assertEqual(self.index.read_bytes(), original)
 
+    def test_nested_figure_pages_get_the_same_current_versions(self):
+        folder = self.directory / "figures"
+        folder.mkdir()
+        page = folder / "figure-1-1.html"
+        page.write_text('<link href="../styles.css"><script src="../site.js" defer></script>', encoding="utf-8")
+        self.assertTrue(version_asset_urls(self.directory))
+        for asset in ("styles.css", "site.js"):
+            self.assertIn(f'../{asset}?v={asset_version(self.directory / asset)}"', page.read_text(encoding="utf-8"))
+        self.assertFalse(version_asset_urls(self.directory))
+
+    def test_invalid_nested_page_does_not_partially_update_the_homepage(self):
+        folder = self.directory / "figures"
+        folder.mkdir()
+        (folder / "broken.html").write_text('<link href="../styles.css">', encoding="utf-8")
+        original = self.index.read_bytes()
+        with self.assertRaises(ValueError):
+            version_asset_urls(self.directory)
+        self.assertEqual(self.index.read_bytes(), original)
+
 
 if __name__ == "__main__":
     unittest.main()

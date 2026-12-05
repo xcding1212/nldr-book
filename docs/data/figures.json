@@ -1,0 +1,47 @@
+{
+  "figures": [
+    {
+      "number": "1.1",
+      "slug": "figure-1-1",
+      "chapter": 1,
+      "chapter_title": "Introduction and Scope",
+      "title": "Ambient data, linear projection, and intrinsic coordinates",
+      "summary": "A Swiss-roll illustration of the limitations of linear projection.",
+      "tags": ["Swiss roll", "PCA", "simulation", "linear", "geometry"],
+      "stem": "figure_1_1",
+      "image": "assets/figure-1-1.png",
+      "width": 2178,
+      "height": 742,
+      "alt": "Three panels show a Swiss-roll point cloud, its PCA projection, and the known generating coordinates; color identifies corresponding observations.",
+      "caption": "The same simulated Swiss-roll sample represented in three ways: (a) observed coordinates in three dimensions; (b) the first two principal-component scores; and (c) the two known generating coordinates, shown as a reference rather than an estimated nonlinear embedding. Color encodes the roll parameter consistently across all three panels.",
+      "facts": ["2,400 simulated observations", "Seed 7", "No external data"],
+      "notes": ["The PCA projection largely collapses variation along the height of the roll. Panel (c) provides a known-coordinate reference; it is not the output of a fitted nonlinear method.", "The notebook and Python script share one implementation. The complete download contains the code, notebook, requirements, and reproduction notes."],
+      "data_note": "The observations are generated locally using a fixed random seed. No dataset download is required.",
+      "data_links": [],
+      "recompute": false
+    },
+    {
+      "number": "1.2",
+      "slug": "figure-1-2",
+      "chapter": 1,
+      "chapter_title": "Introduction and Scope",
+      "title": "PCA and t-SNE for single-cell RNA-seq data",
+      "summary": "Two representations of the same PBMC 3K single-cell observations.",
+      "tags": ["PCA", "t-SNE", "single cell", "PBMC", "RNA-seq", "real data"],
+      "stem": "figure_1_2",
+      "image": "assets/figure-1-2.png",
+      "width": 1917,
+      "height": 958,
+      "alt": "Panel (a) shows PCA and panel (b) shows t-SNE for the same 2,700 PBMC cells. Colors identify eight unsupervised clusters, not annotated cell types.",
+      "caption": "PCA and t-SNE representations of the same public PBMC 3K single-cell RNA-seq observations. Panel (a) shows the first two principal-component scores; panel (b) shows t-SNE fitted to 30 principal components. Colors denote eight unsupervised clusters obtained from the 30-PC representation, not definitive cell-type annotations.",
+      "facts": ["2,700 cells", "Eight unsupervised clusters", "Reviewed coordinates included"],
+      "notes": ["The included plotting coordinates reproduce the reviewed display without downloading raw counts. Their provenance is recorded in the package. They were recovered from the original vector artwork to preserve the display during formatting revisions.", "The original preprocessing, clustering, and t-SNE pipeline remains available through the optional recomputation command. Small numerical differences across environments can affect a refitted t-SNE configuration."],
+      "data_note": "Source: the public 10x Genomics PBMC 3K dataset, provided under CC BY 4.0. The download includes derived plotting coordinates and cluster assignments, not the raw count matrix. Full attribution and preprocessing details are in DATA_SOURCE.txt.",
+      "data_links": [
+        {"label": "Original dataset", "url": "https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0"},
+        {"label": "CC BY 4.0 license", "url": "https://creativecommons.org/licenses/by/4.0/"}
+      ],
+      "recompute": true
+    }
+  ]
+}
