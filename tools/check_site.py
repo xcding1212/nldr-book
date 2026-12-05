@@ -30,7 +30,11 @@ class Page(HTMLParser):
 
 def check():
     page = Page()
-    page.feed((DOCS / "index.html").read_text(encoding="utf-8"))
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    page.feed(html)
+    assert html.index('class="byline"') < html.index('class="code-credit"') < html.index('class="hero-description"')
+    assert 'aria-labelledby="code-credit-heading"' in html
+    assert "Code Review and Testing" in html and "<strong>Liyi Ding</strong>" in html
     for link in page.links:
         parsed = urlsplit(link)
         if parsed.scheme or parsed.netloc:
