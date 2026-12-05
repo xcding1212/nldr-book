@@ -45,6 +45,15 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_figures([self.figures[0], deepcopy(self.figures[0])])
 
+    def test_coverage_example_uses_chapter_two_and_explains_zero_hits(self):
+        figure = next(item for item in self.figures if item["number"] == "2.1")
+        self.assertEqual(figure["chapter"], 2)
+        self.assertEqual(figure["chapter_title"], "Curse of Dimensionality")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("not proof of exactly zero coverage", html)
+        self.assertIn("figure_2_1.py --rgb --output-dir outputs", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_sensitivity_page_explains_fixed_input_and_cluster_caveat(self):
         figure = next(item for item in self.figures if item["number"] == "1.4")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

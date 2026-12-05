@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1, 1.2, 1.3, and 1.4.
+- Reviewed examples currently available: Figures 1.1, 1.2, 1.3, 1.4, and 2.1.
 
 ## Website
 
@@ -65,6 +65,16 @@ The script and notebook reproduce the three reviewed t-SNE displays from the
 included coordinates without downloading raw counts. Use `--recompute` to
 run the original PBMC preprocessing and refit at perplexities 5, 35, and 75.
 See DATA_SOURCE.txt for attribution and numerical settings.
+
+## Reproduce Figure 2.1
+
+Download the complete example or open `docs/examples/figure-2-1/`. Install its
+requirements, then run `python figure_2_1.py --rgb --output-dir outputs`.
+The script and notebook regenerate the same controlled simulation with 200
+observations, dimensions 1-20, radius 0.08, and 200,000 Monte Carlo locations.
+No external dataset is needed. Approved reference results stay in data/;
+generated results go to outputs/data/. Hollow markers denote zero observed
+Monte Carlo hits, not proof of zero true coverage.
 
 ## Updates
 

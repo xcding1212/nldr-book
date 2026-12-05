@@ -1,0 +1,41 @@
+{
+  "figure": "2.1",
+  "observations": 200,
+  "data_seed": 20260831,
+  "dimensions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "radius": 0.08,
+  "monte_carlo_locations": 200000,
+  "data_source": "locally simulated unit hypercube",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-2-1/figure_2_1.py": "31fde93bf478b166225589e83f34934171d891c16e0057c82687189642551d92",
+    "examples/figure-2-1/figure_2_1.ipynb": "db4499944a8615d170f8b0833246238e685d67833587ef0c72252fbb9e32d51a",
+    "examples/figure-2-1/requirements.txt": "95b95ef19e8e5abaca99b83a760bae8bfa863b7c4b0c5ec45e04bbb6592772ef",
+    "examples/figure-2-1/README.txt": "193ec7dbcff3b0ec696f94581e2b84390cd1c5dbdf2b33eac2e1bacface3fb70",
+    "examples/figure-2-1/DATA_SOURCE.txt": "6cfb3b8e4210e529e18ce59212f5a85c558dde48cf58be3df6d513714e4b521b",
+    "examples/figure-2-1/data/coverage_results.npz": "f840171ebfbe2ef13444403e1bdce5606ce78d64f8d0c646ae8327d2956261b2",
+    "examples/figure-2-1/data/coverage_results.json": "7274d73eb214fae1badfd05a1018a0bb821c8c8c1dfd19ca85d630099c7db16b",
+    "assets/figure-2-1.png": "13c2e90b81be57f79b970cf69c4fa361174fa4a1e7deaf1a7e87b5d55b49a600"
+  }
+}

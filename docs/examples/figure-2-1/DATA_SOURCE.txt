@@ -1,0 +1,28 @@
+Figure 2.1: Simulation provenance
+
+No external data are used or downloaded. The experiment is generated locally
+with NumPy default_rng and seed 20260831. First draw 200 sample points in the
+20-dimensional unit cube, then 200,000 independent uniform test locations.
+For dimension p=1,...,20, take the first p coordinates of both arrays.
+Each projected sample is uniform in its p-dimensional unit cube; dimensions
+are coupled through the common random locations rather than independently
+regenerated.
+
+A test location is covered if its Euclidean distance to at least one sample
+point is at most 0.08. Exact nearest-neighbor queries (eps=0) with a radius
+cutoff are used to count covered locations. The percentage is
+  100 * covered_count / 200000.
+
+The NPZ reference file includes the 200-by-20 sample, dimensions, covered
+counts, percentages, sample sizes, radius, and seed. The JSON file gives the
+same numerical summary and interpretation notes. The full Monte Carlo test
+array is regenerated from the recorded seed; it is not bundled.
+
+Hollow markers represent zero Monte Carlo hits, not exact zero true coverage.
+The step corresponding to one test location is 0.0005 percentage points.
+The figure is a finite simulated illustration, not a theorem or an average
+over repeated training samples.
+
+Approved estimates at p=1,...,7 are 100%, 96.684%, 31.6775%, 3.525%,
+0.301%, 0.0275%, and 0.002%. No covered test locations were observed at
+p=8,...,20 in this run. See the reference JSON for all values.

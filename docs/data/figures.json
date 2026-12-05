@@ -89,6 +89,26 @@
       "recompute": true,
       "recompute_heading": "Refit the three t-SNE embeddings",
       "recompute_note": "This downloads the original public counts when needed, preprocesses them once, and refits all three t-SNE displays with the original settings. Numerical and optimization differences can affect a refitted configuration."
+    },
+    {
+      "number": "2.1",
+      "slug": "figure-2-1",
+      "chapter": 2,
+      "chapter_title": "Curse of Dimensionality",
+      "title": "Local coverage versus ambient dimension",
+      "summary": "Fixed-radius coverage of a unit cube with 200 observations as dimension increases from 1 to 20.",
+      "tags": ["coverage", "curse of dimensionality", "Monte Carlo", "simulation", "Euclidean neighborhoods", "unit cube"],
+      "stem": "figure_2_1",
+      "image": "assets/figure-2-1.png",
+      "width": 1587,
+      "height": 883,
+      "alt": "A line plot of the estimated percentage of a unit cube covered by radius-0.08 neighborhoods around 200 observations. Coverage falls rapidly as dimension increases from 1 to 20. Hollow markers denote no covered Monte Carlo test locations, not proof of zero true coverage.",
+      "caption": "Estimated local coverage versus ambient dimension. For each dimension p from 1 to 20, 200 observations are sampled uniformly from the unit cube. A location is covered if its Euclidean distance to at least one observation is at most 0.08. Percentages are estimated using 200,000 uniform test locations. Dimensions use coordinate prefixes of a shared sample and test set. Hollow markers indicate no covered test locations, not proof of exactly zero coverage.",
+      "facts": ["200 observations", "Dimensions 1-20", "Radius 0.08"],
+      "notes": ["The percentage axis is linear, from 0 to 100. The same sample and test locations are used through their first p coordinates, making this a controlled comparison rather than smoothing independently generated curves.", "Every run regenerates the experiment with seed 20260831. Approved reference results are bundled in data/; new results are saved separately in outputs/data/. There is no artificial display floor for zero-hit dimensions."],
+      "data_note": "No external dataset is used. NumPy default_rng with seed 20260831 generates 200 sample observations and 200,000 test locations in the 20-dimensional unit cube. The package includes the 200-by-20 sample, covered counts, percentages, parameters, and interpretation notes. The large test array is regenerated from the seed instead of bundled in full. DATA_SOURCE.txt in the complete example explains the simulation.",
+      "data_links": [],
+      "recompute": false
     }
   ]
 }
