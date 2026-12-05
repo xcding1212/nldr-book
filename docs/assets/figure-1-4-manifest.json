@@ -1,0 +1,15 @@
+{
+  "figure": "1.2",
+  "observations": 2700,
+  "raw_counts_included": false,
+  "files": {
+    "examples/figure-1-4/figure_1_4.py": "2cfadae6fc92cd9f62f4fa4d54348d45c3c8db4334b11793eceed910ad8da9f6",
+    "examples/figure-1-4/figure_1_4.ipynb": "82aad1beca0a56f8a4a61188ef5c9f4f250482d463cedc8fb25d89c2b60ee441",
+    "examples/figure-1-4/requirements.txt": "168ec6bddeecc4ebed0bc18e6b99bae3be3c3921b5ad199fc89d5e6897b1999a",
+    "examples/figure-1-4/README.txt": "8246737456ecf7ac48e9a9674c319f708f35ec14531c15ecf6f9cf857f851b6d",
+    "examples/figure-1-4/DATA_SOURCE.txt": "d2dcc70624e6d499d7d9732e2a9a0355453f81d01320dff767fc0bcac4164a2f",
+    "examples/figure-1-4/data/intro_tsne_sensitivity_coordinates.npz": "c1137ec28d5e1f233e0bff454698dd480388b8ff42d9db0070a8f560e60a22c1",
+    "examples/figure-1-4/data/intro_tsne_sensitivity_coordinates.json": "e5f37fdfb963e0051521315f7044a527644bcd4cda4f8714ca4acf212a6022c6",
+    "assets/figure-1-4.png": "f2aa69ada40f51ab71401cc1da9324bd7dd52585707fa0be5386b94e572c527b"
+  }
+}

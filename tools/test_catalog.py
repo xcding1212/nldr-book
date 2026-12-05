@@ -45,6 +45,13 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_figures([self.figures[0], deepcopy(self.figures[0])])
 
+    def test_sensitivity_page_explains_fixed_input_and_cluster_caveat(self):
+        figure = next(item for item in self.figures if item["number"] == "1.4")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("Perplexity 5, 35, 75", html)
+        self.assertIn("not definitive cell-type annotations", html)
+        self.assertIn("figure_1_4.py --recompute --rgb", html)
+
     def test_simulation_refit_does_not_claim_to_download_counts(self):
         figure = next(item for item in self.figures if item["number"] == "1.3")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

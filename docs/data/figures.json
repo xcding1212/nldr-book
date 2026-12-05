@@ -64,6 +64,31 @@
       "recompute": true,
       "recompute_heading": "Refit the methods from the simulation",
       "recompute_note": "This regenerates the simulated sample and refits all six methods with the original settings. No dataset download is required. Numerical and optimization differences can change the refitted display."
+    },
+    {
+      "number": "1.4",
+      "slug": "figure-1-4",
+      "chapter": 1,
+      "chapter_title": "Introduction and Scope",
+      "title": "t-SNE sensitivity to perplexity",
+      "summary": "The same PBMC cells and preprocessing, with three choices of perplexity.",
+      "tags": ["t-SNE", "perplexity", "sensitivity", "PBMC", "single cell", "RNA-seq", "real data"],
+      "stem": "figure_1_4",
+      "image": "assets/figure-1-4.png",
+      "width": 2280,
+      "height": 960,
+      "alt": "The same 2,700 PBMC cells in three t-SNE displays: (a) perplexity 5, (b) perplexity 35, and (c) perplexity 75. Eight cluster colors identify the same observations across panels.",
+      "caption": "Sensitivity of t-SNE displays to perplexity in the public 10x Genomics PBMC 3K single-cell RNA-seq dataset. Panels (a), (b), and (c) use perplexities 5, 35, and 75, respectively. The same 2,700 cells, preprocessing, 30-PC input, cluster colors, and random seed are used throughout. Colors indicate eight unsupervised clusters, not definitive cell-type annotations. Apparent changes in spacing or separation should not automatically be interpreted as changes in biology.",
+      "facts": ["2,700 cells", "Perplexity 5, 35, 75", "Fixed preprocessing and seed"],
+      "notes": ["The included reviewed coordinates reproduce the approved display without downloading raw counts. Their provenance is recorded in the package. The perplexity-35 panel matches the t-SNE display in Figure 1.2.", "Each panel uses its own coordinate scale. Compare qualitative structure rather than raw coordinate values across panels. This example illustrates sensitivity to a tuning parameter; it does not establish an optimal perplexity or identify biological cell types."],
+      "data_note": "Source: the public 10x Genomics PBMC 3K dataset, provided under CC BY 4.0. The package includes three derived display configurations and cluster assignments, not the raw count matrix. DATA_SOURCE.txt records attribution, transformations, and the original numerical settings.",
+      "data_links": [
+        {"label": "Original dataset", "url": "https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0"},
+        {"label": "CC BY 4.0 license", "url": "https://creativecommons.org/licenses/by/4.0/"}
+      ],
+      "recompute": true,
+      "recompute_heading": "Refit the three t-SNE embeddings",
+      "recompute_note": "This downloads the original public counts when needed, preprocesses them once, and refits all three t-SNE displays with the original settings. Numerical and optimization differences can affect a refitted configuration."
     }
   ]
 }

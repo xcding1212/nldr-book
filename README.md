@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1, 1.2, and 1.3.
+- Reviewed examples currently available: Figures 1.1, 1.2, 1.3, and 1.4.
 
 ## Website
 
@@ -56,6 +56,15 @@ The notebook uses the same implementation and included reviewed coordinates.
 Use `--recompute` to regenerate the Swiss-roll sample and refit all six
 methods with the original settings. No external dataset is required.
 The display illustrates different objectives, not a universal method ranking.
+
+## Reproduce Figure 1.4
+
+Download the complete example or open `docs/examples/figure-1-4/`. Install its
+requirements, then run `python figure_1_4.py --rgb --output-dir outputs`.
+The script and notebook reproduce the three reviewed t-SNE displays from the
+included coordinates without downloading raw counts. Use `--recompute` to
+run the original PBMC preprocessing and refit at perplexities 5, 35, and 75.
+See DATA_SOURCE.txt for attribution and numerical settings.
 
 ## Updates
 

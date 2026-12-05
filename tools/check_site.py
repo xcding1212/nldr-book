@@ -72,6 +72,8 @@ def check():
                                    "data/intro_embedding_coordinates.npz", "data/intro_embedding_coordinates.json"}),
         "figure-1-3": ("figure_1_3", {"figure_1_3.py", "figure_1_3.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                    "data/reviewed_coordinates.npz", "data/reviewed_coordinates.json"}),
+        "figure-1-4": ("figure_1_4", {"figure_1_4.py", "figure_1_4.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                   "data/intro_tsne_sensitivity_coordinates.npz", "data/intro_tsne_sensitivity_coordinates.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids
@@ -83,7 +85,7 @@ def check():
             assert set(archive.namelist()) == expected
             for name in archive.namelist():
                 assert archive.read(name) == (DOCS / "examples" / folder / name).read_bytes()
-    for slug in ("figure-1-2", "figure-1-3"):
+    for slug in ("figure-1-2", "figure-1-3", "figure-1-4"):
         manifest = json.loads((DOCS / "assets" / (slug + "-manifest.json")).read_text(encoding="utf-8"))
         for name, digest in manifest["files"].items():
             assert sha256((DOCS / name).read_bytes()).hexdigest() == digest, name

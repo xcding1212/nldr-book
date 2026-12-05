@@ -1,0 +1,16 @@
+{
+  "figure": "1.4",
+  "observations": 2700,
+  "perplexities": [
+    5,
+    35,
+    75
+  ],
+  "source_pdf": "manu/figures/intro_tsne_sensitivity.pdf",
+  "source_pdf_sha256": "ce325fcf48d4cef11be5db611ba30f1b04c9a32f660a1a7f9c3bac09e5b0bd93",
+  "coordinate_source": "Original vector artwork, calibrated with its printed numerical ticks.",
+  "middle_panel_matches_figure_1_2": true,
+  "cluster_counts_and_colors_verified": true,
+  "maximum_roundtrip_error_pdf_points": 2.842170943040401e-14,
+  "note": "Archived display coordinates retain the existing embeddings; numerical refits may differ."
+}
