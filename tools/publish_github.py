@@ -78,10 +78,10 @@ def publish():
             raise RuntimeError("Unexpected remote; refusing to publish.")
     else:
         git("remote", "add", "origin", remote_url)
-    git("add", "--", "docs", "tools", "README.md", ".gitignore")
+    git("add", "--", "docs", "tools", "README.md", ".gitignore", ".gitattributes")
     staged = git("diff", "--cached", "--name-only").splitlines()
     for filename in staged:
-        if not filename.startswith(("docs/", "tools/")) and filename not in ("README.md", ".gitignore"):
+        if not filename.startswith(("docs/", "tools/")) and filename not in ("README.md", ".gitignore", ".gitattributes"):
             raise RuntimeError("Unexpected staged file: " + filename)
         if Path(filename).suffix.lower() in (".tex", ".pdf", ".docx"):
             raise RuntimeError("Manuscript or correspondence staged; refusing publication.")
@@ -103,7 +103,10 @@ def publish():
         pages = api(token, "GET", "/repos/" + REPOSITORY + "/pages")
         state["status"] = pages.get("status")
         state_file.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-        if pages.get("status") == "built":
+        latest_build = api(token, "GET", "/repos/" + REPOSITORY + "/pages/builds/latest", missing_ok=True)
+        if (pages.get("status") == "built" and latest_build
+                and latest_build.get("commit") == state["commit"]
+                and latest_build.get("status") == "built"):
             try:
                 with request.urlopen(request.Request(url, headers={"User-Agent": "nldr-book-companion-setup"}), timeout=25) as response:
                     html = response.read().decode()

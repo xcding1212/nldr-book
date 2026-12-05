@@ -23,7 +23,7 @@ def prepare(figure_dir, preview):
     assets = DOCS / "assets"
     assets.mkdir(exist_ok=True)
     for filename in ("figure_1_1.py", "requirements.txt"):
-        shutil.copyfile(figure_dir / filename, example / filename)
+        (example / filename).write_text((figure_dir / filename).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     shutil.copyfile(preview, assets / "figure-1-1.png")
     notes = """Figure 1.1: Ambient data, PCA, and generating coordinates
 
@@ -45,7 +45,7 @@ exist in a parent directory; outside that project it uses this folder's outputs/
 The explicit --output-dir option above always chooses a separate outputs folder.
 No LaTeX files are edited. Software license: not yet specified by the author.
 """
-    (example / "README.txt").write_text(notes, encoding="utf-8")
+    (example / "README.txt").write_text(notes, encoding="utf-8", newline="\n")
     notebook = nbformat.v4.new_notebook(
         metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                   "language_info": {"name": "python", "version": "3.12"}},
@@ -57,7 +57,7 @@ No LaTeX files are edited. Software license: not yet specified by the author.
         ],
     )
     nbformat.validate(notebook)
-    nbformat.write(notebook, example / "figure_1_1.ipynb")
+    (example / "figure_1_1.ipynb").write_text(nbformat.writes(notebook), encoding="utf-8", newline="\n")
     spec = importlib.util.spec_from_file_location("approved_figure", figure_dir / "figure_1_1.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -77,7 +77,7 @@ No LaTeX files are edited. Software license: not yet specified by the author.
         rgb = "#{:02x}{:02x}{:02x}".format(*(np.array(palette[i, :3]) * 255).astype(int))
         parts.append(f'<circle cx="{horizontal[i]:.2f}" cy="{vertical[i]:.2f}" r="2.4" fill="{rgb}" fill-opacity=".82"/>')
     parts.append('</svg>')
-    (assets / "swiss-roll.svg").write_text("\n".join(parts), encoding="utf-8")
+    (assets / "swiss-roll.svg").write_text("\n".join(parts), encoding="utf-8", newline="\n")
     downloads = DOCS / "downloads"
     downloads.mkdir(exist_ok=True)
     with zipfile.ZipFile(downloads / "figure-1-1.zip", "w", zipfile.ZIP_DEFLATED) as archive:
@@ -87,7 +87,7 @@ No LaTeX files are edited. Software license: not yet specified by the author.
     manifest = {"figure": "1.1", "seed": 7, "observations": 2400,
                 "files": {str(path.relative_to(DOCS)).replace("\\", "/"): hashlib.sha256(path.read_bytes()).hexdigest()
                           for path in [example / "figure_1_1.py", example / "figure_1_1.ipynb", assets / "figure-1-1.png"]}}
-    (assets / "example-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (assets / "example-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("Prepared approved Figure 1.1 downloads and generated Swiss-roll illustration.")
 
 
