@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4 and 2.1-2.2.
+- Reviewed examples currently available: Figures 1.1-1.4 and 2.1-2.3.
 
 ## Website
 
@@ -85,6 +85,17 @@ approved KDEs and mean neighbor ratios. Use `--recompute` to regenerate the
 original simulation with seed 2026. No external dataset is needed. The shaded
 band is an empirical 10th-90th percentile range, not a confidence interval.
 Reference inputs remain in data/; new results are saved in outputs/data/.
+
+## Reproduce Figure 2.3
+
+Download the complete example or open `docs/examples/figure-2-3/`. Install its
+requirements, then run `python figure_2_3.py --rgb --output-dir outputs`.
+The script and notebook reproduce the four-panel display from reviewed inputs
+and fitted coordinates. Use `--recompute` to regenerate the model and both
+t-SNE fits. Corrected nonself 4-NN graphs and the fixed random subset of 60
+mismatch links are included. No external dataset is needed. PCA and the
+drawn graph are display aids, not explicit t-SNE inputs. This example does
+not imply that t-SNE is inherently unreliable.
 
 ## Updates
 

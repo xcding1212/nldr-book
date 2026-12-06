@@ -132,6 +132,29 @@
       "recompute_heading": "Regenerate the original simulation",
       "recompute_note": "This regenerates the neighbor-ratio samples first and then all four normalized-distance samples with seed 2026, preserving the original RNG call order. No external dataset is downloaded.",
       "recompute_command_label": "Regenerate the simulation"
+    },
+    {
+      "number": "2.3",
+      "slug": "figure-2-3",
+      "chapter": 2,
+      "chapter_title": "Curse of Dimensionality",
+      "title": "Noise and neighborhood stability",
+      "summary": "A continuous latent trajectory, noisy observations, and matched t-SNE controls with and without noise.",
+      "tags": ["noise", "neighborhood stability", "t-SNE", "nearest neighbor", "PCA", "trajectory", "simulation"],
+      "stem": "figure_2_3",
+      "image": "assets/figure-2-3.png",
+      "width": 1872,
+      "height": 1499,
+      "alt": "Four panels show a continuous latent curve, noisy observations in a PCA display with 60 sampled mismatched neighbor links, a continuous noise-free t-SNE embedding, and a more locally mixed noisy t-SNE embedding. One color scale identifies the same latent positions throughout.",
+      "caption": "Effect of noise on a continuous latent trajectory. Panel (a) shows the latent curve. Panel (b) is a PCA display of the noisy 80-dimensional observations; 60 randomly selected observed 4-NN edges absent from the latent 4-NN graph are shown in red. These are neighbor mismatches, not automatically large latent separations. Panels (c) and (d) show t-SNE without and with noise, using the same settings. There are 420 observations, and Gaussian noise has coordinate standard deviation 0.35. Color denotes the same latent position in every panel.",
+      "facts": ["420 observations", "80 ambient dimensions", "Noise SD 0.35"],
+      "notes": ["Both t-SNE fits use the full 80-dimensional observations, perplexity 30, PCA initialization strategy, automatic learning rate, 1,200 maximum iterations, and seed 2026. PCA in panel (b) is only a display; the red graph is not supplied directly to t-SNE.", "The corrected graph retains the closest four nonself neighbors. The 60 displayed links are a fixed random subset, using seed 2027, rather than links selected for visual severity. Embedding orientations and scales are independent. Some global ordering survives noise; this illustration does not establish an inherent failure of t-SNE."],
+      "data_note": "No external dataset is used. The package includes latent positions and coordinates, clean and noisy 80-dimensional data, the PCA display, both reviewed t-SNE fits, corrected neighbor lists, all graph edges, and the displayed mismatch subset. The original data model and seed 2026 are preserved. Reference data/ files remain unchanged; rerun results go to outputs/data/. DATA_SOURCE.txt defines the simulation and graph diagnostics.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the model and refit both embeddings",
+      "recompute_note": "This regenerates the same latent curve, orthonormal mixing, Gaussian noise, corrected 4-NN graphs, and both t-SNE fits with the recorded seeds. Numerical refits can vary slightly across environments; the default archived fits preserve the reviewed image.",
+      "recompute_command_label": "Regenerate data and embeddings"
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "n_samples": 420,
+  "ambient_dimension": 80,
+  "noise_sigma": 0.35,
+  "seed": 2026,
+  "n_neighbors": 4,
+  "display_link_seed": 2027,
+  "knn_self_exclusion_corrected": true,
+  "n_observed_undirected_edges": 1406,
+  "n_mismatched_edges": 1382,
+  "n_displayed_edges": 60,
+  "clean_directed_neighbor_retention": 1.0,
+  "noisy_directed_neighbor_retention": 0.017857142857142856,
+  "mismatch_definition": "Observed undirected 4-NN edges absent from the latent 4-NN graph; not necessarily nonlocal in latent position.",
+  "tsne_settings": {
+    "perplexity": 30,
+    "learning_rate": "auto",
+    "init": "pca",
+    "max_iter": 1200,
+    "random_state": 2026
+  },
+  "interpretation": "Both t-SNE fits use full 80D observations. PCA and displayed red links are illustrative only, not explicit t-SNE inputs. Coordinate scales are independent; some global color ordering can survive noise.",
+  "figure": "2.3",
+  "original_model_generator_sha256": "deca99753ff57088c6573543e091c2b4b8ca21a8aeb2147030363b4f5fd2e515",
+  "approved_preview_png_sha256": "b9d2663933393c58c35b854fbf54cc268df34d168748979c1678d26670682aea"
+}

@@ -1,0 +1,22 @@
+{
+  "figure": "2.3",
+  "data_seed": 2026,
+  "observations": 420,
+  "ambient_dimension": 80,
+  "noise_sigma": 0.35,
+  "n_neighbors": 4,
+  "displayed_mismatch_links": 60,
+  "display_link_seed": 2027,
+  "data_source": "locally simulated noisy continuous trajectory",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-2-3/figure_2_3.py": "4abc760b84cf41221c5ff98e31e5c5c333629c51ceadf763474dfe8464f2c555",
+    "examples/figure-2-3/figure_2_3.ipynb": "c0d6bc2832cd468cb3b4e6eb82e900d57cc8a7056d9d6d1b8277ca5c959c218c",
+    "examples/figure-2-3/requirements.txt": "168ec6bddeecc4ebed0bc18e6b99bae3be3c3921b5ad199fc89d5e6897b1999a",
+    "examples/figure-2-3/README.txt": "a956241617665cf8f2a224e9de889497e2d4e21610e9e5288e837c5d99734dea",
+    "examples/figure-2-3/DATA_SOURCE.txt": "c48c92d62c9980c94c0b83edae99a37997c6f7b63f093e64e616f92c73eec503",
+    "examples/figure-2-3/data/simulation_inputs.npz": "88690dd625743ca2399caf62f6fd16f9b1444b5bff182593b4cd1aac8531746d",
+    "examples/figure-2-3/data/simulation_inputs.json": "a5bd970a74b8155c231670eb44fa176aeaafac4896bb13176ae6d1e61d71af36",
+    "assets/figure-2-3.png": "b9d2663933393c58c35b854fbf54cc268df34d168748979c1678d26670682aea"
+  }
+}

@@ -45,6 +45,14 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_figures([self.figures[0], deepcopy(self.figures[0])])
 
+    def test_noise_control_page_defines_mismatches_without_overclaiming(self):
+        figure = next(item for item in self.figures if item["number"] == "2.3")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("not supplied directly to t-SNE", html)
+        self.assertIn("not automatically large latent separations", html)
+        self.assertIn("does not establish an inherent failure", html)
+        self.assertIn("Regenerate data and embeddings", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
