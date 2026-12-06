@@ -1,0 +1,39 @@
+Figure 4.1: Construction and provenance
+
+No real clinical or imaging dataset is used. This schematic has 44 equally
+spaced values t from 0.05 to 0.95 inclusive. The hypothetical latent curve is
+  x = t
+  y = 0.32 + 0.24*sin(1.15*pi*(t-0.12)) + 0.20*t.
+This construction does not assert that real imaging populations generally
+follow a one-dimensional clinical trajectory.
+
+Using NumPy default_rng with seed 20260906, draw 44 Gaussian x errors with
+SD 0.045, followed by 44 Gaussian y errors with SD 0.055. Add them to the
+latent coordinates. The original latent curve and Gaussian draws are
+retained from the earlier schematic construction.
+
+Site identities are now interleaved along the ordered state sequence:
+zero-based even indices are site 1 and odd indices are site 2. Each site
+has 22 observations and covers the clinical-state range. This deliberately
+avoids allocating one site exclusively to the lower or higher states, but
+it is not randomized allocation or an empirical case-mix model.
+Add (0.24,-0.12) to the noisy coordinates for site 2; site 1 is not shifted.
+Coordinate units and the chosen perturbation magnitudes are illustrative.
+
+One common Normalize(0.05,0.95) and blue-to-red colormap apply to both sites
+and panels. Colors therefore have the same clinical-state meaning throughout.
+Circles identify site 1 and squares identify site 2 in both panels. The
+coordinate limits and aspect ratio match between panels. The gray curve
+is the known constructed continuum, not a fitted estimate.
+
+No nearest-neighbor graph is computed or manually drawn. The figure does
+not establish spurious-neighbor error rates or embedding accuracy. Larger
+markers in panel (b) improve readability only: the scatter sizes are 30
+and 50 points squared in panels (a) and (b). Size does not encode data.
+
+The NPZ contains state, latent_coordinates, noise,
+base_observed_coordinates, site, site_shift, and observed_coordinates.
+The JSON records construction parameters, source fingerprint, and
+approved-preview provenance. Default reproduction uses the reviewed data;
+--recompute regenerates the same construction. New results are saved in
+outputs/data/, preserving the reference data/ files.

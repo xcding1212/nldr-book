@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, and 3.1-3.3.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, and 4.1.
 
 ## Website
 
@@ -130,6 +130,18 @@ case deliberately minimizes overlap; it is not a representative performance
 comparison. Panel (c) shows known generating coordinates, not a learned
 embedding. Use `--recompute` to regenerate the seed-44 simulation and original
 focal selection. No external dataset is needed.
+
+## Reproduce Figure 4.1
+
+Download the complete example or open `docs/examples/figure-4-1/`. Install its
+requirements, then run `python figure_4_1.py --rgb --output-dir outputs`.
+The standalone script and notebook reproduce a constructed imaging schematic,
+not a real imaging analysis. Sites are interleaved across 44 latent states,
+with one shared color scale and matching circle/square site identities.
+Larger right-panel markers improve visibility only; size does not encode data.
+No neighborhood graph is measured or drawn. Use `--recompute` to regenerate
+the seed-20260906 coordinate noise and fixed site shift. No external data
+are needed.
 
 ## Updates
 

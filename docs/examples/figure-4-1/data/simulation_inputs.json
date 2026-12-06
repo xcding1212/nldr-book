@@ -1,0 +1,76 @@
+{
+  "figure": "4.1",
+  "seed": 20260906,
+  "n_observations": 44,
+  "n_sites": 2,
+  "observations_per_site": [
+    22,
+    22
+  ],
+  "state_grid": {
+    "start": 0.05,
+    "stop": 0.95,
+    "size": 44
+  },
+  "latent_curve": "x=t; y=0.32 + 0.24*sin(1.15*pi*(t-0.12)) + 0.20*t",
+  "coordinate_noise_sd": [
+    0.045,
+    0.055
+  ],
+  "site_2_shift": [
+    0.24,
+    -0.12
+  ],
+  "site_assignment": "Alternating site identities along the state sequence; a balanced construction, not randomized site allocation.",
+  "color_normalization": [
+    0.05,
+    0.95
+  ],
+  "color_mapping": "One shared normalization and colormap for both sites in both panels.",
+  "site_markers": {
+    "0": "circle",
+    "1": "square"
+  },
+  "marker_sizes_points_squared": {
+    "latent": 30,
+    "observed": 50
+  },
+  "marker_size_meaning": "Legibility only; not data encoding.",
+  "technical_variation_label": {
+    "fontsize": 12.5,
+    "fontweight": "bold",
+    "color": "#17365D"
+  },
+  "interpretation": "Constructed schematic, not real imaging data. The curve is hypothetical, sites are interleaved across state, and no neighborhood graph or embedding-error calculation is performed.",
+  "array_shapes": {
+    "state": [
+      44
+    ],
+    "latent_coordinates": [
+      44,
+      2
+    ],
+    "noise": [
+      44,
+      2
+    ],
+    "base_observed_coordinates": [
+      44,
+      2
+    ],
+    "site": [
+      44
+    ],
+    "site_shift": [
+      2
+    ],
+    "observed_coordinates": [
+      44,
+      2
+    ]
+  },
+  "source_sha256": "f77d503636d41d94bbf2756bf39483c939665ad402b30c19a6bf6533ab1441bb",
+  "approved_preview_png_sha256": "8a932df49d32430ad5680442b7a08ccf0a12d100c7e5077d15163d301e6dfb1a",
+  "approved_preview_source_sha256": "20a2f9fbf8d3bc6afddb33ee93b466ba43c5bf1e273870decc80966b3b9051dd",
+  "reference_archive_sha256": "f43aeddb7c0f8e86616ffa6b562e314877c14fb9700a5fe3716354fdb77b3c49"
+}

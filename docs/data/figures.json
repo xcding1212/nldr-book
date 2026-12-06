@@ -224,6 +224,29 @@
       "recompute_heading": "Regenerate the simulation and neighborhoods",
       "recompute_note": "This regenerates the original seed-44 measurements, both full-three-variable Euclidean neighborhood lists, and the first minimum-overlap focal observation. Self is excluded, and the known generating coordinates are not used for neighborhood or focal selection. No external data are downloaded.",
       "recompute_command_label": "Regenerate data and neighborhoods"
+    },
+    {
+      "number": "4.1",
+      "slug": "figure-4-1",
+      "chapter": 4,
+      "chapter_title": "Statistical Noise and Measurement Error",
+      "title": "Technical variation in imaging",
+      "summary": "A constructed clinical continuum and the same observations after coordinate noise and an imaging-site shift.",
+      "tags": ["measurement noise", "technical variation", "imaging", "site effects", "schematic", "simulation", "clinical state"],
+      "stem": "figure_4_1",
+      "image": "assets/figure-4-1.png",
+      "width": 1916,
+      "height": 772,
+      "alt": "Two panels show the same 44 simulated observations on a latent clinical curve and after noise and a site-dependent shift. Circles and squares identify two sites in both panels, using one common clinical-state color scale. A bold Technical variation label accompanies the arrow. Larger right-panel markers improve visibility; the colorbar and site legend are below the diagrams.",
+      "caption": "A constructed schematic of technical variation in medical imaging. The same 44 observations are shown along a hypothetical latent clinical continuum in (a) and after Gaussian coordinate perturbations and an imaging-site shift in (b). Sites are interleaved across the state range, with 22 observations per site. Colors use one shared clinical-state scale, while circles and squares identify the sites in both panels. Markers are larger in (b) for visibility. Marker size does not encode data.",
+      "facts": ["44 simulated observations", "22 observations per site", "Shared state-color scale"],
+      "notes": ["This is not an analysis of real imaging data. The clinical continuum is hypothetical, not a claim that imaging populations generally follow one-dimensional clinical trajectories. Both panels use the same coordinate limits and aspect ratio; their axes are intentionally unlabelled because the geometry is schematic.", "Sites alternate along the ordered state sequence. This is a balanced illustrative construction, not randomized site allocation or an empirical claim about case mix. A given state has the same color in every site and panel.", "No neighborhood graph is computed or drawn, and no nearest-neighbor or embedding-error rate is estimated. The schematic illustrates technical distortion of observed features, not a quantitative performance comparison."],
+      "data_note": "No external dataset is used. Seed 20260906 generates Gaussian coordinate perturbations around 44 equally spaced states on a constructed latent curve. Site 2 receives a fixed shift of (0.24, -0.12). The package includes the states, latent coordinates, noise, pre-site coordinates, site identities, site shift, and observed coordinates. DATA_SOURCE.txt records the construction. Reference data/ files are preserved; new results go to outputs/data/. The script and notebook are standalone.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the constructed schematic",
+      "recompute_note": "This regenerates the same latent curve, seed-20260906 coordinate noise, interleaved site identities, and fixed site-2 shift. There is no external data download or embedding fit.",
+      "recompute_command_label": "Regenerate the schematic"
     }
   ]
 }

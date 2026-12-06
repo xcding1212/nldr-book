@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Figure 4.1: A constructed clinical continuum and the same observations after coordinate noise and an imaging-site shift. Code, notebook, data notes, and reproduction instructions.">
+  <meta name="theme-color" content="#102d3d">
+  <title>Figure 4.1 | Technical variation in imaging</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=f8b98c2f01c3">
+  <script src="../site.js?v=ab9aa35bb31a" defer></script>
+</head>
+<body class="figure-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html#home" aria-label="Nonlinear dimension reduction, home"><span class="wordmark-icon" aria-hidden="true">N</span><span>Nonlinear dimension reduction<span class="wordmark-sub">The book companion</span></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="../index.html#book">The book</a><a href="../index.html#code">Code &amp; figures</a><a href="../index.html#start">Get started</a><a href="../index.html#data">Data</a><a href="../index.html#errata">Errata</a>
+      <a class="nav-github" href="https://github.com/xcding1212/nldr-book">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="section-width figure-page-main">
+    <div class="figure-page-heading">
+      <p class="figure-breadcrumb"><a href="../index.html#code">Code &amp; figures</a><span aria-hidden="true"> / </span><a href="../index.html#chapter-4">Chapter 4</a></p>
+      <p class="eyebrow">Statistical Noise and Measurement Error <span class="dot-separator">/</span> Figure 4.1</p>
+      <h1>Technical variation in imaging</h1>
+      <ul class="figure-facts" aria-label="Example details"><li>44 simulated observations</li><li>22 observations per site</li><li>Shared state-color scale</li></ul>
+    </div>
+    <figure class="figure-artwork">
+      <img src="../assets/figure-4-1.png" width="1916" height="772" alt="Two panels show the same 44 simulated observations on a latent clinical curve and after noise and a site-dependent shift. Circles and squares identify two sites in both panels, using one common clinical-state color scale. A bold Technical variation label accompanies the arrow. Larger right-panel markers improve visibility; the colorbar and site legend are below the diagrams." decoding="async">
+      <figcaption><strong>Figure 4.1.</strong> A constructed schematic of technical variation in medical imaging. The same 44 observations are shown along a hypothetical latent clinical continuum in (a) and after Gaussian coordinate perturbations and an imaging-site shift in (b). Sites are interleaved across the state range, with 22 observations per site. Colors use one shared clinical-state scale, while circles and squares identify the sites in both panels. Markers are larger in (b) for visibility. Marker size does not encode data.</figcaption>
+    </figure>
+    <div class="figure-page-resources">
+      <section class="figure-context" aria-labelledby="about-figure">
+        <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2><p>This is not an analysis of real imaging data. The clinical continuum is hypothetical, not a claim that imaging populations generally follow one-dimensional clinical trajectories. Both panels use the same coordinate limits and aspect ratio; their axes are intentionally unlabelled because the geometry is schematic.</p><p>Sites alternate along the ordered state sequence. This is a balanced illustrative construction, not randomized site allocation or an empirical claim about case mix. A given state has the same color in every site and panel.</p><p>No neighborhood graph is computed or drawn, and no nearest-neighbor or embedding-error rate is estimated. The schematic illustrates technical distortion of observed features, not a quantitative performance comparison.</p>
+        <div class="resource-downloads"><a class="button button-primary" href="../downloads/figure-4-1.zip" download>Download complete example</a><a class="text-link" href="../examples/figure-4-1/figure_4_1.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/figure-4-1/figure_4_1.py" download>Python script (.py)</a><a class="text-link" href="../examples/figure-4-1/README.txt">Reproduction notes</a></div>
+        <p class="download-note">Use the complete package to keep the required files together. Individual script and notebook links are also provided for inspection.</p>
+      </section>
+      <section class="terminal-guide" aria-label="Reproduction commands">
+        <div class="terminal-heading"><span>Figure 4.1</span><span>Python 3.12 recommended</span></div>
+        <p>Unzip the example, open a terminal in its folder, then run:</p>
+        <div class="command-block"><div><span class="command-label">Install dependencies</span><button type="button" class="copy-button" data-copy="python -m pip install -r requirements.txt" aria-label="Copy install dependencies command">Copy</button></div><pre><code>python -m pip install -r requirements.txt</code></pre></div>
+        <div class="command-block"><div><span class="command-label">Generate the screen artwork</span><button type="button" class="copy-button" data-copy="python figure_4_1.py --rgb --output-dir outputs" aria-label="Copy generate the screen artwork command">Copy</button></div><pre><code>python figure_4_1.py --rgb --output-dir outputs</code></pre></div>
+        <p>The PNG and PDF are saved in <code>outputs/</code>. Open <code>figure_4_1.ipynb</code> in Jupyter or VS Code using the same Python environment for the notebook version.</p>
+        <details><summary>Prepare CMYK artwork</summary><p>Install Ghostscript on PATH or set <code>GHOSTSCRIPT_BIN</code>, then use <code>--cmyk</code> instead of <code>--rgb</code>. RGB export does not require Ghostscript.</p></details>
+        <details><summary>Regenerate the constructed schematic</summary><p>This regenerates the same latent curve, seed-20260906 coordinate noise, interleaved site identities, and fixed site-2 shift. There is no external data download or embedding fit.</p><div class="command-block"><div><span class="command-label">Regenerate the schematic</span><button type="button" class="copy-button" data-copy="python figure_4_1.py --recompute --rgb --output-dir outputs" aria-label="Copy regenerate the schematic command">Copy</button></div><pre><code>python figure_4_1.py --recompute --rgb --output-dir outputs</code></pre></div></details>
+      </section>
+    </div>
+    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>No external dataset is used. Seed 20260906 generates Gaussian coordinate perturbations around 44 equally spaced states on a constructed latent curve. Site 2 receives a fixed shift of (0.24, -0.12). The package includes the states, latent coordinates, noise, pre-site coordinates, site identities, site shift, and observed coordinates. DATA_SOURCE.txt records the construction. Reference data/ files are preserved; new results go to outputs/data/. The script and notebook are standalone.</p><div class="data-source-links"></div></section>
+    <nav class="figure-pagination" aria-label="Figure navigation"><a href="figure-3-3.html">Previous: Figure 3.3</a><a href="../index.html#code">All figures</a></nav>
+    <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer section-width"><div><strong>Nonlinear Dimension Reduction</strong><p>Theory, Methods, and Applications</p></div><p>Xiucai Ding<br><a href="https://xcding1212.github.io/">Author website</a> <span aria-hidden="true">&middot;</span> <a href="https://github.com/xcding1212/nldr-book">Source repository</a></p><p class="footer-note">Companion materials only.<br>The book manuscript is not distributed here.</p></footer>
+</body>
+</html>

@@ -87,6 +87,19 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Regenerate data and neighborhoods", html)
         self.assertNotIn("downloads the original counts", html)
 
+    def test_imaging_schematic_explains_scope_sites_and_marker_sizes(self):
+        figure = next(item for item in self.figures if item["number"] == "4.1")
+        self.assertEqual(figure["chapter"], 4)
+        self.assertEqual(figure["chapter_title"], "Statistical Noise and Measurement Error")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("constructed schematic", html)
+        self.assertIn("not an analysis of real imaging data", html)
+        self.assertIn("not randomized site allocation", html)
+        self.assertIn("Marker size does not encode data", html)
+        self.assertIn("No neighborhood graph is computed", html)
+        self.assertIn("Regenerate the schematic", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

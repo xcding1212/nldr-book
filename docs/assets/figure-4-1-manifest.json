@@ -1,0 +1,30 @@
+{
+  "figure": "4.1",
+  "seed": 20260906,
+  "n_observations": 44,
+  "n_sites": 2,
+  "observations_per_site": [
+    22,
+    22
+  ],
+  "state_range": [
+    0.05,
+    0.95
+  ],
+  "marker_sizes_points_squared": {
+    "latent": 30,
+    "observed": 50
+  },
+  "data_source": "constructed imaging-variation schematic",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-4-1/figure_4_1.py": "f77d503636d41d94bbf2756bf39483c939665ad402b30c19a6bf6533ab1441bb",
+    "examples/figure-4-1/figure_4_1.ipynb": "a8956f638ac05f617e39e7562d157684a3b0630b759add74c158ae1e26d3fe5c",
+    "examples/figure-4-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-4-1/README.txt": "16d39cbb1ee014eadbad6dd00cfa172d6be3c341831f89282716c594db8463e9",
+    "examples/figure-4-1/DATA_SOURCE.txt": "f5628e92b32827383c0e19c039ab91b1cfc9a986ebab082fad0b710f6b022221",
+    "examples/figure-4-1/data/simulation_inputs.npz": "f43aeddb7c0f8e86616ffa6b562e314877c14fb9700a5fe3716354fdb77b3c49",
+    "examples/figure-4-1/data/simulation_inputs.json": "d3fc6d08addf3c8c77cb816f20cb10015af24c193fda69567b689216d7757b18",
+    "assets/figure-4-1.png": "8a932df49d32430ad5680442b7a08ccf0a12d100c7e5077d15163d301e6dfb1a"
+  }
+}
