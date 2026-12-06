@@ -1,0 +1,40 @@
+Figure 3.2: Simulation and PCA provenance
+
+No external dataset is used. All numerical inputs retain the original
+NumPy default_rng seed 31 and the original random-number draw order.
+
+Generate 360 first-factor values from N(0, 1.25^2). The second factor is
+0.55 times the first plus an independent N(0, 0.75^2) innovation. Thus the
+two factors are correlated, not independent. Form a 360-by-2 factor matrix F.
+
+Generate a 2-by-50 loading matrix L with independent N(0, 0.16^2) entries.
+Add independent Uniform(0.7,1.15) values to row 1, columns 1 through 25.
+Add independent Uniform(0.5,0.9) values to row 2, columns 26 through 50.
+Generate independent Gaussian measurement noise E of shape 360-by-50
+and coordinate SD 0.42, and set X = F @ L + E.
+
+RNG calls occur in that order: first factor, second-factor innovation,
+base loadings, first loading increment, second loading increment, noise.
+The noise-free signal has rank at most two. The observed sample matrix
+has numerical rank 50 in this realization. Low dominant signal dimension
+does not imply that noisy observations are exactly confined to a plane.
+
+Center each column of X and divide it by its sample SD (ddof=1), giving Z.
+Use the full SVD Z = U S V^T. The first two score columns are Z @ V[:, :2].
+All explained-variance proportions are S_j^2 / sum_l S_l^2. The first two
+sum to 0.7899630944103119 (displayed as 79.0%). This percentage concerns
+total standardized observed variance, not a known fraction of pure signal.
+
+Panel (a) shows Z with all 360 rows and 50 variables, transposed after
+sorting observations by the known first factor. Variable order is unchanged.
+The heatmap limits are +/-2.4; colorbar extensions mark clipping. The sorting
+is solely for display and is not inferred from PCA. Panel (b) shows original
+PCA scores without reordering and is colored by the same known first factor.
+Panel (c) includes all 50 variance proportions, not just a selected prefix.
+
+The NPZ contains observations, factor_1, standardized, scores,
+explained_proportion, and display_order. The JSON records model parameters,
+definitions, source fingerprint, and approved-preview provenance.
+The default uses archived data and scores. --recompute regenerates the
+simulation and PCA; SVD signs can vary across numerical environments.
+Generated files go to outputs/data/, preserving the reference archive.

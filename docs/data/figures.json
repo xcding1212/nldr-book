@@ -178,6 +178,29 @@
       "recompute_heading": "Regenerate the original simulations",
       "recompute_note": "This regenerates all three original simulated datasets with NumPy default_rng seed 23 and the recorded draw order. No external data are downloaded and no embedding methods are fitted.",
       "recompute_command_label": "Regenerate the simulations"
+    },
+    {
+      "number": "3.2",
+      "slug": "figure-3-2",
+      "chapter": 3,
+      "chapter_title": "Geometry of High-Dimensional Data",
+      "title": "Ambient and effective dimension",
+      "summary": "A 50-variable simulation with two dominant signal directions, shown as a full heatmap, PCA scores, and the complete variance spectrum.",
+      "tags": ["ambient dimension", "effective dimension", "PCA", "factor model", "heatmap", "explained variance", "simulation"],
+      "stem": "figure_3_2",
+      "image": "assets/figure-3-2.png",
+      "width": 1974,
+      "height": 914,
+      "alt": "Three panels show (a) all 50 standardized variables and 360 observations ordered by the known first generating factor, (b) the first two PCA scores colored by that factor, and (c) all 50 variance components. Both colorbars and the 79.0 percent combined-variance annotation are below the plots.",
+      "caption": "Ambient dimension and dominant directions in a simulated two-factor signal model with Gaussian noise. Panel (a) displays all 360 observations and 50 column-standardized variables, with observations ordered by the known first generating factor. Panel (b) shows the first two PCA scores from the same standardized data, colored by that factor. Panel (c) includes all 50 variance components; the first two explain 79.0% of total standardized variance. Two dominant signal directions do not imply an exactly rank-two noisy data matrix.",
+      "facts": ["360 observations", "50 measured variables", "First two PCs: 79.0%"],
+      "notes": ["Heatmap column order is a display aid using the known generating factor, not an ordering inferred from PCA. Horizontal positions are ordered display positions, not original observation IDs. Variable order is unchanged. Color values outside +/-2.4 standardized units are clipped, as shown by the colorbar extensions.", "PCA uses column centering and division by sample standard deviations (ddof=1). Scatter colors indicate the known first generating factor, not estimated latent coordinates or biological labels. Noise contributes variance beyond the first two components; the observed sample matrix has numerical rank 50."],
+      "data_note": "No external dataset is used. Seed 31 generates 360 observations in 50 variables from two correlated factors, random loadings, and Gaussian noise. The package includes observations, the known first factor, standardized data, reviewed PCA scores, all variance proportions, and heatmap ordering. DATA_SOURCE.txt records the model and RNG call order. The script and notebook are standalone; reference data/ files are preserved and generated results go to outputs/data/.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the simulation and PCA",
+      "recompute_note": "This regenerates the original seed-31 observations and recomputes PCA with the original standardization. No external data are downloaded. SVD signs can vary across numerical environments; the default archived coordinates preserve the approved display.",
+      "recompute_command_label": "Regenerate data and PCA"
     }
   ]
 }

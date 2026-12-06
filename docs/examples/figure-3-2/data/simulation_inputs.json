@@ -1,0 +1,59 @@
+{
+  "figure": "3.2",
+  "seed": 31,
+  "n_observations": 360,
+  "n_features": 50,
+  "model": {
+    "factor_1_sd": 1.25,
+    "factor_2": "0.55 * factor_1 + independent Gaussian innovation",
+    "factor_2_innovation_sd": 0.75,
+    "base_loading_sd": 0.16,
+    "first_loading_row_columns_1_to_25_uniform_increment": [
+      0.7,
+      1.15
+    ],
+    "second_loading_row_columns_26_to_50_uniform_increment": [
+      0.5,
+      0.9
+    ],
+    "noise_sd": 0.42
+  },
+  "standardization": "Column centering and division by sample SD with ddof=1.",
+  "pca": "SVD of the same standardized 360-by-50 data; scores = Z @ V[:, :2].",
+  "heatmap_ordering": "All columns ordered by the known first generating factor; variable order is unchanged. This is a display ordering, not inferred from PCA.",
+  "heatmap_color_limits": [
+    -2.4,
+    2.4
+  ],
+  "colorbar_extensions_indicate_clipping": true,
+  "first_two_explained_variance_percent": 78.99630944103119,
+  "observed_matrix_rank": 50,
+  "interpretation": "Two dominant directions in a two-factor signal model, not an exactly rank-two noisy observed dataset. Panel (b) colors are the known generating factor, not estimated latent coordinates. All 50 variance components are shown.",
+  "array_shapes": {
+    "observations": [
+      360,
+      50
+    ],
+    "factor_1": [
+      360
+    ],
+    "standardized": [
+      360,
+      50
+    ],
+    "scores": [
+      360,
+      2
+    ],
+    "explained_proportion": [
+      50
+    ],
+    "display_order": [
+      360
+    ]
+  },
+  "source_sha256": "f59611061008c6e051f4b8edd099ccfb8fd5d4c421cfdada3e3ae697d49af300",
+  "approved_preview_png_sha256": "1b3fd6da6285318c5264494d211431904fef1c607abe11b03c4d337663e73736",
+  "approved_preview_source_sha256": "fff818981f96073d8a1c83f97e2031e4149cb42c462f5a8c2937a026149579f5",
+  "reference_archive_sha256": "3325dc232ccb38ddf1a2822945214c9f58fe9ed72ce87034867529a53cb24898"
+}

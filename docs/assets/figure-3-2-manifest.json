@@ -1,0 +1,20 @@
+{
+  "figure": "3.2",
+  "seed": 31,
+  "n_observations": 360,
+  "n_features": 50,
+  "first_two_explained_variance_percent": 78.99630944103119,
+  "heatmap_ordering": "Columns ordered by the known first generating factor.",
+  "data_source": "simulated two-factor signal plus Gaussian noise",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-3-2/figure_3_2.py": "f59611061008c6e051f4b8edd099ccfb8fd5d4c421cfdada3e3ae697d49af300",
+    "examples/figure-3-2/figure_3_2.ipynb": "87c158f13e4bf7b15400bd986bb07e7da27547af226e240231486451d1833411",
+    "examples/figure-3-2/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-3-2/README.txt": "650d6e8397ce75c560bdf7f836381f7a6910d07f40abb02eb9d5241c4107a308",
+    "examples/figure-3-2/DATA_SOURCE.txt": "e3ee20550657b4c5b0aae9ce46e6808309c1df3280e43bb5c1d73c18edc7c037",
+    "examples/figure-3-2/data/simulation_inputs.npz": "3325dc232ccb38ddf1a2822945214c9f58fe9ed72ce87034867529a53cb24898",
+    "examples/figure-3-2/data/simulation_inputs.json": "3dea81ed56e346a39bc492e2dc32c7eaa39389fd56fa8c1d4cb68a70f7f45ad9",
+    "assets/figure-3-2.png": "1b3fd6da6285318c5264494d211431904fef1c607abe11b03c4d337663e73736"
+  }
+}

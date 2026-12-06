@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, and 3.1.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, and 3.1-3.2.
 
 ## Website
 
@@ -107,6 +107,17 @@ all three datasets with the original seed 23 and RNG call order. These are
 separate simulated examples, not different embeddings of one sample. Group
 and branch colors are categorical; only the middle panel uses a continuous
 factor color scale. No external dataset is needed.
+
+## Reproduce Figure 3.2
+
+Download the complete example or open `docs/examples/figure-3-2/`. Install its
+requirements, then run `python figure_3_2.py --rgb --output-dir outputs`.
+The standalone script and notebook reproduce the approved full-data heatmap,
+PCA scores, and all 50 variance components from the included reference inputs.
+The heatmap is ordered by the known first generating factor, not inferred
+PCA coordinates. The first two PCs explain 79.0% of standardized variance;
+the noisy observed matrix is not exactly rank two. Use `--recompute` to
+regenerate the seed-31 simulation and PCA. No external dataset is needed.
 
 ## Updates
 

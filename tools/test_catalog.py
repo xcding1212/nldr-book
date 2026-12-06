@@ -64,6 +64,18 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Regenerate the simulations", html)
         self.assertNotIn("downloads the original counts", html)
 
+    def test_dimension_example_explains_ordering_and_noisy_full_rank_data(self):
+        figure = next(item for item in self.figures if item["number"] == "3.2")
+        self.assertEqual(figure["chapter"], 3)
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("all 360 observations and 50", html)
+        self.assertIn("not an ordering inferred from PCA", html)
+        self.assertIn("all 50 variance components", html)
+        self.assertIn("79.0% of total standardized variance", html)
+        self.assertIn("not imply an exactly rank-two", html)
+        self.assertIn("Regenerate data and PCA", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
