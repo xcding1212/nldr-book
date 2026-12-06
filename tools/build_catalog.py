@@ -85,7 +85,8 @@ def render_figure(figure, header, footer, previous=None, following=None, directo
     data_link = f'<a class="text-link" href="../examples/{slug}/DATA_SOURCE.txt">Data source and license</a>' if figure["data_links"] else ''
     refit_heading = escape(figure.get("recompute_heading", "Refit from the original data"))
     refit_note = escape(figure.get("recompute_note", "This downloads the original counts when needed. A refitted t-SNE configuration may differ slightly from the reviewed display."))
-    recompute = (f'<details><summary>{refit_heading}</summary><p>{refit_note}</p>' + command_block('Recompute the embedding', f'python {stem}.py --recompute --rgb --output-dir outputs') + '</details>') if figure["recompute"] else ''
+    refit_label = figure.get("recompute_command_label", "Recompute the embedding")
+    recompute = (f'<details><summary>{refit_heading}</summary><p>{refit_note}</p>' + command_block(refit_label, f'python {stem}.py --recompute --rgb --output-dir outputs') + '</details>') if figure["recompute"] else ''
     previous_link = f'<a href="{previous["slug"]}.html">Previous: Figure {escape(previous["number"])}</a>' if previous else '<a href="../index.html#code">All figures</a>'
     next_link = f'<a href="{following["slug"]}.html">Next: Figure {escape(following["number"])}</a>' if following else '<a href="../index.html#code">All figures</a>'
     css = asset_version(directory / "styles.css")

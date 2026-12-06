@@ -1,0 +1,25 @@
+{
+  "figure": "2.2",
+  "data_seed": 2026,
+  "pair_dimensions": [
+    2,
+    10,
+    50,
+    200
+  ],
+  "pairs_per_dimension": 50000,
+  "ratio_observations": 280,
+  "ratio_repetitions": 20,
+  "data_source": "locally simulated unit-hypercube distances",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-2-2/figure_2_2.py": "3f321b2b0d701639f41e704199967aeee4628f727a89663f6d19160416d84f1e",
+    "examples/figure-2-2/figure_2_2.ipynb": "8794d90b4a20dae60cd2d7a9d1c15874588b7d0c08d2019994bb70b92b8bd638",
+    "examples/figure-2-2/requirements.txt": "168ec6bddeecc4ebed0bc18e6b99bae3be3c3921b5ad199fc89d5e6897b1999a",
+    "examples/figure-2-2/README.txt": "b837b722c4c9b7ebe64e30ea5328e1164096dc2e74b6e626ac65395018112e2a",
+    "examples/figure-2-2/DATA_SOURCE.txt": "d7ea9719f26a37730276184388c00821fec6a29a1a2fdb18476fb070de198b04",
+    "examples/figure-2-2/data/simulation_inputs.npz": "efa700324409ef6c3959fd6e23942c88fe5ceb24d26f863e51a2131b775292f6",
+    "examples/figure-2-2/data/simulation_inputs.json": "b38587b98c74d2de632d13e8c177e5fbeab78bff79fdb58ae3f88bdb7843b8ec",
+    "assets/figure-2-2.png": "6892a207e5dd6aa902c486eba891e6670d88c909ebb0aa6cbc9453bb001e6eb4"
+  }
+}

@@ -1,0 +1,29 @@
+Figure 2.2: Simulation and KDE provenance
+
+All data are simulated locally with NumPy default_rng and seed 2026.
+No external data are used or downloaded.
+
+The neighbor-ratio experiment is simulated first. For each dimension in
+[2, 5, 10, 20, 50, 100, 200], generate 20 independent samples of 280 uniform
+observations in [0,1]^p. Exclude self-distances. For each observation, compute
+its nearest/farthest distance ratio, then average across observations.
+The plotted mean and empirical 10th-90th percentiles are across these
+20 sample averages. The percentile band is not a confidence interval.
+
+After the ratio experiment, generate 50,000 independent point pairs for each
+dimension in [2, 10, 50, 200], retaining that order. Normalize the Euclidean
+distances by their empirical mean separately within each dimension.
+
+Use Gaussian kernel density estimates with Scott's bandwidth rule. For a
+nonnegative grid x, evaluate KDE(x) + KDE(-x), reflecting the kernel at zero.
+This preserves total density mass on the nonnegative half-line. Gaussian
+kernels are a smoothing device, not an assumption of normally distributed
+distances. Density estimates use all samples and are not renormalized within
+the displayed window. The reference at normalized distance 1 is the empirical
+mean, not necessarily the theoretical mean.
+
+The NPZ file includes four normalized-distance vectors of length 50,000,
+the seven comparison dimensions, and the 7-by-20 replicate ratio averages.
+Raw high-dimensional point-pair arrays are regenerated from the seed rather
+than bundled. The JSON records parameters, bandwidths, means, and provenance
+linking these inputs to the approved KDE rendering.

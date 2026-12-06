@@ -45,6 +45,14 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_figures([self.figures[0], deepcopy(self.figures[0])])
 
+    def test_kde_page_explains_estimator_and_percentile_band(self):
+        figure = next(item for item in self.figures if item["number"] == "2.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("not a confidence interval", html)
+        self.assertIn("smoothed empirical densities", html)
+        self.assertIn("Regenerate the simulation", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_coverage_example_uses_chapter_two_and_explains_zero_hits(self):
         figure = next(item for item in self.figures if item["number"] == "2.1")
         self.assertEqual(figure["chapter"], 2)

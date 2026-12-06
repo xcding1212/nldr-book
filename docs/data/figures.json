@@ -109,6 +109,29 @@
       "data_note": "No external dataset is used. NumPy default_rng with seed 20260831 generates 200 sample observations and 200,000 test locations in the 20-dimensional unit cube. The package includes the 200-by-20 sample, covered counts, percentages, parameters, and interpretation notes. The large test array is regenerated from the seed instead of bundled in full. DATA_SOURCE.txt in the complete example explains the simulation.",
       "data_links": [],
       "recompute": false
+    },
+    {
+      "number": "2.2",
+      "slug": "figure-2-2",
+      "chapter": 2,
+      "chapter_title": "Curse of Dimensionality",
+      "title": "Distance concentration",
+      "summary": "Smooth empirical distance densities and nearest/farthest ratios for uniform unit-cube simulations.",
+      "tags": ["distance concentration", "KDE", "kernel density", "nearest neighbor", "simulation", "unit cube"],
+      "stem": "figure_2_2",
+      "image": "assets/figure-2-2.png",
+      "width": 1961,
+      "height": 872,
+      "alt": "Panel (a) shows smooth empirical densities of mean-normalized distances at dimensions 2, 10, 50, and 200, becoming narrower near one. Panel (b) shows the mean nearest/farthest distance ratio increasing with dimension, with an empirical percentile band.",
+      "caption": "Distance concentration for independent uniform observations in unit hypercubes. Panel (a) shows Gaussian KDEs of 50,000 pairwise distances per dimension, divided by their empirical mean, at dimensions 2, 10, 50, and 200. Scott's bandwidth rule and reflection at zero are used. These are smoothed empirical densities, not theoretical density formulas. Panel (b) averages each observation's nearest/farthest nonself distance ratio within samples of 280 observations, then averages across 20 replicate samples. The shaded band is the empirical 10th-90th percentile range of those sample averages, not a confidence interval.",
+      "facts": ["50,000 distance pairs per dimension", "280 observations per ratio sample", "20 ratio replicates"],
+      "notes": ["All distances are normalized using their full-sample empirical mean. KDEs use the entire sample and are not renormalized within a cropped plotting window. Gaussian smoothing kernels do not assume normally distributed distances.", "The right-panel dimension axis is logarithmic, with the actual simulated dimensions labeled. The percentile band retains its true width. Both panels preserve the original simulation and RNG call order, with seed 2026."],
+      "data_note": "No external dataset is used. The archive contains four normalized-distance vectors of length 50,000, seven comparison dimensions, and a 7-by-20 matrix of replicate mean ratios. Raw point arrays can be regenerated from seed 2026. Reference data/ files are preserved; generated inputs and summaries are saved separately in outputs/data/. See DATA_SOURCE.txt in the complete example for the simulation and KDE definitions.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the original simulation",
+      "recompute_note": "This regenerates the neighbor-ratio samples first and then all four normalized-distance samples with seed 2026, preserving the original RNG call order. No external dataset is downloaded.",
+      "recompute_command_label": "Regenerate the simulation"
     }
   ]
 }

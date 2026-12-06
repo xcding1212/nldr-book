@@ -1,0 +1,65 @@
+{
+  "seed": 2026,
+  "n_pairs_per_dimension": 50000,
+  "right_panel_n_points": 280,
+  "right_panel_repetitions": 20,
+  "density_method": "Gaussian KDE, Scott rule, reflection at zero; no display-window renormalization.",
+  "curves": [
+    {
+      "dimension": 2,
+      "observations": 50000,
+      "scott_factor": 0.11486983549970342,
+      "bandwidth": 0.0546958454544527,
+      "displayed_probability_mass": 1.0000000000000018
+    },
+    {
+      "dimension": 10,
+      "observations": 50000,
+      "scott_factor": 0.11486983549970342,
+      "bandwidth": 0.02229398934844441,
+      "displayed_probability_mass": 1.0000000000000027
+    },
+    {
+      "dimension": 50,
+      "observations": 50000,
+      "scott_factor": 0.11486983549970342,
+      "bandwidth": 0.009657322692767424,
+      "displayed_probability_mass": 1.0000000000000027
+    },
+    {
+      "dimension": 200,
+      "observations": 50000,
+      "scott_factor": 0.11486983549970342,
+      "bandwidth": 0.004800721148415457,
+      "displayed_probability_mass": 1.0000000000000027
+    }
+  ],
+  "right_panel_mean_ratios": [
+    0.030696655378161474,
+    0.1662403550754652,
+    0.3189050596352906,
+    0.472659644410139,
+    0.6352593709428047,
+    0.7281463114591944,
+    0.8004035862196369
+  ],
+  "original_generator_sha256": "c8fa698d562368ce06a5ca3b30a21d13829c1cb26c81a4cb98d7a9e3eeecd11a",
+  "figure": "2.2",
+  "pair_dimensions": [
+    2,
+    10,
+    50,
+    200
+  ],
+  "comparison_dimensions": [
+    2,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200
+  ],
+  "approved_preview_png_sha256": "6892a207e5dd6aa902c486eba891e6670d88c909ebb0aa6cbc9453bb001e6eb4",
+  "data_source": "Original simulated numerical samples; no coordinates recovered from an image."
+}
