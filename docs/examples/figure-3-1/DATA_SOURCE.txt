@@ -1,0 +1,40 @@
+Figure 3.1: Simulation provenance
+
+No external dataset is used. The figure shows three independent geometric
+examples in two coordinates, not three fitted embeddings of one dataset.
+All arrays retain the original NumPy default_rng seed 23 and draw order.
+
+Panel (a): Three anisotropic Gaussian groups, 260 observations each.
+Generate standard-normal row vectors z and transform them as
+z @ diag(scales) @ rotation(angle).T + center, where rotation is the
+usual two-dimensional rotation matrix. The parameters are:
+  center (-1.7, 0.7), scales (0.42, 0.18), angle -0.45 radians;
+  center (0.05, -0.9), scales (0.36, 0.22), angle 0.25 radians;
+  center (1.55, 0.85), scales (0.45, 0.17), angle 0.62 radians.
+Colors are categorical group identifiers.
+
+Panel (b): Let t be 780 equally spaced values from -3.2 to 3.2 inclusive.
+Set x = t + Gaussian noise of standard deviation 0.12 and
+y = 0.55*sin(1.2*t) + Gaussian noise of standard deviation 0.16.
+The noises are independent. Color denotes the generating factor t,
+not a fitted pseudotime or an estimated cluster label.
+
+Panel (c): The trunk uses 220 equally spaced values u in [0,1.55].
+Its x coordinates are u plus Gaussian noise of SD 0.06; its y coordinates
+are Gaussian noise of SD 0.07. Each branch has 270 equally spaced values
+v in [0,2.2]. Both branch x coordinates are 1.55 + v plus Gaussian noise
+of SD 0.065. Upper y is 0.12 + 0.57*v plus Gaussian noise of SD 0.075;
+lower y is -0.12 - 0.57*v plus independent noise of the same SD.
+The trunk, upper branch, and lower branch use categorical colors.
+This schematic does not infer biological differentiation or temporal order.
+
+RNG calls occur in this order: three group samples, continuous x noise,
+continuous y noise, trunk x noise, trunk y noise, upper x noise, upper y
+noise, lower x noise, lower y noise. There are 780, 780, and 760 observations
+in the three panels. Coordinate units and scales are arbitrary.
+
+The archive contains clusters, trajectory (the generating factor),
+continuum, trunk_points, upper_branch, and lower_branch. The JSON records
+parameters, shapes, source fingerprint, and approved-preview provenance.
+The default uses archived observations. --recompute regenerates them;
+new outputs go to outputs/data/ without changing the reference archive.

@@ -1,0 +1,107 @@
+{
+  "figure": "3.1",
+  "seed": 23,
+  "sample_counts": {
+    "separated_groups": 780,
+    "continuous_variation": 780,
+    "branching_structure": 760
+  },
+  "cluster_parameters": [
+    {
+      "center": [
+        -1.7,
+        0.7
+      ],
+      "scales": [
+        0.42,
+        0.18
+      ],
+      "angle": -0.45,
+      "size": 260
+    },
+    {
+      "center": [
+        0.05,
+        -0.9
+      ],
+      "scales": [
+        0.36,
+        0.22
+      ],
+      "angle": 0.25,
+      "size": 260
+    },
+    {
+      "center": [
+        1.55,
+        0.85
+      ],
+      "scales": [
+        0.45,
+        0.17
+      ],
+      "angle": 0.62,
+      "size": 260
+    }
+  ],
+  "continuous_parameters": {
+    "factor_range": [
+      -3.2,
+      3.2
+    ],
+    "size": 780,
+    "horizontal_noise_sd": 0.12,
+    "vertical_noise_sd": 0.16,
+    "amplitude": 0.55,
+    "frequency": 1.2
+  },
+  "branch_parameters": {
+    "trunk_range": [
+      0.0,
+      1.55
+    ],
+    "trunk_size": 220,
+    "branch_range": [
+      0.0,
+      2.2
+    ],
+    "each_branch_size": 270,
+    "trunk_x_noise_sd": 0.06,
+    "trunk_y_noise_sd": 0.07,
+    "branch_x_noise_sd": 0.065,
+    "branch_y_noise_sd": 0.075,
+    "branch_y_offset": 0.12,
+    "branch_slope": 0.57
+  },
+  "interpretation": "Three separate two-dimensional simulated datasets, not three embeddings of the same observations. Group and branch colors are categorical. Only panel (b) uses a continuous factor color scale. Coordinate units are arbitrary; the branches do not establish temporal or biological direction.",
+  "array_shapes": {
+    "clusters": [
+      3,
+      260,
+      2
+    ],
+    "trajectory": [
+      780
+    ],
+    "continuum": [
+      780,
+      2
+    ],
+    "trunk_points": [
+      220,
+      2
+    ],
+    "upper_branch": [
+      270,
+      2
+    ],
+    "lower_branch": [
+      270,
+      2
+    ]
+  },
+  "source_sha256": "aec0217cb11b8d0a006607e8840d348df7344065103d24cf8a6f24b3f087e5d6",
+  "approved_preview_png_sha256": "689480a3c40ba91793cf593ef03993fa04bdc3b3c31823d26ac2c0a97cc472b1",
+  "approved_preview_source_sha256": "8463a24ff33c21960324198f349e34c9a3dc65514c089ac3261cbd114d258936",
+  "reference_archive_sha256": "7286b6905dd9addf13468a8d1b11a9f63b410a6337a906d1ea35f0365b6dafbd"
+}

@@ -53,6 +53,17 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("does not establish an inherent failure", html)
         self.assertIn("Regenerate data and embeddings", html)
 
+    def test_geometric_patterns_are_separate_simulations_not_embeddings(self):
+        figure = next(item for item in self.figures if item["number"] == "3.1")
+        self.assertEqual(figure["chapter"], 3)
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("three separate simulated datasets", html)
+        self.assertIn("not three embeddings", html)
+        self.assertIn("Only panel (b) uses the continuous factor", html)
+        self.assertIn("not inferred temporal or biological direction", html)
+        self.assertIn("Regenerate the simulations", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

@@ -1,0 +1,21 @@
+{
+  "figure": "3.1",
+  "seed": 23,
+  "sample_counts": {
+    "separated_groups": 780,
+    "continuous_variation": 780,
+    "branching_structure": 760
+  },
+  "data_source": "three separate two-dimensional simulated datasets",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-3-1/figure_3_1.py": "aec0217cb11b8d0a006607e8840d348df7344065103d24cf8a6f24b3f087e5d6",
+    "examples/figure-3-1/figure_3_1.ipynb": "49fc58bffb9f2b0f8176bf746b3b67f054726805165b7bbf2f48a298be5b7402",
+    "examples/figure-3-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-3-1/README.txt": "89f364b54d2ed68a48d96bfa3cc6606bfcd61bcec5b1cf49781245d632a04fe1",
+    "examples/figure-3-1/DATA_SOURCE.txt": "a7cac017ad5d79c937880de98ea50d38520d0528934ad381467a81c46ad70474",
+    "examples/figure-3-1/data/simulation_inputs.npz": "7286b6905dd9addf13468a8d1b11a9f63b410a6337a906d1ea35f0365b6dafbd",
+    "examples/figure-3-1/data/simulation_inputs.json": "48924134aecc05d89faf17685954b97020894cba28630e452c016b200a69c8b5",
+    "assets/figure-3-1.png": "689480a3c40ba91793cf593ef03993fa04bdc3b3c31823d26ac2c0a97cc472b1"
+  }
+}

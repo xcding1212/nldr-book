@@ -155,6 +155,29 @@
       "recompute_heading": "Regenerate the model and refit both embeddings",
       "recompute_note": "This regenerates the same latent curve, orthonormal mixing, Gaussian noise, corrected 4-NN graphs, and both t-SNE fits with the recorded seeds. Numerical refits can vary slightly across environments; the default archived fits preserve the reviewed image.",
       "recompute_command_label": "Regenerate data and embeddings"
+    },
+    {
+      "number": "3.1",
+      "slug": "figure-3-1",
+      "chapter": 3,
+      "chapter_title": "Geometry of High-Dimensional Data",
+      "title": "Geometric patterns in data",
+      "summary": "Three simulated examples of separated groups, continuous variation, and branching structure.",
+      "tags": ["geometry", "clusters", "continuous variation", "branching", "simulation", "underlying factor"],
+      "stem": "figure_3_1",
+      "image": "assets/figure-3-1.png",
+      "width": 1980,
+      "height": 915,
+      "alt": "Three panels show (a) three separated Gaussian groups, (b) noisy continuous variation along a sinusoidal curve colored by its generating factor, and (c) a shared trunk with two branches. Legends and the middle panel's horizontal colorbar are placed below the plots.",
+      "caption": "Simulated geometric patterns in data. Panel (a) contains three anisotropic Gaussian groups with 260 observations each. Panel (b) contains 780 noisy observations along a sinusoidal curve; color represents a generating factor ranging from -3.2 to 3.2. Panel (c) contains a trunk of 220 observations and two branches of 270 observations each. These are three separate simulated datasets, not three embeddings of the same observations. Different geometric patterns can call for different notions of preservation in a low-dimensional representation.",
+      "facts": ["Three simulated datasets", "Seed 23", "External legends"],
+      "notes": ["Group and branch colors in panels (a) and (c) are categorical. Only panel (b) uses the continuous factor color scale. Reusing a color between panels does not identify corresponding observations.", "Coordinate units are arbitrary, and the panels use different coordinate scales. Branching structure is a geometric illustration, not inferred temporal or biological direction. The original seed, observations, and continuous factor are unchanged from the original simulation."],
+      "data_note": "No external dataset is used. The package includes the three Gaussian groups, continuous-factor values and observations, trunk observations, and both branch arrays. DATA_SOURCE.txt records all distributions, parameters, sample sizes, and the seed-23 RNG call order. Reference data/ files are preserved; generated data and metadata go to outputs/data/. The script and notebook are standalone and do not require other book modules.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the original simulations",
+      "recompute_note": "This regenerates all three original simulated datasets with NumPy default_rng seed 23 and the recorded draw order. No external data are downloaded and no embedding methods are fitted.",
+      "recompute_command_label": "Regenerate the simulations"
     }
   ]
 }
