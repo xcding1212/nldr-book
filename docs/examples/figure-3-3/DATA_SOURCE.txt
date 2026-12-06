@@ -1,0 +1,46 @@
+Figure 3.3: Simulation and neighborhood provenance
+
+No real patient dataset is used. The observations are simulated with NumPy
+default_rng seed 44. There are 120 observations and three measured variables.
+
+Generate a clinical score c from N(0,1). Generate physiology u as 0.45*c
+plus an independent N(0,0.75^2) innovation. Construct biomarker A as
+1.1*c + 0.25*u plus independent Gaussian noise of SD 0.32. Construct
+biomarker B as -0.25*c + 0.95*u plus independent noise of the same SD.
+Generate the laboratory measurement as 1000 plus independent Gaussian
+noise of SD 195, independent of both generating coordinates.
+
+RNG calls occur in this order: clinical score, physiology innovation,
+biomarker A noise, biomarker B noise, laboratory noise. The measured
+matrix has columns [biomarker A, biomarker B, laboratory measurement].
+The clinical_coordinates array contains the known coordinates [c,u].
+These are simulation factors, not fitted coordinates or clinical annotations.
+
+For raw and standardized data, compute the five closest nonself observations
+using Euclidean distance in all three measured variables. Standardization
+subtracts each column's sample mean and divides by its sample SD (ddof=1).
+The helper queries k+1 neighbors for an explicitly supplied target row,
+removes the target index, and retains the first k=5 remaining observations.
+
+For every observation, count overlap between its raw and standardized sets.
+Select the first observation attaining the smallest overlap. This preserves
+the original deliberate illustrative selection, rather than choosing a
+random patient or evaluating typical performance. The focal index here
+is 0 (observation 1). Its raw neighbors have zero-based indices
+[44, 7, 107, 106, 116]; its standardized neighbors are [78, 19, 28, 18, 25].
+The two sets are disjoint. The known generating coordinates are not used
+to calculate these distances or choose the focal observation.
+
+Panels (a) and (b) display columns 1 and 3 only. Thus displayed link lengths
+are projected views of relationships defined in three variables. Panel (c)
+shows the same relationships in the known coordinates, not a learned embedding.
+The example illustrates sensitivity to representation and measurement scale;
+it does not imply that standardization is universally appropriate.
+
+The archive includes measurements, clinical_coordinates, standardized,
+raw_neighbors_all, standardized_neighbors_all, overlap, target,
+raw_neighbors, and standardized_neighbors. The JSON records parameters,
+definitions, source fingerprint, and approved-preview provenance.
+Default reproduction uses the reviewed archive. --recompute regenerates
+the original model and neighborhood selection. New results go to
+outputs/data/, preserving the reference data/ files.

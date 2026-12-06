@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, and 3.1-3.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, and 3.1-3.3.
 
 ## Website
 
@@ -118,6 +118,18 @@ The heatmap is ordered by the known first generating factor, not inferred
 PCA coordinates. The first two PCs explain 79.0% of standardized variance;
 the noisy observed matrix is not exactly rank two. Use `--recompute` to
 regenerate the seed-31 simulation and PCA. No external dataset is needed.
+
+## Reproduce Figure 3.3
+
+Download the complete example or open `docs/examples/figure-3-3/`. Install its
+requirements, then run `python figure_3_3.py --rgb --output-dir outputs`.
+The standalone script and notebook reproduce the approved display from the
+included observations and neighbor lists. Both distances use all three
+measured variables, although panels (a) and (b) display only two. The focal
+case deliberately minimizes overlap; it is not a representative performance
+comparison. Panel (c) shows known generating coordinates, not a learned
+embedding. Use `--recompute` to regenerate the seed-44 simulation and original
+focal selection. No external dataset is needed.
 
 ## Updates
 

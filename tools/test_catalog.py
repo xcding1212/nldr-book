@@ -76,6 +76,17 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Regenerate data and PCA", html)
         self.assertNotIn("downloads the original counts", html)
 
+    def test_neighborhood_example_explains_full_input_and_deliberate_focal_choice(self):
+        figure = next(item for item in self.figures if item["number"] == "3.3")
+        self.assertEqual(figure["chapter"], 3)
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("both five-neighbor sets use all three variables", html)
+        self.assertIn("deliberately selected", html)
+        self.assertIn("not a learned embedding", html)
+        self.assertIn("not a guarantee that standardization", html)
+        self.assertIn("Regenerate data and neighborhoods", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

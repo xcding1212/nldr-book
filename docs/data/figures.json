@@ -201,6 +201,29 @@
       "recompute_heading": "Regenerate the simulation and PCA",
       "recompute_note": "This regenerates the original seed-31 observations and recomputes PCA with the original standardization. No external data are downloaded. SVD signs can vary across numerical environments; the default archived coordinates preserve the approved display.",
       "recompute_command_label": "Regenerate data and PCA"
+    },
+    {
+      "number": "3.3",
+      "slug": "figure-3-3",
+      "chapter": 3,
+      "chapter_title": "Geometry of High-Dimensional Data",
+      "title": "Representation and neighborhoods",
+      "summary": "How measurement scale changes five-neighbor sets before and after standardization, with known generating coordinates shown for reference.",
+      "tags": ["representation", "standardization", "scaling", "nearest neighbors", "Euclidean distance", "preprocessing", "simulation"],
+      "stem": "figure_3_3",
+      "image": "assets/figure-3-3.png",
+      "width": 2011,
+      "height": 914,
+      "alt": "Three white panels show a focal observation and five raw-data neighbors in orange dashed links, five standardized-data neighbors in teal solid links, and both sets in known latent coordinates. One shared legend is below the plots. The first two panels display two variables, while distances use all three measured variables.",
+      "caption": "Representation-dependent neighborhoods in 120 simulated observations with three measured variables. Panels (a) and (b) display biomarker A and the laboratory measurement in raw and standardized coordinates, but both five-neighbor sets use all three variables. Panel (c) shows the same sets in known generating coordinates, which are not used to select neighbors or the focal observation. The focal observation is deliberately selected to minimize overlap between the two sets. This illustrates sensitivity to representation, not a guarantee that standardization gives scientifically preferable neighborhoods.",
+      "facts": ["120 simulated observations", "Three-variable distances", "Five neighbors per representation"],
+      "notes": ["Biomarker B is included in distance but is not displayed in panels (a) and (b). The plotted link lengths are therefore projected views of relationships defined in three measured variables. Standardization centers columns and divides by their sample standard deviations (ddof=1).", "The focal case is the first observation attaining minimum overlap between the raw and standardized sets. It is observation 1 (zero-based index 0), and its two five-neighbor sets are disjoint. This deliberate illustrative choice is not a randomly selected or typical performance case.", "The high-range laboratory variable is generated independently of the known factors. Standardization changes numerical weighting but does not automatically remove irrelevant variation. Panel (c) is a known reference view, not a learned embedding or a real patient analysis."],
+      "data_note": "No external dataset is used. Seed 44 generates 120 observations with two informative biomarkers and an independent high-range laboratory measurement. The package includes all measurements, known coordinates, standardized data, neighbor lists for every observation, overlap counts, the focal index, and both displayed neighbor sets. DATA_SOURCE.txt records distributions and the selection rule. Reference data/ files are preserved; generated results go to outputs/data/. The script and notebook are standalone.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the simulation and neighborhoods",
+      "recompute_note": "This regenerates the original seed-44 measurements, both full-three-variable Euclidean neighborhood lists, and the first minimum-overlap focal observation. Self is excluded, and the known generating coordinates are not used for neighborhood or focal selection. No external data are downloaded.",
+      "recompute_command_label": "Regenerate data and neighborhoods"
     }
   ]
 }

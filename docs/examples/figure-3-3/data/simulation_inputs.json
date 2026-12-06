@@ -1,0 +1,78 @@
+{
+  "figure": "3.3",
+  "seed": 44,
+  "n_observations": 120,
+  "n_measured_variables": 3,
+  "n_neighbors": 5,
+  "model": {
+    "clinical_score_sd": 1.0,
+    "physiology": "0.45 * clinical_score + independent Gaussian innovation",
+    "physiology_innovation_sd": 0.75,
+    "biomarker_a": "1.1 * clinical_score + 0.25 * physiology + Gaussian noise of SD 0.32",
+    "biomarker_b": "-0.25 * clinical_score + 0.95 * physiology + Gaussian noise of SD 0.32",
+    "lab_mean": 1000,
+    "lab_sd": 195,
+    "lab_independent_of_generating_coordinates": true
+  },
+  "standardization": "Column centering and division by sample SD with ddof=1.",
+  "neighbor_metric": "Euclidean distance on all three raw or standardized measured variables, excluding self.",
+  "displayed_measurement_columns_zero_based": [
+    0,
+    2
+  ],
+  "focal_selection": "First observation attaining minimum overlap between raw and standardized five-neighbor sets; deliberately selected to illustrate a contrast.",
+  "focal_index_zero_based": 0,
+  "raw_neighbors_zero_based": [
+    44,
+    7,
+    107,
+    106,
+    116
+  ],
+  "standardized_neighbors_zero_based": [
+    78,
+    19,
+    28,
+    18,
+    25
+  ],
+  "selected_neighbor_overlap": 0,
+  "reference_coordinates": "Known generating coordinates, not a learned embedding; not used to select neighbors or the focal observation.",
+  "interpretation": "Scaling changes neighborhoods. The focal case is illustrative, not random or representative evidence that standardization always gives scientifically preferable neighbors. Biomarker B is used in distance but not displayed in panels (a) and (b).",
+  "array_shapes": {
+    "measurements": [
+      120,
+      3
+    ],
+    "clinical_coordinates": [
+      120,
+      2
+    ],
+    "standardized": [
+      120,
+      3
+    ],
+    "raw_neighbors_all": [
+      120,
+      5
+    ],
+    "standardized_neighbors_all": [
+      120,
+      5
+    ],
+    "overlap": [
+      120
+    ],
+    "target": [],
+    "raw_neighbors": [
+      5
+    ],
+    "standardized_neighbors": [
+      5
+    ]
+  },
+  "source_sha256": "6ec893c48e035618c3d79017b74b095bdc0ab04cb2aabc2f2177e99b5a857672",
+  "approved_preview_png_sha256": "81d1d2037031a0f1d89ebbc5889f0b0ad568a49186cbc08e5302da776d215236",
+  "approved_preview_source_sha256": "83c4fa7ed7b305075138bcd0c870edb15e8cb955c7df86a7f8a3185b9b4864f3",
+  "reference_archive_sha256": "3662b8ea0b8244cbca57d11138184dc90e5a1be8d9f6991030acb6330d4b49d0"
+}

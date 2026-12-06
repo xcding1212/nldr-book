@@ -1,0 +1,21 @@
+{
+  "figure": "3.3",
+  "seed": 44,
+  "n_observations": 120,
+  "n_measured_variables": 3,
+  "n_neighbors": 5,
+  "focal_index_zero_based": 0,
+  "selected_neighbor_overlap": 0,
+  "data_source": "simulated measurements and known generating coordinates",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-3-3/figure_3_3.py": "6ec893c48e035618c3d79017b74b095bdc0ab04cb2aabc2f2177e99b5a857672",
+    "examples/figure-3-3/figure_3_3.ipynb": "256d423ae09601340955778a8fe2643440c81824a5bdf2143d160871d1677276",
+    "examples/figure-3-3/requirements.txt": "168ec6bddeecc4ebed0bc18e6b99bae3be3c3921b5ad199fc89d5e6897b1999a",
+    "examples/figure-3-3/README.txt": "e05433eac428c2a0cc0aa17f1243368cab43f766f739e11fbf0e6b7987b2fa0e",
+    "examples/figure-3-3/DATA_SOURCE.txt": "8758d77ca8ccde86631eb6683b30c6e1ee54f75f7b98b61949d76699ca1a2087",
+    "examples/figure-3-3/data/simulation_inputs.npz": "3662b8ea0b8244cbca57d11138184dc90e5a1be8d9f6991030acb6330d4b49d0",
+    "examples/figure-3-3/data/simulation_inputs.json": "1a2ae1aa35b60cb02ac043373e184b7cd08329ca2f0bd3cbc895197b46f097b7",
+    "assets/figure-3-3.png": "81d1d2037031a0f1d89ebbc5889f0b0ad568a49186cbc08e5302da776d215236"
+  }
+}
