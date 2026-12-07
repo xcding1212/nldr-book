@@ -143,6 +143,19 @@ No neighborhood graph is measured or drawn. Use `--recompute` to regenerate
 the seed-20260906 coordinate noise and fixed site shift. No external data
 are needed.
 
+## Reproduce Figure 4.2
+
+Download the complete example or open `docs/examples/figure-4-2/`. Install its
+requirements, then run `python figure_4_2.py --rgb --output-dir outputs`.
+The standalone script and notebook reproduce the approved latent trajectory,
+noisy observations, and balanced batch-shift example from archived inputs.
+Three-neighbor relations are computed in all 40 dimensions. Red links show
+12 deterministic neighborhood disagreements, not necessarily scientific
+errors or large latent separations. The batch shift is applied to the same
+noisy observations. PCA is fitted separately for the two display panels.
+Use `--recompute` to regenerate the seed-20260906 simulation, graphs, and PCA.
+No external dataset is needed.
+
 ## Updates
 
 Examples are added after the author reviews them. Each example should document

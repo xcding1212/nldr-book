@@ -1,0 +1,168 @@
+{
+  "figure": "4.2",
+  "seed": 20260906,
+  "n_observations": 108,
+  "ambient_dimension": 40,
+  "noise_coordinate_sd": 0.15,
+  "state_grid": {
+    "start": 0.02,
+    "stop": 0.98,
+    "size": 108
+  },
+  "latent_curve": "(t, 0.40*sin(1.55*pi*t) + 0.16*t, 0, ..., 0)",
+  "noise_model": "Independent Gaussian coordinates; one realization reused in panels (b) and (c).",
+  "graph_definition": "Euclidean nonself 3-NN in all 40 dimensions, union-symmetrized into undirected edges.",
+  "n_latent_edges": 213,
+  "n_noisy_edges": 259,
+  "n_stable_edges": 20,
+  "n_disagreement_edges": 239,
+  "n_displayed_disagreement_edges": 12,
+  "displayed_subset_rule": "Sort disagreement pairs lexicographically; take every max(1, floor(count/12))-th pair, then the first 12. This deterministic subset is not a random sample or an estimated error rate.",
+  "disagreement_interpretation": "Noisy-graph edges absent from the latent graph; not automatically scientific errors or large latent separations.",
+  "batch_assignment": "Alternating identities along the state sequence; balanced construction, not randomized allocation.",
+  "observations_per_batch": [
+    54,
+    54
+  ],
+  "batch_2_shift": [
+    0.0,
+    0.0,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shifted_coordinate_indices_zero_based": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "pca": "Center columns without standardization, then SVD scores. Independently fitted for noisy and batch-shifted data; two-dimensional displays only, not inputs to the 3-NN graph.",
+  "pca_display_limits_shared": true,
+  "pca_equal_coordinate_aspect": true,
+  "shared_state_color_range": [
+    0.02,
+    0.98
+  ],
+  "marker_sizes_points_squared": {
+    "latent": 16,
+    "random_noise": 44,
+    "batch_shift": 44
+  },
+  "interpretation": "Synthetic illustration, not real patient data or a nonlinear-method performance comparison. The batch panel adds its shift to the same noisy vectors, not to the clean latent vectors.",
+  "array_shapes": {
+    "state": [
+      108
+    ],
+    "latent_coordinates": [
+      108,
+      2
+    ],
+    "latent_vectors": [
+      108,
+      40
+    ],
+    "noise": [
+      108,
+      40
+    ],
+    "noisy_vectors": [
+      108,
+      40
+    ],
+    "noisy_projection": [
+      108,
+      2
+    ],
+    "latent_neighbors": [
+      108,
+      3
+    ],
+    "noisy_neighbors": [
+      108,
+      3
+    ],
+    "latent_edges": [
+      213,
+      2
+    ],
+    "noisy_edges": [
+      259,
+      2
+    ],
+    "stable_edges": [
+      20,
+      2
+    ],
+    "disagreement_edges": [
+      239,
+      2
+    ],
+    "displayed_disagreement_edges": [
+      12,
+      2
+    ],
+    "batch": [
+      108
+    ],
+    "batch_shift": [
+      40
+    ],
+    "batch_vectors": [
+      108,
+      40
+    ],
+    "batch_projection": [
+      108,
+      2
+    ]
+  },
+  "source_sha256": "258df215bcf68d7efb6e99b578b87768bb4dd336e78b8da3eb2b05a6f2e2261b"
+}

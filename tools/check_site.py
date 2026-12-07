@@ -88,6 +88,8 @@ def check():
                                    "data/simulation_inputs.npz", "data/simulation_inputs.json"}),
         "figure-4-1": ("figure_4_1", {"figure_4_1.py", "figure_4_1.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                    "data/simulation_inputs.npz", "data/simulation_inputs.json"}),
+        "figure-4-2": ("figure_4_2", {"figure_4_2.py", "figure_4_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                   "data/simulation_inputs.npz", "data/simulation_inputs.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids
@@ -99,7 +101,7 @@ def check():
             assert set(archive.namelist()) == expected
             for name in archive.namelist():
                 assert archive.read(name) == (DOCS / "examples" / folder / name).read_bytes()
-    for slug in ("figure-1-2", "figure-1-3", "figure-1-4", "figure-2-1", "figure-2-2", "figure-2-3", "figure-3-1", "figure-3-2", "figure-3-3", "figure-4-1"):
+    for slug in ("figure-1-2", "figure-1-3", "figure-1-4", "figure-2-1", "figure-2-2", "figure-2-3", "figure-3-1", "figure-3-2", "figure-3-3", "figure-4-1", "figure-4-2"):
         manifest = json.loads((DOCS / "assets" / (slug + "-manifest.json")).read_text(encoding="utf-8"))
         for name, digest in manifest["files"].items():
             assert sha256((DOCS / name).read_bytes()).hexdigest() == digest, name

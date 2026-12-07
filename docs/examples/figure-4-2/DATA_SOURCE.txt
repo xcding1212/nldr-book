@@ -1,0 +1,52 @@
+Figure 4.2 - Synthetic observations, not real clinical or biomedical data.
+
+Source: the author's constructed simulation with NumPy default_rng seed
+20260906. No third-party dataset, external download, or raw patient data.
+
+There are n=108 observations in p=40 ambient coordinates. State values t
+are equally spaced from 0.02 to 0.98. The clean latent vector is
+  (t, 0.40*sin(1.55*pi*t) + 0.16*t, 0, ..., 0).
+One call to rng.normal(scale=0.15, size=(108,40)) generates independent
+Gaussian coordinate noise. This exact realization is used in both noisy
+cases. Noisy vectors are latent vectors plus this noise.
+
+PCA scores are the first two columns of U times the corresponding singular
+values after column centering, without standardization. PCA is fitted
+separately to the noisy and batch-shifted vectors. The panels share limits
+and equal aspect ratios, not a common PCA basis. PCA is only a display.
+
+For each observation, Euclidean squared distances in all 40 dimensions
+are sorted after setting its self-distance to infinity; the closest three
+nonself neighbors are retained. The directed lists are union-symmetrized
+as sorted, unique undirected pairs. There are 213 latent-graph edges and
+259 noisy-graph edges, with 20 common edges and 239 noisy-only edges.
+The latter are neighborhood disagreements, not automatically errors in
+scientific interpretation or large latent separations.
+
+The red display contains only 12 noisy-only edges. Sort pairs
+lexicographically, take every max(1, floor(239/12))=19-th pair starting at
+index zero, then retain the first 12. This is a deterministic illustrative
+subset, not random sampling, not a severity ranking, and not an error rate.
+All 20 retained edges are also drawn in gray in panel (b).
+
+Batch 2 consists of odd zero-based observation indices; Batch 1 consists
+of even indices. Thus each batch has 54 observations and spans the latent
+state range. This interleaving is balanced, not randomized allocation.
+Batch 2 receives an additive shift of 0.34 in coordinates 3 through 18
+(zero-based indices 2 through 17); all other shift coordinates are zero.
+The shift is added to the SAME noisy vectors as in panel (b). PCA is then
+refitted for the display in panel (c). No graph is computed for panel (c).
+
+All 17 archived arrays are included in data/simulation_inputs.npz, along
+with graph lists, the displayed red subset, batch identities, shift, and
+both PCA coordinate arrays. JSON metadata records their shapes and model.
+Reference inputs remain unchanged; regenerated outputs go to outputs/data/.
+
+The approved latent/noisy observations, seed, noise-only PCA fit, graph
+definitions, and 12-edge subset are unchanged from the original generator.
+The batch allocation was deliberately changed from a state threshold to
+alternating identities so batch and latent state are no longer split by
+construction. The shared color range is [0.02,0.98]. Larger markers in
+panels (b) and (c) improve visibility only and do not encode a variable.
+
+No performance ranking of dimension-reduction methods is intended.

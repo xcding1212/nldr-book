@@ -247,6 +247,29 @@
       "recompute_heading": "Regenerate the constructed schematic",
       "recompute_note": "This regenerates the same latent curve, seed-20260906 coordinate noise, interleaved site identities, and fixed site-2 shift. There is no external data download or embedding fit.",
       "recompute_command_label": "Regenerate the schematic"
+    },
+    {
+      "number": "4.2",
+      "slug": "figure-4-2",
+      "chapter": 4,
+      "chapter_title": "Statistical Noise and Measurement Error",
+      "title": "Random noise and batch effects",
+      "summary": "A continuous latent population, noisy neighborhood relations, and a balanced batch shift in the same synthetic observations.",
+      "tags": ["measurement noise", "batch effects", "neighborhood stability", "nearest neighbors", "PCA", "simulation", "latent state"],
+      "stem": "figure_4_2",
+      "image": "assets/figure-4-2.png",
+      "width": 1908,
+      "height": 854,
+      "alt": "Three panels show (a) a latent curve, (b) PCA of noisy 40-dimensional observations with retained and disagreeing 3-NN links, and (c) PCA after a batch shift splits the display. All panels share a continuous latent-state color scale. Circles and squares identify batches in (c); keys are outside the plots.",
+      "caption": "Random noise and a structured batch shift in 108 synthetic observations. Panel (a) shows the latent curve. Panel (b) displays the noisy observations using PCA, with gray retained 3-NN edges and 12 deterministically selected noisy-graph edges absent from the latent graph in red. All graph calculations use the full 40-dimensional space, not the PCA display. Panel (c) adds a batch shift to the same noisy observations. Batches alternate along the state range, with 54 observations each. A common color scale identifies latent state throughout.",
+      "facts": ["108 synthetic observations", "40 ambient dimensions", "Noise SD 0.15"],
+      "notes": ["Three-neighbor lists exclude self and are union-symmetrized into undirected edges. The latent and noisy graphs have 213 and 259 edges, with 20 shared and 239 noisy-only edges. Red links are neighborhood disagreements, not automatically scientific errors or large latent separations. The displayed subset is deterministic, not a random sample or an error-rate estimate.", "The two PCA displays have independently fitted PCA bases, with column centering and no standardization. Matching limits and equal coordinate aspect ratios do not imply common principal axes. PCA is used only for display; no nonlinear embedding algorithm is fitted in this illustration.", "The batches are interleaved by alternating observation indices. This is a balanced construction, not randomized allocation or real patient data. Batch 2 receives an additive shift of 0.34 in coordinates 3 through 18 of the same noisy vectors. Marker sizes differ only for legibility and do not encode data."],
+      "data_note": "No external dataset is used. Seed 20260906 generates Gaussian noise around 108 latent states on a curve embedded in 40 dimensions. The package includes 17 arrays containing latent and noisy vectors, the noise realization, full-dimensional neighbor lists, all graph edges, the 12 displayed disagreement edges, batch identities, the shift, shifted vectors, and both reviewed PCA fits. DATA_SOURCE.txt records the model and selection rule. Reference data/ files remain unchanged; new results go to outputs/data/. Python and notebook are standalone.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the simulation, graphs, and PCA",
+      "recompute_note": "This regenerates the seed-20260906 latent curve, Gaussian noise, full-dimensional nonself 3-NN graphs, original 12-edge display subset, interleaved batches, and separate PCA fits. SVD signs can vary across environments; the default archive preserves the reviewed orientations. No external dataset is downloaded.",
+      "recompute_command_label": "Regenerate data, graphs, and PCA"
     }
   ]
 }

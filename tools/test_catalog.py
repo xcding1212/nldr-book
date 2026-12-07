@@ -100,6 +100,19 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Regenerate the schematic", html)
         self.assertNotIn("downloads the original counts", html)
 
+    def test_noise_and_batch_example_explains_graphs_and_separate_pca(self):
+        figure = next(item for item in self.figures if item["number"] == "4.2")
+        self.assertEqual(figure["chapter"], 4)
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("full 40-dimensional", html)
+        self.assertIn("12 deterministically selected", html)
+        self.assertIn("not automatically scientific errors", html)
+        self.assertIn("not randomized allocation", html)
+        self.assertIn("independently fitted PCA bases", html)
+        self.assertIn("same noisy observations", html)
+        self.assertIn("Regenerate data, graphs, and PCA", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

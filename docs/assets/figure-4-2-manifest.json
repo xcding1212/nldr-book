@@ -1,0 +1,30 @@
+{
+  "figure": "4.2",
+  "seed": 20260906,
+  "n_observations": 108,
+  "ambient_dimension": 40,
+  "noise_coordinate_sd": 0.15,
+  "n_neighbors": 3,
+  "n_displayed_disagreement_edges": 12,
+  "observations_per_batch": [
+    54,
+    54
+  ],
+  "marker_sizes_points_squared": {
+    "latent": 16,
+    "random_noise": 44,
+    "batch_shift": 44
+  },
+  "data_source": "synthetic noise and batch-shift simulation",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-4-2/figure_4_2.py": "258df215bcf68d7efb6e99b578b87768bb4dd336e78b8da3eb2b05a6f2e2261b",
+    "examples/figure-4-2/figure_4_2.ipynb": "63ee96c5101c51d28416bd5e0ff2b1a1e837bf1f4d663c183365768b6942e01f",
+    "examples/figure-4-2/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-4-2/README.txt": "24f009534093eef383fc58433d795b56ec28ecb7ebe8d65cafc41f454b7dcced",
+    "examples/figure-4-2/DATA_SOURCE.txt": "1cbafddceff7c50d3af7f3c83a75214b554bb0c6b635d7c1885bad9c180588f1",
+    "examples/figure-4-2/data/simulation_inputs.npz": "ec1f0c148db9fbf0080f151180e641c1fc709644b89848cae189c70292a384a9",
+    "examples/figure-4-2/data/simulation_inputs.json": "f0159246763cd17a930c8e01dae163cf13823d0ac392aaa558d5e35ae2b15a3b",
+    "assets/figure-4-2.png": "2318e9208ebbee66fca17018a1882477c45ea7ca5d6d27fdadc41124f68687b8"
+  }
+}
