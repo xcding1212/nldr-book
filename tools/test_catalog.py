@@ -113,6 +113,17 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Regenerate data, graphs, and PCA", html)
         self.assertNotIn("downloads the original counts", html)
 
+    def test_manifold_example_distinguishes_forward_mapping_from_recovery(self):
+        figure = next(item for item in self.figures if item["number"] == "5.1")
+        self.assertEqual(figure["chapter"], 5)
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("608", html)
+        self.assertIn("not additional observations", html)
+        self.assertIn("not a numerical data origin", html)
+        self.assertIn("No embedding algorithm is fitted", html)
+        self.assertIn("Regenerate the analytic mapping", html)
+        self.assertNotIn("downloads the original counts", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

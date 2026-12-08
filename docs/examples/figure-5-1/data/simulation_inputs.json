@@ -1,0 +1,88 @@
+{
+  "figure": "5.1",
+  "random_seed": null,
+  "random_sampling": false,
+  "n_observations": 608,
+  "latent_dimension": 2,
+  "ambient_dimension": 3,
+  "latent_grid_shape": [
+    19,
+    32
+  ],
+  "latent_coordinate_range": [
+    0.0,
+    1.0
+  ],
+  "mapping": "a=1.45*pi*(1+2*z1); r=0.72+0.20*a; f(z1,z2)=(r*cos(a),2.25*(z2-0.5),r*sin(a))",
+  "measurement_noise": "None. Observed coordinates equal the analytic mapping of each latent point.",
+  "rendering_mesh_shape": [
+    32,
+    192
+  ],
+  "rendering_mesh_vertices": 6144,
+  "rendering_mesh_meaning": "Background illustration of the analytic surface, not additional observed data or a surface fitted to the 608 points.",
+  "surface_alpha": 0.35,
+  "surface_mesh_edges": false,
+  "marker_sizes_points_squared": {
+    "latent": 18,
+    "observed": 5
+  },
+  "observed_marker_outlines": false,
+  "depth_shading": false,
+  "shared_color_range": [
+    0.0,
+    1.0
+  ],
+  "color_variable": "first latent coordinate z1",
+  "camera": {
+    "elevation_degrees": 25,
+    "azimuth_degrees": -135
+  },
+  "equal_3d_coordinate_units": true,
+  "bounding_box_frame_removed": true,
+  "coordinate_key": "Three positive coordinate directions projected at the displayed volume center using the same camera; common key origin and relative foreshortening. Direction guide only, not a numerical data origin or scale.",
+  "interpretation": "Constructed forward mapping illustrating low intrinsic dimension in a curved ambient configuration. No embedding algorithm is fitted and no recovery or comparative performance claim is made.",
+  "array_shapes": {
+    "latent_1": [
+      19,
+      32
+    ],
+    "latent_2": [
+      19,
+      32
+    ],
+    "observed_1": [
+      19,
+      32
+    ],
+    "observed_2": [
+      19,
+      32
+    ],
+    "observed_3": [
+      19,
+      32
+    ],
+    "surface_latent_1": [
+      32,
+      192
+    ],
+    "surface_latent_2": [
+      32,
+      192
+    ],
+    "surface_observed_1": [
+      32,
+      192
+    ],
+    "surface_observed_2": [
+      32,
+      192
+    ],
+    "surface_observed_3": [
+      32,
+      192
+    ]
+  },
+  "source_sha256": "22b9b941581082b8179525e4ebfd24f15764f9efd35649982b5b391ad563408a"
+}

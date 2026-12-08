@@ -1,0 +1,28 @@
+{
+  "figure": "5.1",
+  "random_sampling": false,
+  "n_observations": 608,
+  "latent_dimension": 2,
+  "ambient_dimension": 3,
+  "latent_grid_shape": [
+    19,
+    32
+  ],
+  "rendering_mesh_shape": [
+    32,
+    192
+  ],
+  "coordinate_key_is_direction_only": true,
+  "data_source": "deterministic noiseless analytic mapping",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-5-1/figure_5_1.py": "22b9b941581082b8179525e4ebfd24f15764f9efd35649982b5b391ad563408a",
+    "examples/figure-5-1/figure_5_1.ipynb": "2f765cd755c62eb8cb89cf2ac63b6880f7f66d45cd36cfbfb60d6e588e2032d9",
+    "examples/figure-5-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-5-1/README.txt": "81779143f05bea3d97ba13b3c8bf87109b1b9eb789057f81459a54df681a791b",
+    "examples/figure-5-1/DATA_SOURCE.txt": "0cf7251e1c73b8e19a16ffd9e6f2700ebc238b21f53e074b98954a8a174379ed",
+    "examples/figure-5-1/data/simulation_inputs.npz": "40dd4d60043baddd6933132bd9e9e1d89189bfecb426d8eb7161e0836b7a856b",
+    "examples/figure-5-1/data/simulation_inputs.json": "f3cfffaccd34e6a139b3cff8b194c243ef563b4d641564274ec531a4dba6b69e",
+    "assets/figure-5-1.png": "dec35c50b31b817f0f4204ce8efa3f683024d9de06f972035ed113743cc0919b"
+  }
+}

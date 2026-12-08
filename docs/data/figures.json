@@ -270,6 +270,29 @@
       "recompute_heading": "Regenerate the simulation, graphs, and PCA",
       "recompute_note": "This regenerates the seed-20260906 latent curve, Gaussian noise, full-dimensional nonself 3-NN graphs, original 12-edge display subset, interleaved batches, and separate PCA fits. SVD signs can vary across environments; the default archive preserves the reviewed orientations. No external dataset is downloaded.",
       "recompute_command_label": "Regenerate data, graphs, and PCA"
+    },
+    {
+      "number": "5.1",
+      "slug": "figure-5-1",
+      "chapter": 5,
+      "chapter_title": "The Manifold Hypothesis and Its Limitations",
+      "title": "The noiseless manifold hypothesis",
+      "summary": "A known smooth map takes the same 608 points from two latent coordinates to a curved surface in three observed coordinates.",
+      "tags": ["manifold hypothesis", "intrinsic dimension", "ambient dimension", "latent coordinates", "smooth mapping", "noiseless", "geometry", "orientation"],
+      "stem": "figure_5_1",
+      "image": "assets/figure-5-1.png",
+      "width": 1973,
+      "height": 974,
+      "alt": "Panel (a) shows 608 points on a two-dimensional latent grid. An arrow labelled f maps them to a curved rolled surface in panel (b). Point colors track the same first latent coordinate in both panels. A horizontal colorbar is below the plots, and a camera-aligned three-arrow coordinate key replaces the 3D bounding-box axes.",
+      "caption": "A noiseless illustration of the manifold hypothesis. Panel (a) contains 608 points on a 32-by-19 grid in a latent square. Panel (b) shows the same points after the known smooth nonlinear map into three observed coordinates. Color represents the first latent coordinate and is preserved through the mapping. The translucent background depicts the analytic surface, not additional observations or a surface estimated from the dots. The separate three-arrow key gives coordinate directions only, not a numerical data origin or scale.",
+      "facts": ["608 deterministic points", "Two latent coordinates", "Three observed coordinates"],
+      "notes": ["This is a constructed forward mapping, not an empirical analysis. No embedding algorithm is fitted and no recovery or comparative performance claim is made. A curved ambient configuration can still have low intrinsic dimension.", "The latent grid includes 32 equally spaced first-coordinate values and 19 equally spaced second-coordinate values on [0,1]. There is no random sampling, measurement noise, or external dataset. The 192-by-32 drawing mesh illustrates the analytic surface; its vertices are not additional observations.", "Both panels use one viridis color normalization for the first latent coordinate. Depth shading is disabled. The 3D view uses equal coordinate units, elevation 25 degrees, and azimuth -135 degrees. Coordinate-key arrows share one key origin and follow the positive coordinate directions projected with the same camera; the key does not locate zero in the data."],
+      "data_note": "The complete example contains ten arrays: both latent grids, their three mapped coordinates, the denser drawing grids, and their three mapped surface coordinates. DATA_SOURCE.txt records the analytic formula, grid sizes, rendering settings, and interpretation. Reference data/ files are preserved; regenerated coordinates and metadata go to outputs/data/. The Python script and notebook are standalone.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the latent grid and analytic mapping",
+      "recompute_note": "This reevaluates the original deterministic 32-by-19 latent grid and the same smooth mapping, plus the denser drawing mesh. No random seed, external download, or embedding fit is required.",
+      "recompute_command_label": "Regenerate the analytic mapping"
     }
   ]
 }

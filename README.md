@@ -156,6 +156,18 @@ noisy observations. PCA is fitted separately for the two display panels.
 Use `--recompute` to regenerate the seed-20260906 simulation, graphs, and PCA.
 No external dataset is needed.
 
+## Reproduce Figure 5.1
+
+Download the complete example or open `docs/examples/figure-5-1/`. Install its
+requirements, then run `python figure_5_1.py --rgb --output-dir outputs`.
+The standalone script and notebook reproduce 608 latent-grid points and their
+analytic image on a curved surface in three dimensions. The background mesh
+is only a drawing aid, not additional observations or a fitted surface.
+The coordinate key indicates orientation, not a numerical data origin or scale.
+No embedding algorithm is fitted and no recovery claim is made. Use
+`--recompute` to regenerate the deterministic grid and analytic mapping.
+No external dataset or random seed is needed.
+
 ## Updates
 
 Examples are added after the author reviews them. Each example should document

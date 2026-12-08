@@ -1,0 +1,39 @@
+Figure 5.1 - A deterministic noiseless mapping, not real observations.
+
+Source: the author's analytic construction. No external data, random seed,
+random sampling, measurement error, fitted embedding, or fitted surface.
+
+The latent grid has 32 equally spaced z1 values and 19 equally spaced z2
+values, both including 0 and 1, giving 608 points. NumPy meshgrid returns
+arrays of shape (19,32). These points are mapped without noise by
+  a = 1.45*pi*(1 + 2*z1)
+  r = 0.72 + 0.20*a
+  x1 = r*cos(a)
+  x2 = 2.25*(z2 - 0.5)
+  x3 = r*sin(a).
+
+The 192-by-32 drawing grid uses the same domain and map, giving 6144
+vertices in arrays of shape (32,192). It renders the translucent surface
+and two boundary curves. These vertices are drawing aids, not additional
+sampled observations, and the surface is not inferred from the 608 points.
+
+The archive has ten arrays: latent_1, latent_2, observed_1, observed_2,
+observed_3, surface_latent_1, surface_latent_2, surface_observed_1,
+surface_observed_2, and surface_observed_3. Reference arrays retain the
+approved samples and the original analytic map. Regeneration writes only
+to outputs/data/ unless --data-dir is specified.
+
+Point colors use viridis and the shared z1 range [0,1]. Depth shading is
+disabled. Right-panel dots have no outlines. The surface opacity is 0.35,
+and artificial mesh edges are removed. The camera uses elevation 25
+degrees and azimuth -135 degrees. Displayed coordinate units are equal;
+no axis is stretched merely to change the apparent geometry.
+
+The orientation key projects positive coordinate directions near the
+displayed volume center using the same camera matrix, preserving their
+projected directions and relative foreshortening. Its three arrows share
+one key origin. This key is neither a numerical data origin nor a scale.
+
+The illustration explains how low intrinsic dimension can coexist with
+curvature in ambient coordinates. It does not assess an embedding method,
+establish empirical manifold structure, or demonstrate recovery from data.
