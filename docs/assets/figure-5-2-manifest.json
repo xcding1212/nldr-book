@@ -1,0 +1,24 @@
+{
+  "figure": "5.2",
+  "asset_type": "conceptual_schematic",
+  "simulated_data": false,
+  "generation_method": "AI-assisted illustration; author-approved stored image.",
+  "native_size_pixels": [
+    1774,
+    887
+  ],
+  "raster_not_vector": true,
+  "external_download_required": false,
+  "exact_reproduction": "Display/export stored PNG only.",
+  "files": {
+    "examples/figure-5-2/figure_5_2.py": "39de74dc509191c70345cede0bd58ba7392a978ebfdb575dc40d2a45aaae7545",
+    "examples/figure-5-2/figure_5_2.ipynb": "0e776bcfda47798c23d93c1c8b0bec4404aaa58393bcfcd37cac6f17c801c86a",
+    "examples/figure-5-2/requirements.txt": "6c1829847b0bec15cba81aeab3c5e185698cd2c27a85131730fb36e9932aac67",
+    "examples/figure-5-2/README.txt": "a58992fdddc6cef73d067ff253d154ab8cf1c3428485d0d4c02c2bc7f9427073",
+    "examples/figure-5-2/DATA_SOURCE.txt": "d53ba9e4f127b55bee6ac4c15f6e6d61c0393334938458eecf156cd639754fea",
+    "examples/figure-5-2/PROMPT.txt": "d243b92891b9d1b8f8b4837a8d19473bd748b568a84c78ac1a1ae2f1d4f22321",
+    "examples/figure-5-2/artwork/figure_5_2_source.png": "89d98a3e1846dba63cf370fcd8819ea1eb58654fa497c4fcc5ec6810c4e1f2f5",
+    "examples/figure-5-2/artwork/asset_manifest.json": "a6fdb301f94a90fca7d6125704e722b5ef1c28fe8b42ab76a6bab7bb0ccee375",
+    "assets/figure-5-2.png": "89d98a3e1846dba63cf370fcd8819ea1eb58654fa497c4fcc5ec6810c4e1f2f5"
+  }
+}

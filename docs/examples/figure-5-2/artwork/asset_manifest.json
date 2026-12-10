@@ -1,0 +1,16 @@
+{
+  "figure": "5.2",
+  "asset_type": "conceptual_schematic",
+  "generation_method": "OpenAI built-in image-generation tool; author-approved illustration.",
+  "simulated_data": false,
+  "native_size_pixels": [
+    1774,
+    887
+  ],
+  "source_sha256": "89d98a3e1846dba63cf370fcd8819ea1eb58654fa497c4fcc5ec6810c4e1f2f5",
+  "generation_prompt": "PROMPT.txt",
+  "exact_reproduction": "Display or export the stored image, not AI regeneration.",
+  "raster_not_vector": true,
+  "upsampled": false,
+  "license": "Not specified."
+}

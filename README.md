@@ -168,6 +168,17 @@ No embedding algorithm is fitted and no recovery claim is made. Use
 `--recompute` to regenerate the deterministic grid and analytic mapping.
 No external dataset or random seed is needed.
 
+## Figure 5.2: Conceptual Schematic
+
+The Figure 5.2 package contains the author-approved illustration, its generation
+prompt, provenance, and offline display/export helpers. It is not a simulated
+dataset or a numerical reconstruction. Download the original PNG directly or
+unzip `docs/examples/figure-5-2/`, install its requirements, and run
+`python figure_5_2.py --rgb --output-dir outputs`. The helper copies the stored
+image and exports a losslessly embedded PDF. It does not regenerate the AI image.
+CMYK export uses Pillow and ReportLab without Ghostscript. The native asset is
+a 1774-by-887 raster, not vector artwork; no upsampling is performed.
+
 ## Updates
 
 Examples are added after the author reviews them. Each example should document

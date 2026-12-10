@@ -124,6 +124,20 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Regenerate the analytic mapping", html)
         self.assertNotIn("downloads the original counts", html)
 
+    def test_conceptual_schematic_does_not_promise_a_simulation(self):
+        figure = next(item for item in self.figures if item["number"] == "5.2")
+        self.assertFalse(figure["recompute"])
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("not a numerical simulation", html)
+        self.assertIn("Export approved schematic", html)
+        self.assertIn("Download schematic package", html)
+        self.assertIn("PROMPT.txt", html)
+        self.assertIn("figure_5_2_source.png", html)
+        self.assertIn("Ghostscript is not required", html)
+        self.assertNotIn("--recompute", html)
+        self.assertNotIn("Install Ghostscript", html)
+        self.assertTrue(all(line == line.rstrip() for line in html.splitlines()))
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

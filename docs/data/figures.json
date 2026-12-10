@@ -293,6 +293,34 @@
       "recompute_heading": "Regenerate the latent grid and analytic mapping",
       "recompute_note": "This reevaluates the original deterministic 32-by-19 latent grid and the same smooth mapping, plus the denser drawing mesh. No random seed, external download, or embedding fit is required.",
       "recompute_command_label": "Regenerate the analytic mapping"
+    },
+    {
+      "number": "5.2",
+      "slug": "figure-5-2",
+      "chapter": 5,
+      "chapter_title": "The Manifold Hypothesis and Its Limitations",
+      "title": "Local tangent geometry and manifold distance",
+      "summary": "A conceptual schematic of a tangent plane and a hairpin curve, contrasting an ambient chord with the along-manifold route.",
+      "tags": ["schematic", "conceptual illustration", "tangent plane", "intrinsic distance", "Euclidean distance", "manifold geometry", "hairpin"],
+      "stem": "figure_5_2",
+      "image": "assets/figure-5-2.png",
+      "width": 1774,
+      "height": 887,
+      "alt": "A two-panel conceptual illustration. Panel (a) shows a blue curved sheet, a marked point y, and an orange affine tangent-plane patch through that point. Panel (b) shows two points across a U-shaped hairpin, joined by a short dashed straight chord and a longer orange route following the curve.",
+      "caption": "Conceptual illustration of local tangent geometry and intrinsic distance. Panel (a) represents a curved surface and its affine tangent plane y + T_y M through the marked point y. Panel (b) uses a hairpin curve: a short straight chord joins points on opposite arms, while the longer highlighted route remains on the curve. These are separate schematics, not sampled data or fitted geometric objects.",
+      "facts": ["Conceptual schematic", "No simulation or dataset", "Original image and prompt"],
+      "notes": ["This freely designed illustration is not a numerical simulation. It communicates geometric relationships without a numerical coordinate scale. No distances are estimated, and no embedding algorithm or fitted manifold is involved.", "The approved image was created with an AI-assisted image-generation tool. Exact reproduction uses the stored PNG, not a new AI generation or a reconstruction from simulated points. The package includes the submitted generation brief and source provenance.", "The native image is a 1774-by-887 raster, not vector artwork. Export helpers copy the PNG unchanged and embed it losslessly in RGB or CMYK PDFs. Nominal export is 300 ppi, approximately 5.91 by 2.96 inches; effective resolution depends on placed size. No upsampling or extra source detail is claimed."],
+      "data_note": "There is no associated numerical dataset. The package contains the original approved schematic, its generation prompt, provenance manifest, and small Python/Jupyter helpers for offline display and PDF export. The helpers do not simulate geometry, call an AI service, or require an API key. CMYK conversion uses Pillow and ReportLab without a printer-specific ICC profile. The older surface-and-spiral plot is superseded and is not included in this package.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Original schematic (PNG)", "path": "examples/figure-5-2/artwork/figure_5_2_source.png"},
+        {"label": "Generation prompt", "path": "examples/figure-5-2/PROMPT.txt"}
+      ],
+      "screen_command_label": "Export approved schematic",
+      "download_label": "Download schematic package",
+      "provenance_heading": "Artwork & provenance",
+      "cmyk_requires_ghostscript": false,
+      "recompute": false
     }
   ]
 }

@@ -28,7 +28,9 @@ def validate_figures(figures, directory=DOCS):
             raise ValueError("Chapter numbers must be positive integers")
         if not re.fullmatch(r"[A-Za-z_]\w*", figure["stem"]):
             raise ValueError("Invalid script filename")
-        for name in (figure["image"], f"downloads/{slug}.zip", f"examples/{slug}/{figure['stem']}.py"):
+        resources = [figure["image"], f"downloads/{slug}.zip", f"examples/{slug}/{figure['stem']}.py"]
+        resources.extend(link["path"] for link in figure.get("resource_links", []))
+        for name in resources:
             target = (directory / name).resolve()
             if not target.is_relative_to(directory.resolve()) or not target.is_file():
                 raise ValueError("Missing or unsafe resource: " + name)
@@ -83,10 +85,16 @@ def render_figure(figure, header, footer, previous=None, following=None, directo
     notes = ''.join(f'<p>{escape(item)}</p>' for item in figure["notes"])
     links = ''.join(f'<a class="text-link" href="{escape(link["url"], quote=True)}">{escape(link["label"])}</a>' for link in figure["data_links"])
     data_link = f'<a class="text-link" href="../examples/{slug}/DATA_SOURCE.txt">Data source and license</a>' if figure["data_links"] else ''
+    resource_links = ''.join(f'<a class="text-link" href="../{escape(link["path"], quote=True)}">{escape(link["label"])}</a>' for link in figure.get("resource_links", []))
+    screen_label = figure.get("screen_command_label", "Generate the screen artwork")
+    cmyk_note = ("Install Ghostscript on PATH or set <code>GHOSTSCRIPT_BIN</code>, then use <code>--cmyk</code> instead of <code>--rgb</code>. RGB export does not require Ghostscript."
+                 if figure.get("cmyk_requires_ghostscript", True) else
+                 "Use <code>--cmyk</code> instead of <code>--rgb</code>. This schematic exporter uses Pillow and ReportLab; Ghostscript is not required. It embeds the original-size raster without upsampling.")
     refit_heading = escape(figure.get("recompute_heading", "Refit from the original data"))
     refit_note = escape(figure.get("recompute_note", "This downloads the original counts when needed. A refitted t-SNE configuration may differ slightly from the reviewed display."))
     refit_label = figure.get("recompute_command_label", "Recompute the embedding")
     recompute = (f'<details><summary>{refit_heading}</summary><p>{refit_note}</p>' + command_block(refit_label, f'python {stem}.py --recompute --rgb --output-dir outputs') + '</details>') if figure["recompute"] else ''
+    recompute_row = f"        {recompute}\n" if recompute else ""
     previous_link = f'<a href="{previous["slug"]}.html">Previous: Figure {escape(previous["number"])}</a>' if previous else '<a href="../index.html#code">All figures</a>'
     next_link = f'<a href="{following["slug"]}.html">Next: Figure {escape(following["number"])}</a>' if following else '<a href="../index.html#code">All figures</a>'
     css = asset_version(directory / "styles.css")
@@ -120,20 +128,19 @@ def render_figure(figure, header, footer, previous=None, following=None, directo
     <div class="figure-page-resources">
       <section class="figure-context" aria-labelledby="about-figure">
         <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2>{notes}
-        <div class="resource-downloads"><a class="button button-primary" href="../downloads/{slug}.zip" download>Download complete example</a><a class="text-link" href="../examples/{slug}/{stem}.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/{slug}/{stem}.py" download>Python script (.py)</a><a class="text-link" href="../examples/{slug}/README.txt">Reproduction notes</a>{data_link}</div>
+        <div class="resource-downloads"><a class="button button-primary" href="../downloads/{slug}.zip" download>{escape(figure.get('download_label', 'Download complete example'))}</a><a class="text-link" href="../examples/{slug}/{stem}.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/{slug}/{stem}.py" download>Python script (.py)</a><a class="text-link" href="../examples/{slug}/README.txt">Reproduction notes</a>{data_link}{resource_links}</div>
         <p class="download-note">Use the complete package to keep the required files together. Individual script and notebook links are also provided for inspection.</p>
       </section>
       <section class="terminal-guide" aria-label="Reproduction commands">
         <div class="terminal-heading"><span>Figure {escape(number)}</span><span>Python 3.12 recommended</span></div>
         <p>Unzip the example, open a terminal in its folder, then run:</p>
         {command_block('Install dependencies', 'python -m pip install -r requirements.txt')}
-        {command_block('Generate the screen artwork', f'python {stem}.py --rgb --output-dir outputs')}
+        {command_block(screen_label, f'python {stem}.py --rgb --output-dir outputs')}
         <p>The PNG and PDF are saved in <code>outputs/</code>. Open <code>{stem}.ipynb</code> in Jupyter or VS Code using the same Python environment for the notebook version.</p>
-        <details><summary>Prepare CMYK artwork</summary><p>Install Ghostscript on PATH or set <code>GHOSTSCRIPT_BIN</code>, then use <code>--cmyk</code> instead of <code>--rgb</code>. RGB export does not require Ghostscript.</p></details>
-        {recompute}
-      </section>
+        <details><summary>Prepare CMYK artwork</summary><p>{cmyk_note}</p></details>
+{recompute_row}      </section>
     </div>
-    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>{escape(figure['data_note'])}</p><div class="data-source-links">{links}</div></section>
+    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">{escape(figure.get('provenance_heading', 'Data & provenance'))}</p><h2 id="data-heading">Know the source.</h2><p>{escape(figure['data_note'])}</p><div class="data-source-links">{links}</div></section>
     <nav class="figure-pagination" aria-label="Figure navigation">{previous_link}{next_link}</nav>
     <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
   </main>

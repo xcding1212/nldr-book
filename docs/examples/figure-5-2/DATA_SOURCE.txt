@@ -1,0 +1,29 @@
+Figure 5.2 is an AI-assisted conceptual illustration, not a numerical plot.
+
+The image was created using OpenAI's built-in image-generation tool and
+approved by the author. PROMPT.txt preserves the generation brief. The
+approved stored PNG is the authoritative source, identified by SHA256
+89d98a3e1846dba63cf370fcd8819ea1eb58654fa497c4fcc5ec6810c4e1f2f5.
+
+There is no dataset, random sample, analytic surface grid, fitted manifold,
+embedding algorithm, estimated distance, or numerical experiment associated
+with this version. The older plotted surface-and-spiral preview was rejected
+and is not included in the public schematic package.
+
+Panel (a) conceptually shows a curved surface, a point y, and a local affine
+tangent-plane patch y + T_y M. Panel (b) uses a hairpin curve to contrast a
+short straight-line chord with a longer route constrained to the curve.
+The two panels are independent schematics and do not share a dataset.
+They have no numerical coordinate scale; no quantitative accuracy or
+algorithmic performance claim is intended.
+
+The source is an RGB raster of 1774 by 887 pixels. It is not a vector figure.
+The export helpers copy the PNG unchanged and embed it losslessly in a PDF.
+They do not regenerate the AI image or recreate it with simulation code.
+The generation prompt documents design intent; it is not a deterministic
+reproduction recipe. No external data download or API credential is needed.
+
+CMYK export is a generic Pillow conversion, without a printer-specific ICC
+profile. Nominal export is 300 ppi, approximately 5.91 by 2.96 inches. Actual
+print resolution depends on placed size; no source pixels are added.
+The software license and publication permissions are not specified here.
