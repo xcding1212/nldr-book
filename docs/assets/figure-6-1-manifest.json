@@ -1,0 +1,21 @@
+{
+  "figure": "6.1",
+  "seed": 17,
+  "n_observations": 60,
+  "dimension": 2,
+  "retained_eigenvalues": 60,
+  "displayed_eigenvalues": 10,
+  "display_alignment": "Orthogonal centering/rotation/reflection only; no rescaling.",
+  "data_source": "synthetic Euclidean configuration and classical MDS fit",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-6-1/figure_6_1.py": "1f1b2db2e18be214cb56989580737a97907c6c173953e59da5bcda27d1639b71",
+    "examples/figure-6-1/figure_6_1.ipynb": "25709ad50cd4262213699308ab7cf8e625f0ff30c1c599fdac13b470d2d588cb",
+    "examples/figure-6-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-6-1/README.txt": "c7ee39fdf796d49e3b77d15fc76d4624c62a009d58931ef67fde8c364d94c882",
+    "examples/figure-6-1/DATA_SOURCE.txt": "9f19a3707a02f381fac6f53a5f89f863a0ea68fe2472706eedfea48357193083",
+    "examples/figure-6-1/data/simulation_inputs.npz": "5da4f92bb93285fb20eb88e2e66abb15c16d3c3abd16f440c01f79f3f86b14c2",
+    "examples/figure-6-1/data/simulation_inputs.json": "dd2a06e1022ce64aca7408a7e5c8b76dca1042dc039f7ee8eb1678d7d41244ef",
+    "assets/figure-6-1.png": "d63b5bf30c22b8bd3a3ea4ad4e147e894c923e7e2d663bbd91c18c653bf1880f"
+  }
+}

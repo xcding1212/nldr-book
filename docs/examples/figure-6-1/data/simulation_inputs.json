@@ -1,0 +1,57 @@
+{
+  "figure": "6.1",
+  "seed": 17,
+  "n_observations": 60,
+  "points_per_group": 20,
+  "dimension": 2,
+  "group_labels": "Known simulation groups, not clusters inferred by MDS.",
+  "input": "Pairwise Euclidean distances from the original coordinates; object order unchanged.",
+  "fit": "Classical MDS by double centering of squared distances and eigendecomposition; dimension fixed to two.",
+  "display_alignment": "Both displays centered; reconstructed coordinates aligned by an orthogonal rotation/reflection. No fitted scaling factor.",
+  "retained_eigenvalues": 60,
+  "displayed_eigenvalues": 10,
+  "spectrum": "First 10 signed eigenvalues divided by the largest on a linear scale, at true component indices. No absolute values or clamping of spectrum values.",
+  "positive_eigenvalue_threshold": 1.0812700621995518e-12,
+  "numerical_positive_rank": 2,
+  "tolerance_scope": "Numerical-rank display diagnostic for this exact example, not a statistical dimension-selection rule.",
+  "maximum_distance_reconstruction_error": 3.552713678800501e-15,
+  "maximum_aligned_coordinate_error": 2.4980018054066022e-15,
+  "interpretation": "Exact Euclidean reconstruction example up to floating-point precision. No noise robustness, scientific population discovery, or general nonlinear recovery claim.",
+  "array_shapes": {
+    "original": [
+      60,
+      2
+    ],
+    "labels": [
+      60
+    ],
+    "distance_matrix": [
+      60,
+      60
+    ],
+    "gram_matrix": [
+      60,
+      60
+    ],
+    "reconstruction": [
+      60,
+      2
+    ],
+    "centered_original": [
+      60,
+      2
+    ],
+    "aligned_reconstruction": [
+      60,
+      2
+    ],
+    "eigenvalues": [
+      60
+    ],
+    "normalized_eigenvalues": [
+      60
+    ],
+    "positive_eigenvalue_threshold": []
+  },
+  "source_sha256": "1f1b2db2e18be214cb56989580737a97907c6c173953e59da5bcda27d1639b71"
+}

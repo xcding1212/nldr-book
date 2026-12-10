@@ -1,0 +1,41 @@
+Figure 6.1 - Numerical simulation and exact Euclidean MDS reconstruction.
+
+No external dataset is used. NumPy default_rng seed 17 generates three
+two-dimensional Gaussian groups, in the order below, with 20 points each.
+Centers: (-1.3,-0.7), (1.2,-0.35), (0,1.25).
+Covariance matrices:
+  [[0.32,0.08],[0.08,0.20]]
+  [[0.24,-0.06],[-0.06,0.28]]
+  [[0.30,0.00],[0.00,0.22]].
+Three sequential multivariate_normal calls give 60 points. Their group labels
+only supply consistent plot colors; they are not inputs to or results of MDS.
+All variation belongs to the reference configuration, not measurement noise.
+
+Input dissimilarities are the full pairwise Euclidean distances D.
+Classical MDS forms B = -0.5*H*(D squared elementwise)*H, with
+H = I - 11^T/60, and eigendecomposes B. Eigenvalues are sorted in descending
+algebraic order. The two-dimensional coordinates use the largest two positive
+eigenvalues and corresponding eigenvectors. The original fit is preserved.
+
+For display, the original coordinates are centered. Reconstructed coordinates
+are centered and multiplied by an orthogonal Procrustes rotation/reflection,
+without scaling. Both plots use the same limits. The input distance matrix
+and object order are unchanged. Numerical distance and coordinate errors are
+recorded in the JSON report and are at floating-point precision.
+
+The archive contains ten arrays: original, labels, distance_matrix, gram_matrix,
+reconstruction, centered_original, aligned_reconstruction, eigenvalues,
+normalized_eigenvalues, and positive_eigenvalue_threshold. All 60 raw and
+normalized eigenvalues are retained. The figure displays only the first ten
+signed eigenvalues divided by the largest on a linear scale, without shifting
+their component indices, taking absolute values, or clamping spectrum values.
+
+For this exact rank-two example, the display color threshold is
+60*machine_epsilon*max(abs(eigenvalues)). Only two eigenvalues exceed it;
+the rest are at numerical round-off level. This is a numerical display
+diagnostic, not a general statistical intrinsic-dimension estimator.
+
+The default uses archived coordinates to preserve reviewed orientations.
+--recompute regenerates the seed-17 sample and all calculations. Reference
+data/ files are preserved; new results go to outputs/data/. No real patient
+data, AI-generated drawing, or external download is involved.

@@ -138,6 +138,17 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("Install Ghostscript", html)
         self.assertTrue(all(line == line.rstrip() for line in html.splitlines()))
 
+    def test_mds_page_explains_alignment_and_spectrum_display_range(self):
+        figure = next(item for item in self.figures if item["number"] == "6.1")
+        self.assertEqual(figure["chapter_title"], "Multidimensional Scaling")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("MDS receives only the distance matrix", html)
+        self.assertIn("without rescaling", html)
+        self.assertIn("first ten signed eigenvalues", html)
+        self.assertIn("All 60 eigenvalues remain computed and archived", html)
+        self.assertIn("not clusters inferred by MDS", html)
+        self.assertIn("Regenerate data and MDS", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

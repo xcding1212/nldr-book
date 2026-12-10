@@ -179,6 +179,17 @@ image and exports a losslessly embedded PDF. It does not regenerate the AI image
 CMYK export uses Pillow and ReportLab without Ghostscript. The native asset is
 a 1774-by-887 raster, not vector artwork; no upsampling is performed.
 
+## Reproduce Figure 6.1
+
+Download the Figure 6.1 example or open `docs/examples/figure-6-1/`. Install its
+requirements, then run `python figure_6_1.py --rgb --output-dir outputs`.
+This is a numerical MDS example, not an AI-generated schematic. The package
+contains the seed-17 sample, distance-only MDS fit, and all 60 eigenvalues.
+The figure displays only the first ten signed normalized eigenvalues. Both
+coordinate displays are centered, with an orthogonal alignment but no fitted
+rescaling. Use `--recompute` to regenerate the simulation and full MDS results.
+No external dataset is required; reference inputs remain unchanged.
+
 ## Updates
 
 Examples are added after the author reviews them. Each example should document

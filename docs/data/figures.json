@@ -321,6 +321,29 @@
       "provenance_heading": "Artwork & provenance",
       "cmyk_requires_ghostscript": false,
       "recompute": false
+    },
+    {
+      "number": "6.1",
+      "slug": "figure-6-1",
+      "chapter": 6,
+      "chapter_title": "Multidimensional Scaling",
+      "title": "Classical MDS reconstruction from distances",
+      "summary": "An exact Euclidean example comparing a 60-point configuration with its distance-only reconstruction, with the leading ten eigenvalues displayed.",
+      "tags": ["MDS", "classical multidimensional scaling", "Euclidean distances", "double centering", "Procrustes alignment", "eigenvalues", "simulation"],
+      "stem": "figure_6_1",
+      "image": "assets/figure-6-1.png",
+      "width": 1561,
+      "height": 1697,
+      "alt": "Panels (a) and (b) show matching centered original and orthogonally aligned MDS configurations. Panel (c) shows the unchanged 60-by-60 distance matrix with a horizontal colorbar. Panel (d) displays the first ten signed normalized eigenvalues, with two dominant values and clear ticks at components one and two.",
+      "caption": "Classical MDS reconstruction from pairwise Euclidean distances. The top row compares the centered original configuration of 60 simulated objects with the orthogonally aligned reconstruction on identical coordinate scales. MDS receives only the distance matrix, shown in (c). Panel (d) displays the first ten signed eigenvalues of the doubly centered matrix, divided by the largest, on a linear scale. All 60 eigenvalues remain computed and archived; the remaining eigenvalues are at numerical round-off level in this exact two-dimensional example.",
+      "facts": ["60 simulated objects", "Distance-only MDS fit", "10 eigenvalues shown; 60 retained"],
+      "notes": ["Colors identify the three known simulation groups, not clusters inferred by MDS. The original sample uses NumPy default_rng seed 17, with 20 observations per group. No external data are downloaded.", "Both coordinate displays are centered. Procrustes alignment applies only an orthogonal rotation/reflection, without rescaling, and is used solely for visual comparison after fitting MDS. Original and fitted distances agree up to floating-point precision. The distance-matrix object order is unchanged.", "Only the displayed spectrum is normalized. The input distances and coordinates are not rescaled. The first ten eigenvalues keep their signs and true component indices; no absolute values or zero clamping are applied to the spectrum. All 60 raw and normalized values are included in the archive. The marker-color tolerance is a numerical-rank diagnostic for this exact example, not a statistical dimension-selection rule."],
+      "data_note": "This is a reproducible numerical example, not an AI-generated illustration. The package includes the seed-17 points, known group labels, full distance and Gram matrices, reviewed MDS coordinates, centered and aligned configurations, all 60 eigenvalues and normalized values, and the numerical-rank threshold. DATA_SOURCE.txt records the Gaussian model and computation. Reference data/ files remain unchanged; new results go to outputs/data/. Python and notebook are standalone.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the simulation and MDS fit",
+      "recompute_note": "This regenerates the original seed-17 sample, full Euclidean distance matrix, two-dimensional classical MDS fit, display alignment, and all 60 eigenvalues. The figure still displays only the first ten eigenvalues. Small numerical or orientation differences can occur across environments; archived coordinates preserve the reviewed display.",
+      "recompute_command_label": "Regenerate data and MDS"
     }
   ]
 }
