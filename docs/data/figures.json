@@ -344,6 +344,29 @@
       "recompute_heading": "Regenerate the simulation and MDS fit",
       "recompute_note": "This regenerates the original seed-17 sample, full Euclidean distance matrix, two-dimensional classical MDS fit, display alignment, and all 60 eigenvalues. The figure still displays only the first ten eigenvalues. Small numerical or orientation differences can occur across environments; archived coordinates preserve the reviewed display.",
       "recompute_command_label": "Regenerate data and MDS"
+    },
+    {
+      "number": "6.2",
+      "slug": "figure-6-2",
+      "chapter": 6,
+      "chapter_title": "Multidimensional Scaling",
+      "title": "Classical MDS fit diagnostics",
+      "summary": "A Manhattan-distance example with a two-dimensional MDS fit, a Shepard diagram, and the full signed eigenvalue spectrum.",
+      "tags": ["MDS", "classical multidimensional scaling", "Manhattan distance", "Shepard diagram", "non-Euclidean dissimilarities", "negative eigenvalues", "simulation", "diagnostics"],
+      "stem": "figure_6_2",
+      "image": "assets/figure-6-2.png",
+      "width": 1647,
+      "height": 1882,
+      "alt": "Four panels show a 72-by-72 Manhattan dissimilarity matrix with horizontal colorbar, a two-dimensional MDS configuration colored by three known simulated groups, a Shepard diagram for all 2556 distinct pairs, and all 72 signed eigenvalues on a symmetric-log scale. Legends are outside the plots; positive, negative, and roundoff-level eigenvalues are distinguished by color.",
+      "caption": "Diagnostics for classical MDS applied to Manhattan dissimilarities between 72 simulated four-dimensional observations. Panel (a) shows the input matrix. Panel (b) shows the two-dimensional MDS configuration; colors indicate known simulation groups, not clusters inferred by MDS. Panel (c) compares all 2,556 distinct input dissimilarities with fitted Euclidean distances; the dashed line indicates exact agreement. Panel (d) displays all 72 signed eigenvalues of the doubly centered squared-dissimilarity matrix on a symmetric-log axis. Substantive negative eigenvalues demonstrate that these input dissimilarities have no exact Euclidean realization in any dimension.",
+      "facts": ["72 observations in four dimensions", "2,556 pairs in the Shepard diagram", "All 72 signed eigenvalues"],
+      "notes": ["Seed 29 generates three known groups of 24 four-dimensional Gaussian observations. Manhattan (L1) distances are computed directly from their coordinates, without a square-root transformation. MDS receives these dissimilarities, not the known labels. Manhattan distance is a valid metric even though these dissimilarities are not Euclidean distances.", "The two largest positive eigen-directions define the displayed MDS fit. Equal coordinate units are used in the MDS and Shepard panels. No coordinates are rescaled, aligned, or smoothed. Shepard deviations reflect the chosen two-dimensional Euclidean approximation, including both dimension truncation and non-Euclidean input geometry.", "All 72 eigenvalues are saved and plotted with their original signs. The scale-aware n * eps * max(abs(eigenvalues)) threshold affects marker colors only: 33 positive, 38 negative, and one roundoff-level value in the reviewed fit. No spectrum values are clamped or replaced by absolute values. This is a floating-point diagnostic, not a statistical dimension-selection rule. The separate symmetric-log display uses linear threshold 1.0."],
+      "data_note": "This is a reproducible numerical illustration, not real patient data or AI-generated artwork. The package contains nine arrays: simulated vectors, known labels, full dissimilarity matrix, reviewed MDS coordinates, fitted distance matrix, both strict upper-triangle pair vectors, all signed eigenvalues, and the roundoff threshold. DATA_SOURCE.txt documents the Gaussian model and calculation. Reference data/ files remain unchanged; new results go to outputs/data/. Python and notebook are standalone, with no external dataset download.",
+      "data_links": [],
+      "recompute": true,
+      "recompute_heading": "Regenerate the simulation and diagnostic fit",
+      "recompute_note": "This regenerates the seed-29 sample, Manhattan dissimilarities, two-dimensional classical MDS fit, all 2,556 Shepard pairs, and all 72 signed eigenvalues. Eigensolver orientation can vary across environments; the default archived coordinates preserve the reviewed view.",
+      "recompute_command_label": "Regenerate data and diagnostics"
     }
   ]
 }

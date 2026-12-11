@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, and 4.1.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, and 6.1-6.2.
 
 ## Website
 
@@ -189,6 +189,19 @@ The figure displays only the first ten signed normalized eigenvalues. Both
 coordinate displays are centered, with an orthogonal alignment but no fitted
 rescaling. Use `--recompute` to regenerate the simulation and full MDS results.
 No external dataset is required; reference inputs remain unchanged.
+
+## Reproduce Figure 6.2
+
+Figure 6.2 is available under `docs/examples/figure-6-2/`. Install its
+requirements, then run `python figure_6_2.py --rgb --output-dir outputs`.
+The notebook calls the same standalone script. The package includes the
+seed-29 simulated vectors, Manhattan dissimilarities, reviewed MDS fit,
+all 2,556 Shepard pairs, and all 72 signed eigenvalues. Add `--recompute`
+to regenerate the simulation and calculation. Known group colors are not
+clusters inferred by MDS. Reference inputs remain unchanged.
+
+Repackage using `python tools/prepare_figure_6_2.py --figure-dir PATH
+--preview IMAGE`, then run the catalog, asset-version, and site checks.
 
 ## Updates
 

@@ -149,6 +149,17 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("not clusters inferred by MDS", html)
         self.assertIn("Regenerate data and MDS", html)
 
+    def test_mds_diagnostics_explain_signed_spectrum_and_known_labels(self):
+        figure = next(item for item in self.figures if item["number"] == "6.2")
+        self.assertEqual(figure["chapter_title"], "Multidimensional Scaling")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("All 72 signed eigenvalues", html)
+        self.assertIn("not clusters inferred by MDS", html)
+        self.assertIn("no exact Euclidean realization in any dimension", html)
+        self.assertIn("both dimension truncation and non-Euclidean", html)
+        self.assertIn("not a statistical dimension-selection rule", html)
+        self.assertIn("Regenerate data and diagnostics", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

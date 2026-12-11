@@ -1,0 +1,26 @@
+{
+  "figure": "6.2",
+  "seed": 29,
+  "n_observations": 72,
+  "ambient_dimension": 4,
+  "embedding_dimension": 2,
+  "unique_pairs": 2556,
+  "retained_eigenvalues": 72,
+  "displayed_eigenvalues": 72,
+  "positive_eigenvalues": 33,
+  "negative_eigenvalues": 38,
+  "roundoff_eigenvalues": 1,
+  "spectrum": "Full signed symmetric-log spectrum; roundoff threshold affects colors only.",
+  "data_source": "synthetic four-dimensional vectors, Manhattan dissimilarities, and classical MDS diagnostics",
+  "external_download_required": false,
+  "files": {
+    "examples/figure-6-2/figure_6_2.py": "c11f5f2306030f486918309b6671ff50009a5a93fab65b21ad18e8ef191268de",
+    "examples/figure-6-2/figure_6_2.ipynb": "c72547e51884a7cf51ae4697e8619de4928e219842e780cf44f573c6e3e7ab3b",
+    "examples/figure-6-2/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-6-2/README.txt": "7ec6dd3bf98383c599e0c7f17e46737ce1bc0542c8fc8bfd22717585cd44774f",
+    "examples/figure-6-2/DATA_SOURCE.txt": "dee3eac8e5271d3daf9f55016504fca7243622ed1a3baf747f0509f24253f89b",
+    "examples/figure-6-2/data/simulation_inputs.npz": "fb4d9fca56a2a028452284e598474e1649c9c7ba72c14d3378456f7ae5084242",
+    "examples/figure-6-2/data/simulation_inputs.json": "7174ad3ebe4ea87bed0d23fe15e733b54f6526d9bb976aeca716c8e20ca136fb",
+    "assets/figure-6-2.png": "3141a10c90db34600c6a32622160562a6a60ceed82b8a53dd6ff8f5eac79bcf1"
+  }
+}

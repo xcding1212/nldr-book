@@ -96,6 +96,8 @@ def check():
                                    "PROMPT.txt", "artwork/figure_5_2_source.png", "artwork/asset_manifest.json"}),
         "figure-6-1": ("figure_6_1", {"figure_6_1.py", "figure_6_1.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                    "data/simulation_inputs.npz", "data/simulation_inputs.json"}),
+        "figure-6-2": ("figure_6_2", {"figure_6_2.py", "figure_6_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                   "data/simulation_inputs.npz", "data/simulation_inputs.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids
@@ -107,7 +109,7 @@ def check():
             assert set(archive.namelist()) == expected
             for name in archive.namelist():
                 assert archive.read(name) == (DOCS / "examples" / folder / name).read_bytes()
-    for slug in ("figure-1-2", "figure-1-3", "figure-1-4", "figure-2-1", "figure-2-2", "figure-2-3", "figure-3-1", "figure-3-2", "figure-3-3", "figure-4-1", "figure-4-2", "figure-5-1", "figure-5-2", "figure-6-1"):
+    for slug in ("figure-1-2", "figure-1-3", "figure-1-4", "figure-2-1", "figure-2-2", "figure-2-3", "figure-3-1", "figure-3-2", "figure-3-3", "figure-4-1", "figure-4-2", "figure-5-1", "figure-5-2", "figure-6-1", "figure-6-2"):
         manifest = json.loads((DOCS / "assets" / (slug + "-manifest.json")).read_text(encoding="utf-8"))
         for name, digest in manifest["files"].items():
             assert sha256((DOCS / name).read_bytes()).hexdigest() == digest, name

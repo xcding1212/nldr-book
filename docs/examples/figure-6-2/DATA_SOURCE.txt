@@ -1,0 +1,39 @@
+Figure 6.2: Synthetic MDS diagnostics, not real patient data
+
+NumPy default_rng seed: 29.
+Three groups of 24 observations each, in group order (72 rows total).
+Each observation has four coordinates. Independent coordinate noise is
+Gaussian, with standard deviations (0.42, 0.34, 0.36, 0.30).
+The three group centers are:
+  (-1.4, -0.7,  0.2,  1.2)
+  ( 1.0, -0.1,  1.1, -0.5)
+  ( 0.1,  1.4, -1.0,  0.4)
+Each group consumes one sequential rng.normal draw of shape (24, 4).
+Known labels are retained for coloring only; no clustering is performed.
+
+Input: delta_ij = sum_l abs(X_il - X_jl), the ordinary Manhattan distance.
+No square-root transformation is applied before MDS.
+H = I - 11^T / 72, B = -0.5 H (Delta elementwise-squared) H.
+NumPy eigh eigenvalues are sorted in decreasing algebraic order. The two
+leading eigenvalues above the original algorithm threshold 1e-10 and their
+eigenvectors give Y = U_2 diag(sqrt(lambda_1), sqrt(lambda_2)).
+No rescaling, display alignment, or data smoothing is performed.
+
+The Shepard diagram contains the 2,556 strict upper-triangle pairs.
+The dashed line represents exact agreement between input dissimilarities
+and Euclidean distances in the chosen two-dimensional configuration.
+
+All 72 signed eigenvalues are retained and plotted on a symmetric-log axis
+(linthresh=1.0, linscale=0.7). A separate marker-color threshold is
+tau = 72 * float64 machine epsilon * max(abs(eigenvalues)).
+Values above tau are teal, below -tau plum, and within [-tau,tau] gray.
+The original signed values are not changed by this classification.
+The reviewed counts are 33 positive, 38 negative, and one roundoff-level.
+Neither threshold is a statistical dimension-selection rule.
+
+Archive fields: vectors, labels, dissimilarities, coordinates,
+fitted_distances, observed_pairs, fitted_pairs, eigenvalues,
+roundoff_threshold. No external data or service is used.
+The source is a numerical simulation and matrix computation, not AI artwork.
+Small eigensolver and orientation differences can occur across environments;
+the default archived fit reproduces the reviewed orientation.

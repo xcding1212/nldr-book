@@ -1,0 +1,54 @@
+{
+  "figure": "6.2",
+  "seed": 29,
+  "n_observations": 72,
+  "points_per_group": 24,
+  "ambient_dimension": 4,
+  "embedding_dimension": 2,
+  "unique_pairs": 2556,
+  "eigenvalues_retained": 72,
+  "eigenvalues_displayed": 72,
+  "roundoff_threshold": 6.9901022679764676e-12,
+  "positive_eigenvalues": 33,
+  "negative_eigenvalues": 38,
+  "roundoff_eigenvalues": 1,
+  "spectrum_uses_absolute_values_or_clamping": false,
+  "groups_are_known_simulation_labels": true,
+  "input": "Manhattan (L1) distances between the original four-dimensional vectors, not square-root-transformed distances.",
+  "fit": "Double centering of squared dissimilarities, followed by the two largest positive eigen-directions. No coordinate rescaling or display alignment.",
+  "spectrum": "All 72 signed eigenvalues, in decreasing algebraic order, on a symmetric-log axis with linear threshold 1.0 and linear scale 0.7.",
+  "tolerance_scope": "The n * eps * max(abs(eigenvalues)) threshold colors floating-point roundoff only. It is not a statistical dimension-selection rule.",
+  "interpretation": "Substantive negative eigenvalues preclude exact realization of the input dissimilarities as Euclidean distances in any dimension. Shepard deviations reflect the chosen two-dimensional Euclidean fit, including truncation and non-Euclidean input geometry.",
+  "array_shapes": {
+    "vectors": [
+      72,
+      4
+    ],
+    "labels": [
+      72
+    ],
+    "dissimilarities": [
+      72,
+      72
+    ],
+    "coordinates": [
+      72,
+      2
+    ],
+    "fitted_distances": [
+      72,
+      72
+    ],
+    "observed_pairs": [
+      2556
+    ],
+    "fitted_pairs": [
+      2556
+    ],
+    "eigenvalues": [
+      72
+    ],
+    "roundoff_threshold": []
+  },
+  "source_sha256": "c11f5f2306030f486918309b6671ff50009a5a93fab65b21ad18e8ef191268de"
+}
