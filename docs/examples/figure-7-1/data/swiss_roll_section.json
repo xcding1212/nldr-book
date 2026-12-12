@@ -1,0 +1,41 @@
+{
+  "figure": "7.1",
+  "construction": "Deterministic Swiss-roll grid",
+  "n_points": 378,
+  "n_displayed": 42,
+  "height": 0.0,
+  "radius": 3.85,
+  "endpoints_zero_based": [
+    94,
+    274
+  ],
+  "path_edges": 20,
+  "euclidean": 8.268593240695632,
+  "geodesic": 75.1294233491746,
+  "graph_distance": 74.85749039959083,
+  "pair_relative_error": 0.003619526644307177,
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "parameters": [
+      378,
+      2
+    ],
+    "section": [
+      42
+    ],
+    "section_edges": [
+      41,
+      2
+    ],
+    "path": [
+      21
+    ],
+    "distances": [
+      3
+    ],
+    "radius": []
+  }
+}

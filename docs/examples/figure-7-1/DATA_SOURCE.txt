@@ -1,0 +1,31 @@
+Figure 7.1: A deterministic cross-section, not a fitted embedding
+
+The surface is Phi(t,h) = (t cos t, h, t sin t). For t from 1.6 pi to
+5.8 pi, 42 approximately equally spaced arc-length levels are found by
+interpolation on 10,000 parameter values. Nine heights span [-7.2,7.2].
+The 378 observations are ordered by t, then h. There is no random seed.
+
+At h = 0, the selected points have zero-based turn indices 10 and 30.
+Their row indices in the full grid are 94 and 274. The ambient chord has
+length 8.27. Unrolling via s(t) = (t sqrt(1+t^2) + asinh(t))/2 turns
+the surface into a rectangle. Since the endpoints have equal height, the
+exact surface distance is the arc length |s(t_j) - s(t_i)| = 75.13
+(rounded). The generating parameter t itself is not arc length.
+
+Join pairs at ambient Euclidean distance at most 3.85 and assign each edge
+its ambient length. Dijkstra's algorithm on all 378 vertices finds a
+20-edge path of length 74.86. Every vertex on this route has h = 0, so
+the cross-section shows the complete route. Only edges with both endpoints
+in that section are drawn. The approximately 0.36% relative error uses
+unrounded values and pertains only to this pair and graph.
+
+data/swiss_roll_section.npz contains:
+  points         3D coordinates of all sampled points
+  parameters     generating (t,h) pairs
+  section        indices of the 42 points at height zero
+  section_edges  pairs of full-grid indices in that cross-section
+  path           ordered full-grid vertex indices from i to j
+  distances      ambient Euclidean, exact surface, graph (in that order)
+  radius         graph radius
+The full graph is reconstructed directly from points and radius.
+No third-party data, external service, or AI-generated artwork is used.

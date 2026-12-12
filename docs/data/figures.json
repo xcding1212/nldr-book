@@ -367,6 +367,30 @@
       "recompute_heading": "Regenerate the simulation and diagnostic fit",
       "recompute_note": "This regenerates the seed-29 sample, Manhattan dissimilarities, two-dimensional classical MDS fit, all 2,556 Shepard pairs, and all 72 signed eigenvalues. Eigensolver orientation can vary across environments; the default archived coordinates preserve the reviewed view.",
       "recompute_command_label": "Regenerate data and diagnostics"
+    },
+    {
+      "number": "7.1",
+      "slug": "figure-7-1",
+      "chapter": 7,
+      "chapter_title": "Isomap",
+      "title": "Geodesic distance on a Swiss roll",
+      "summary": "Compare a straight line across a fold, a geodesic along the surface, and the shortest path through a neighborhood graph.",
+      "tags": ["Swiss roll", "Isomap", "geodesic distance", "Euclidean distance", "neighborhood graph", "shortest path", "Dijkstra", "radius graph"],
+      "stem": "figure_7_1",
+      "image": "assets/figure-7-1.png",
+      "width": 1560,
+      "height": 797,
+      "alt": "The same two points appear on two Swiss-roll cross-sections. A dashed red chord of length 8.27 crosses a fold, while the gold arc has length 75.13. On the right, 20 dark blue edges connect the points along the roll with a total length of 74.86.",
+      "caption": "Two points can be close in space but far apart along a surface. In (a), the straight red chord cuts across the fold, whereas the gold geodesic follows the Swiss roll. In (b), the shortest path connects the same endpoints through 20 local edges. Its length, 74.86, closely approximates the geodesic distance of 75.13.",
+      "facts": ["378 sampled points", "Graph radius 3.85", "20 edges on the shortest path"],
+      "notes": ["Both endpoints lie at height zero. Unrolling the surface turns the arc between them into a straight line, so its arc length gives the exact geodesic distance. The much shorter Euclidean chord leaves the surface.", "The graph connects pairs whose Euclidean distance is at most 3.85, with each edge weighted by that distance. Dijkstra's algorithm runs on all 378 points. The entire shortest path stays at height zero, so the drawing shows just the 42 points in that cross-section and the edges between them.", "Each short edge is a chord rather than a curved arc. For this pair, their sum falls about 0.36% below the surface distance. This is not an error bound for other pairs or other choices of neighborhood radius."],
+      "data_note": "The example uses a deterministic grid of 42 positions along the roll and nine heights. The download includes the full 3D coordinates, generating parameters, cross-section indices and edges, ordered path, radius, and unrounded distances. No external data or random seed is needed.",
+      "data_links": [],
+      "resource_links": [{"label": "Geometry and data notes", "path": "examples/figure-7-1/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Rebuild the graph and shortest path",
+      "recompute_note": "Recreate the grid, form the radius graph in three dimensions, and compare its shortest path with the exact surface distance for the highlighted pair.",
+      "recompute_command_label": "Recompute the shortest path"
     }
   ]
 }

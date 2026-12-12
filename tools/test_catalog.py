@@ -160,6 +160,15 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("not a statistical dimension-selection rule", html)
         self.assertIn("Regenerate data and diagnostics", html)
 
+    def test_isomap_uses_the_full_graph_not_just_the_displayed_section(self):
+        figure = next(item for item in self.figures if item["number"] == "7.1")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("all 378 points", html)
+        self.assertIn("42 points in that cross-section", html)
+        self.assertIn("not an error bound", html)
+        self.assertIn("figure_7_1.py --recompute --rgb", html)
+        self.assertIn("data-chapter-count>1 figure</span>", render_catalog([figure]))
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

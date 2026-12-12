@@ -1,0 +1,52 @@
+{
+  "figure": "7.1",
+  "construction": "Deterministic Swiss-roll grid",
+  "n_points": 378,
+  "n_displayed": 42,
+  "height": 0.0,
+  "radius": 3.85,
+  "endpoints_zero_based": [
+    94,
+    274
+  ],
+  "path_edges": 20,
+  "euclidean": 8.268593240695632,
+  "geodesic": 75.1294233491746,
+  "graph_distance": 74.85749039959083,
+  "pair_relative_error": 0.003619526644307177,
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "parameters": [
+      378,
+      2
+    ],
+    "section": [
+      42
+    ],
+    "section_edges": [
+      41,
+      2
+    ],
+    "path": [
+      21
+    ],
+    "distances": [
+      3
+    ],
+    "radius": []
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-7-1.png": "35fdbe38901ef325f2b77450fa402bbdec73ef668fc4a709759936e3c689d246",
+    "examples/figure-7-1/figure_7_1.py": "0826949c07962652317e4a477555fcda78b01fd92ac876d870abf47bfecd7a05",
+    "examples/figure-7-1/figure_7_1.ipynb": "7751cc615f01dcfb7f2d666e053e8471afb7cc92397c1c8e0cf223d11bd15c06",
+    "examples/figure-7-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-7-1/README.txt": "716db9f793e8b321fc193cab5c9f919aee6f29f13c6080d33f95c19fbee64644",
+    "examples/figure-7-1/DATA_SOURCE.txt": "91a33eb131256833f525d19359c06ae020d7fea108e1256412245cad044accb4",
+    "examples/figure-7-1/data/swiss_roll_section.npz": "1c538988938cc8c80577c0a13a09293eeafe6d13a54b6605e7414d2d6ac22e61",
+    "examples/figure-7-1/data/swiss_roll_section.json": "4fa0cee497dffe9e127aa0de6ccc9c9666d2f1f45d5265622c231cf17b2c6c9e"
+  }
+}

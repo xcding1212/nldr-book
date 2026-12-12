@@ -65,7 +65,8 @@ def render_catalog(figures):
               f'<p class="catalog-count" data-catalog-count role="status" aria-live="polite">{len(figures)} reviewed figures in {len(groups)} chapter' + ('s' if len(groups) != 1 else '') + '.</p>']
     for index, (chapter, items) in enumerate(sorted(groups.items())):
         result.append(f'<details class="chapter-group" id="chapter-{chapter}" data-chapter-group data-chapter="{chapter}"' + (' open' if index == 0 else '') + '>')
-        result.append(f'<summary><span class="chapter-heading"><span class="chapter-number">Chapter {chapter}</span><span>{escape(items[0]["chapter_title"])}</span></span><span class="chapter-count" data-chapter-count>{len(items)} figures</span></summary><ul class="figure-list">')
+        count_label = "figure" if len(items) == 1 else "figures"
+        result.append(f'<summary><span class="chapter-heading"><span class="chapter-number">Chapter {chapter}</span><span>{escape(items[0]["chapter_title"])}</span></span><span class="chapter-count" data-chapter-count>{len(items)} {count_label}</span></summary><ul class="figure-list">')
         for figure in items:
             search = ' '.join([f'Figure {figure["number"]} Chapter {chapter}', figure["chapter_title"], figure["title"], figure["summary"], *figure["tags"]])
             result.append(f'<li class="catalog-row" id="{figure["slug"]}" data-figure-row data-search="{escape(search, quote=True)}"><span class="catalog-number">Figure {escape(figure["number"])}</span><div class="catalog-copy"><h3>{escape(figure["title"])}</h3><p>{escape(figure["summary"])}</p></div><a class="button button-secondary" href="figures/{figure["slug"]}.html" aria-label="View Figure {escape(figure["number"], quote=True)}">View Figure</a></li>')
