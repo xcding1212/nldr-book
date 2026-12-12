@@ -1,0 +1,130 @@
+{
+  "figure": "7.2",
+  "construction": "Deterministic Swiss-roll grid",
+  "n_points": 378,
+  "graphs": [
+    {
+      "rule": "radius",
+      "value": 3.2,
+      "key": "radius_3_20",
+      "components": 42,
+      "edges": 336,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "radius",
+      "value": 3.85,
+      "key": "radius_3_85",
+      "components": 1,
+      "edges": 999,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "radius",
+      "value": 7.0,
+      "key": "radius_7_00",
+      "components": 1,
+      "edges": 3800,
+      "cross_fold_edges": 818
+    },
+    {
+      "rule": "knn",
+      "value": 4,
+      "key": "knn_4",
+      "components": 1,
+      "edges": 798,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "knn",
+      "value": 6,
+      "key": "knn_6",
+      "components": 1,
+      "edges": 1235,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "knn",
+      "value": 10,
+      "key": "knn_10",
+      "components": 1,
+      "edges": 2083,
+      "cross_fold_edges": 60
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "parameters": [
+      378,
+      2
+    ],
+    "turns": [
+      42
+    ],
+    "heights": [
+      9
+    ],
+    "radius_3_20_edges": [
+      336,
+      2
+    ],
+    "radius_3_20_cross": [
+      336
+    ],
+    "radius_3_20_components": [],
+    "radius_3_85_edges": [
+      999,
+      2
+    ],
+    "radius_3_85_cross": [
+      999
+    ],
+    "radius_3_85_components": [],
+    "radius_7_00_edges": [
+      3800,
+      2
+    ],
+    "radius_7_00_cross": [
+      3800
+    ],
+    "radius_7_00_components": [],
+    "knn_4_edges": [
+      798,
+      2
+    ],
+    "knn_4_cross": [
+      798
+    ],
+    "knn_4_components": [],
+    "knn_6_edges": [
+      1235,
+      2
+    ],
+    "knn_6_cross": [
+      1235
+    ],
+    "knn_6_components": [],
+    "knn_10_edges": [
+      2083,
+      2
+    ],
+    "knn_10_cross": [
+      2083
+    ],
+    "knn_10_components": []
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-7-2.png": "74cd8f192a7de33e435440633319fbe005bbb5a87fb0d5b30d2a0454c8e59d11",
+    "examples/figure-7-2/figure_7_2.py": "7b7ff1907f63634f6c720fba2cbf3611b34bd9c9f1f5b49d29fac538156357ba",
+    "examples/figure-7-2/figure_7_2.ipynb": "77e3021c3309b8b8018bcd61a1108f034290e25a14be56f969c126680f4c59df",
+    "examples/figure-7-2/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-7-2/README.txt": "a96e790a6e301a84ab66c9a87a1c0ad596ef48f0db6576248e280e0b19a1a9b7",
+    "examples/figure-7-2/DATA_SOURCE.txt": "9088caf6871eab0d693b8c4b0d6b12dd080854ca45f7503eec595749f33d756d",
+    "examples/figure-7-2/data/swiss_roll_graphs.npz": "12bc8065b9b7fadbd19ff0648b16864feac0ceecd07a5d11d66d99d3ee0c8693",
+    "examples/figure-7-2/data/swiss_roll_graphs.json": "a8cae03a9154687bdc268d44ccafad3d651d7b2b63bfde6c11439008fb2e748b"
+  }
+}

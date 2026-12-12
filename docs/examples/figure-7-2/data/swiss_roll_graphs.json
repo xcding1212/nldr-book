@@ -1,0 +1,119 @@
+{
+  "figure": "7.2",
+  "construction": "Deterministic Swiss-roll grid",
+  "n_points": 378,
+  "graphs": [
+    {
+      "rule": "radius",
+      "value": 3.2,
+      "key": "radius_3_20",
+      "components": 42,
+      "edges": 336,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "radius",
+      "value": 3.85,
+      "key": "radius_3_85",
+      "components": 1,
+      "edges": 999,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "radius",
+      "value": 7.0,
+      "key": "radius_7_00",
+      "components": 1,
+      "edges": 3800,
+      "cross_fold_edges": 818
+    },
+    {
+      "rule": "knn",
+      "value": 4,
+      "key": "knn_4",
+      "components": 1,
+      "edges": 798,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "knn",
+      "value": 6,
+      "key": "knn_6",
+      "components": 1,
+      "edges": 1235,
+      "cross_fold_edges": 0
+    },
+    {
+      "rule": "knn",
+      "value": 10,
+      "key": "knn_10",
+      "components": 1,
+      "edges": 2083,
+      "cross_fold_edges": 60
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "parameters": [
+      378,
+      2
+    ],
+    "turns": [
+      42
+    ],
+    "heights": [
+      9
+    ],
+    "radius_3_20_edges": [
+      336,
+      2
+    ],
+    "radius_3_20_cross": [
+      336
+    ],
+    "radius_3_20_components": [],
+    "radius_3_85_edges": [
+      999,
+      2
+    ],
+    "radius_3_85_cross": [
+      999
+    ],
+    "radius_3_85_components": [],
+    "radius_7_00_edges": [
+      3800,
+      2
+    ],
+    "radius_7_00_cross": [
+      3800
+    ],
+    "radius_7_00_components": [],
+    "knn_4_edges": [
+      798,
+      2
+    ],
+    "knn_4_cross": [
+      798
+    ],
+    "knn_4_components": [],
+    "knn_6_edges": [
+      1235,
+      2
+    ],
+    "knn_6_cross": [
+      1235
+    ],
+    "knn_6_components": [],
+    "knn_10_edges": [
+      2083,
+      2
+    ],
+    "knn_10_cross": [
+      2083
+    ],
+    "knn_10_components": []
+  }
+}

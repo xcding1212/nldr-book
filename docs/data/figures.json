@@ -391,6 +391,30 @@
       "recompute_heading": "Rebuild the graph and shortest path",
       "recompute_note": "Recreate the grid, form the radius graph in three dimensions, and compare its shortest path with the exact surface distance for the highlighted pair.",
       "recompute_command_label": "Recompute the shortest path"
+    },
+    {
+      "number": "7.2",
+      "slug": "figure-7-2",
+      "chapter": 7,
+      "chapter_title": "Isomap",
+      "title": "Neighborhood selection on a Swiss roll",
+      "summary": "See how the choice of radius or neighbor count can disconnect the graph or introduce shortcuts across folds.",
+      "tags": ["Swiss roll", "Isomap", "neighborhood selection", "radius graph", "epsilon", "k-NN", "k nearest neighbors", "connectivity", "cross-fold edges", "shortcuts"],
+      "stem": "figure_7_2",
+      "image": "assets/figure-7-2.png",
+      "width": 1484,
+      "height": 1084,
+      "alt": "Six views of the same Swiss roll. Across the top row, increasing the radius from 3.20 to 3.85 joins 42 components, while 7.00 adds 818 red cross-fold edges. Below, k = 4 gives few lateral links, k = 6 connects adjacent columns throughout the roll, and k = 10 introduces 60 red cross-fold edges.",
+      "caption": "The top row shows radius graphs and the bottom row shows symmetrized k-nearest-neighbor graphs. Neighborhood size increases from left to right. Point colors mark position along the roll. Blue edges connect nearby points on the surface; red edges cross between folds.",
+      "facts": ["378 points", "3 radius graphs", "3 nearest-neighbor graphs"],
+      "notes": ["At radius 3.20, points connect only along the height of the roll, leaving 42 separate columns. At 3.85, links between adjacent columns connect the graph. At 7.00 the graph stays connected, but 818 cross-fold edges allow paths to bypass part of the surface.", "All three nearest-neighbor graphs are connected. With k = 4, links between columns occur near the height boundaries, so some paths must detour. With k = 6, these links extend throughout the height range. With k = 10, 60 cross-fold edges appear.", "The graphs use Euclidean distances in three dimensions. A nearest-neighbor edge is included if either endpoint selects the other. Only after building each graph do we use the known grid to flag edges spanning more than two column intervals along the roll. This diagnostic is specific to this example."],
+      "data_note": "The sample is the same deterministic grid as in Figure 7.1: 42 positions along the roll at nine heights. The download includes the three-dimensional coordinates, generating parameters, six edge lists, cross-fold flags, and component counts. No external data are required.",
+      "data_links": [],
+      "resource_links": [{"label": "Graph construction and data notes", "path": "examples/figure-7-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Rebuild the six neighborhood graphs",
+      "recompute_note": "Regenerate the points, build the six graphs, and compare their component and cross-fold edge counts. Use the supplied arrays to reproduce the exact edges if your environment breaks distance ties differently.",
+      "recompute_command_label": "Rebuild all six graphs"
     }
   ]
 }

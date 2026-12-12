@@ -169,6 +169,15 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("figure_7_1.py --recompute --rgb", html)
         self.assertIn("data-chapter-count>1 figure</span>", render_catalog([figure]))
 
+    def test_isomap_neighborhood_rows_and_cross_fold_counts(self):
+        figure = next(item for item in self.figures if item["number"] == "7.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("top row shows radius graphs", html)
+        self.assertIn("bottom row shows symmetrized k-nearest-neighbor graphs", html)
+        self.assertIn("818 cross-fold edges", html)
+        self.assertIn("60 cross-fold edges", html)
+        self.assertIn("figure_7_2.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

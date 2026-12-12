@@ -1,0 +1,32 @@
+Figure 7.2: Neighborhood selection on a Swiss roll
+
+This deterministic example uses the same 378 points as Figure 7.1. The
+points are (t cos t, h, t sin t), with 42 approximately equally spaced
+arc-length positions for t in [1.6 pi, 5.8 pi] and nine equally spaced
+heights h in [-7.2, 7.2]. Point color encodes t throughout. No external
+data, random seed, or fitted embedding is involved.
+
+The graphs use Euclidean distances in three dimensions, not distances
+in the drawing. A radius graph joins distinct pairs at distance at most
+the specified radius. In a symmetrized k-nearest-neighbor graph, a pair
+is joined if either endpoint chooses the other. Ties follow NumPy's
+argsort ordering; use the archived edges for exact reproduction.
+
+An edge is marked in red if the endpoints differ by more than two grid
+columns in the rolled direction. This diagnostic uses the known grid
+after the graph has been built. It is specific to this example, not a
+shortcut detection method for arbitrary data. Each edge is counted once.
+
+data/swiss_roll_graphs.npz:
+  points       378 by 3 observed coordinates
+  parameters   378 by 2 generating (t,h) coordinates
+  turns        42 values of t
+  heights      9 values of h
+
+For each prefix radius_3_20, radius_3_85, radius_7_00, knn_4, knn_6, knn_10:
+  _edges       undirected pairs of zero-based vertex indices
+  _cross       Boolean cross-fold flag for each edge
+  _components  number of connected components
+
+data/swiss_roll_graphs.json contains the six graph summaries in display
+order and the array shapes.
