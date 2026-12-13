@@ -1,0 +1,51 @@
+{
+  "figure": "7.3",
+  "construction": "Deterministic Swiss-roll grid",
+  "n_points": 378,
+  "n_pairs": 71253,
+  "dimension": 2,
+  "fits": [
+    {
+      "radius": 3.85,
+      "median_graph_error_percent": 8.666103607853671,
+      "median_embedding_error_percent": 7.931171004360348
+    },
+    {
+      "radius": 4.5,
+      "median_graph_error_percent": 1.1011038583028872,
+      "median_embedding_error_percent": 1.1460969980827518
+    },
+    {
+      "radius": 7.0,
+      "median_graph_error_percent": 33.23663634321058,
+      "median_embedding_error_percent": 43.20872766981275
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "t": [
+      378
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "radii": [
+      3
+    ],
+    "aligned": [
+      3,
+      378,
+      2
+    ],
+    "median_graph_error_percent": [
+      3
+    ],
+    "median_error_percent": [
+      3
+    ]
+  }
+}

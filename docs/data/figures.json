@@ -415,6 +415,30 @@
       "recompute_heading": "Rebuild the six neighborhood graphs",
       "recompute_note": "Regenerate the points, build the six graphs, and compare their component and cross-fold edge counts. Use the supplied arrays to reproduce the exact edges if your environment breaks distance ties differently.",
       "recompute_command_label": "Rebuild all six graphs"
+    },
+    {
+      "number": "7.3",
+      "slug": "figure-7-3",
+      "chapter": 7,
+      "chapter_title": "Isomap",
+      "title": "Isomap recovery on a Swiss roll",
+      "summary": "Compare the true unrolled surface with three Isomap embeddings to see when a larger radius improves recovery and when it creates shortcuts.",
+      "tags": ["Isomap", "Swiss roll", "radius graph", "geodesic distance", "median relative error", "embedding", "shortcuts", "intrinsic coordinates", "MDS"],
+      "stem": "figure_7_3",
+      "image": "assets/figure-7-3.png",
+      "width": 1484,
+      "height": 773,
+      "alt": "The upper left shows a straight rectangular strip. At radius 3.85 the strip flares at both ends, with 7.9% error. At 4.50 it more closely matches the rectangle, with 1.1% error. At 7.00 the strip collapses into a small spiral, with 43.2% error.",
+      "caption": "The upper left shows the true unrolled coordinates. The other panels show two-dimensional Isomap fits to the same 378 points. Color marks position along the roll. Each fit is aligned to the reference without rescaling. All four panels use the same axis limits and equal units.",
+      "facts": ["378 points", "3 neighborhood radii", "71,253 point pairs"],
+      "notes": ["At radius 3.85 the graph is connected, but paths must follow the grid directions. The fitted strip bows and widens. At radius 4.50 the graph gains 656 short diagonal edges without crossing any folds. Paths can follow the surface more directly, and the median relative distance error falls from 7.9% to 1.1%.", "At radius 7.00, shortcuts across folds compress the strip into a small spiral. Points at different heights nearly coincide, but all 378 observations are still present. The error rises to 43.2%.", "The figure reports E_Y, the median absolute relative error in fitted distances across all 71,253 pairs. The reference is the distance in the true unrolled plane. The notebook also reports E_G, which uses graph distances before embedding. The intermediate radius illustrates a better fit on this sample, not a universal choice."],
+      "data_note": "The example uses the same 42 by 9 grid as Figures 7.1 and 7.2. The download contains the observed points, the true intrinsic coordinates, the aligned fits, and both error measures. No external data are required.",
+      "data_links": [],
+      "resource_links": [{"label": "Coordinates and error definitions", "path": "examples/figure-7-3/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Fit Isomap at three radii",
+      "recompute_note": "Recreate the Swiss roll, construct each weighted radius graph, and fit classical multidimensional scaling to its shortest-path distances. The true coordinates are used only for display and evaluation.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }

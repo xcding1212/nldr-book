@@ -178,6 +178,15 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("60 cross-fold edges", html)
         self.assertIn("figure_7_2.py --recompute --rgb", html)
 
+    def test_isomap_recovery_uses_embedding_errors_and_common_scale(self):
+        figure = next(item for item in self.figures if item["number"] == "7.3")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("without rescaling", html)
+        self.assertIn("7.9% to 1.1%", html)
+        self.assertIn("43.2%", html)
+        self.assertIn("E_Y", html)
+        self.assertIn("figure_7_3.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

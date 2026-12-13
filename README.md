@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, and 7.1-7.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, and 7.1-7.3.
 
 ## Website
 
@@ -219,6 +219,15 @@ From `docs/examples/figure-7-2/`, install the requirements and run
 notebook to rebuild all six graphs on the same 378 points as Figure 7.1.
 The download includes the edges, cross-fold flags, and component counts.
 Package the executed example with `python tools/prepare_figure_7_2.py
+--figure-dir PATH --preview IMAGE`, then rebuild and check the catalog.
+
+## Reproduce Figure 7.3
+
+From `docs/examples/figure-7-3/`, install the requirements and run
+`python figure_7_3.py --rgb --output-dir outputs`. Use `--recompute` or
+the notebook to refit the three Isomap embeddings and compare distances
+with the known unrolled coordinates. Both graph and embedding errors are
+included. Package the executed example with `python tools/prepare_figure_7_3.py
 --figure-dir PATH --preview IMAGE`, then rebuild and check the catalog.
 
 ## Updates

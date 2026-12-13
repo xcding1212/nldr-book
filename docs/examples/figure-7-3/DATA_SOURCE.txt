@@ -1,0 +1,33 @@
+Figure 7.3: Isomap recovery on a Swiss roll
+
+This deterministic simulation uses the same 378 points as Figures 7.1 and
+7.2. The surface is (t cos t, h, t sin t). The grid has 42 approximately
+equally spaced arc-length positions over t in [1.6 pi, 5.8 pi] and nine
+heights h in [-7.2, 7.2]. Point color follows t. No external data are used.
+
+The true unrolled coordinates are (s(t), h), where
+s(t) = (t sqrt(1 + t^2) + asinh(t))/2. At each radius, distinct points are
+joined if their 3D Euclidean distance is at most that radius. Edge weights
+are those distances. Isomap applies classical MDS to the resulting shortest
+path distances and retains two dimensions. Known intrinsic coordinates are
+not used to fit Isomap. For display, all configurations are centered and
+each fit is aligned to the reference by an orthogonal map without rescaling.
+
+For a pair i < j, let d be its distance in the unrolled plane. Compare d
+with either the graph shortest-path distance (E_G) or the Euclidean distance
+in the fitted embedding (E_Y). Report 100 times the median of |estimate-d|/d
+over all 71,253 pairs. Each figure label shows E_Y, not E_G. The intermediate
+radius, 4.50, was chosen to illustrate better recovery on this particular
+sample. It is not a prediction of the best radius for other samples.
+
+data/swiss_roll_embeddings.npz contains:
+  points                      378 by 3 observed coordinates
+  t                           generating roll parameter for each point
+  intrinsic                   378 by 2 uncentered (s(t), h) coordinates
+  radii                       [3.85, 4.50, 7.00], in reading order
+  aligned                     3 by 378 by 2 fitted, aligned coordinates
+  median_graph_error_percent  graph errors in radius order
+  median_error_percent        embedding errors in radius order
+
+data/swiss_roll_embeddings.json gives the dimensions and numerical summaries.
+The archived coordinates fix the reviewed view across numerical libraries.

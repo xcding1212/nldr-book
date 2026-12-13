@@ -1,0 +1,62 @@
+{
+  "figure": "7.3",
+  "construction": "Deterministic Swiss-roll grid",
+  "n_points": 378,
+  "n_pairs": 71253,
+  "dimension": 2,
+  "fits": [
+    {
+      "radius": 3.85,
+      "median_graph_error_percent": 8.666103607853671,
+      "median_embedding_error_percent": 7.931171004360348
+    },
+    {
+      "radius": 4.5,
+      "median_graph_error_percent": 1.1011038583028872,
+      "median_embedding_error_percent": 1.1460969980827518
+    },
+    {
+      "radius": 7.0,
+      "median_graph_error_percent": 33.23663634321058,
+      "median_embedding_error_percent": 43.20872766981275
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "t": [
+      378
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "radii": [
+      3
+    ],
+    "aligned": [
+      3,
+      378,
+      2
+    ],
+    "median_graph_error_percent": [
+      3
+    ],
+    "median_error_percent": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-7-3.png": "a42936dcd25505ed24a860f7eb8af1ba53e08edd034f3a567f9b851fd39a97d1",
+    "examples/figure-7-3/figure_7_3.py": "8c2758be90f3a7d8a790da86d1fe20c0155bc13ed41d7ebe95827104b13560dc",
+    "examples/figure-7-3/figure_7_3.ipynb": "d82f3bcc5f9417997be5f05961111b47e9fb16bcc7663e96fe825b45cbf5bab0",
+    "examples/figure-7-3/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-7-3/README.txt": "7803abd5e0df2ecf6d987cf9e9a45e146864ba60ff7110e94d814469e379bd76",
+    "examples/figure-7-3/DATA_SOURCE.txt": "2fc10e082f1f40bd6b80f638f1916731f891d519d1b02a2c19b57411133a98dd",
+    "examples/figure-7-3/data/swiss_roll_embeddings.npz": "afe1d0ee663623b9b56290f97c4ba87e62e032ae1fa1c72c63656b586ecaeadd",
+    "examples/figure-7-3/data/swiss_roll_embeddings.json": "5b8b077688e24b3dc66bb914fc2d522ef2340dab1742cdfcda578d08e2fded2c"
+  }
+}
