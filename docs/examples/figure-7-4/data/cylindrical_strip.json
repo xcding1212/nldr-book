@@ -1,0 +1,58 @@
+{
+  "figure": "7.4",
+  "seed": 20261020,
+  "n_points": 797,
+  "n_pairs": 317206,
+  "group_counts_including_background": [
+    437,
+    120,
+    120,
+    120
+  ],
+  "fits": [
+    {
+      "k": 8,
+      "components": 1,
+      "cross_seam_edges": 0,
+      "median_graph_error_percent": 4.02839756993751,
+      "median_embedding_error_percent": 3.679859085816867
+    },
+    {
+      "k": 48,
+      "components": 1,
+      "cross_seam_edges": 223,
+      "median_graph_error_percent": 0.6378036696581401,
+      "median_embedding_error_percent": 14.267473974425387
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "neighbors": [
+      2
+    ],
+    "aligned": [
+      2,
+      797,
+      2
+    ],
+    "cross_seam_edges": [
+      2
+    ],
+    "median_graph_error_percent": [
+      2
+    ],
+    "median_embedding_error_percent": [
+      2
+    ]
+  }
+}

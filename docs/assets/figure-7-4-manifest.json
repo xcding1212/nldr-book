@@ -1,0 +1,69 @@
+{
+  "figure": "7.4",
+  "seed": 20261020,
+  "n_points": 797,
+  "n_pairs": 317206,
+  "group_counts_including_background": [
+    437,
+    120,
+    120,
+    120
+  ],
+  "fits": [
+    {
+      "k": 8,
+      "components": 1,
+      "cross_seam_edges": 0,
+      "median_graph_error_percent": 4.02839756993751,
+      "median_embedding_error_percent": 3.679859085816867
+    },
+    {
+      "k": 48,
+      "components": 1,
+      "cross_seam_edges": 223,
+      "median_graph_error_percent": 0.6378036696581401,
+      "median_embedding_error_percent": 14.267473974425387
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "neighbors": [
+      2
+    ],
+    "aligned": [
+      2,
+      797,
+      2
+    ],
+    "cross_seam_edges": [
+      2
+    ],
+    "median_graph_error_percent": [
+      2
+    ],
+    "median_embedding_error_percent": [
+      2
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-7-4.png": "f4e75a1ae951ea6dce0d33367f2688ff5e323b30bfba252711ba3b15d58acb99",
+    "examples/figure-7-4/figure_7_4.py": "4fa00c8b66b77238003b5f625e9c1635e052ffb28b9f3e0a09f23d5cc05dd526",
+    "examples/figure-7-4/figure_7_4.ipynb": "c5c6ffa6391cb543607df97cf356e74680a141d8a1e827c918fdb1ec51ebeb9c",
+    "examples/figure-7-4/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-7-4/README.txt": "1709d1428237fc06b4c23a1e00da809b65e5bf913dd693b0853c8f16ad9b4009",
+    "examples/figure-7-4/DATA_SOURCE.txt": "625f84ffb2b2f55f00987162de490a7f93d1a401f430926c532cd637b8766758",
+    "examples/figure-7-4/data/cylindrical_strip.npz": "672d88c26dcbcb4c1824059aaaab0bebd1e3d73aa42343f859dcd9567da5db8d",
+    "examples/figure-7-4/data/cylindrical_strip.json": "3bf507ad125b190dc174d5de130dc7b9c8d850630beec772699514e7232e84ac"
+  }
+}

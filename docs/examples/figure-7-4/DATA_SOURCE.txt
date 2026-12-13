@@ -1,0 +1,38 @@
+Figure 7.4: Isomap on an open cylindrical strip
+
+The sample is simulated locally with NumPy default_rng, seed 20261020.
+A 23 by 19 lattice covers [0, 7 pi / 2] by [-4.5, 4.5] in (u,h). The
+437 lattice points form the background. Add 120 observations from each
+of three bivariate normal distributions with means (1.3,-2), (5.5,2),
+and (9.7,-2). The coordinates have independent standard deviations 0.50
+and 0.45, respectively. Retain only points inside the rectangle.
+
+The observed coordinates are (2 cos(u/2), h, 2 sin(u/2)). The two free
+edges are close in three dimensions but far apart in the unrolled plane.
+The dark boundary lines in the upper left are not neighborhood edges.
+
+For k = 8 and 48, use a symmetrized k-nearest-neighbor graph in the
+observed coordinates. Retain an edge if either endpoint selects the
+other. Weight it by its Euclidean length. Apply classical MDS to graph
+shortest-path distances, retaining two dimensions. Labels are only for
+display. The known coordinates are used for evaluation and for rigid
+alignment without rescaling. A cross-seam edge is counted once if its
+endpoints differ by more than 2 pi in u, a diagnostic for this strip.
+
+E_G and E_Y are median absolute relative errors over the 317,206 unordered
+pairs. Each reference distance is the Euclidean distance in the unrolled
+plane. E_G uses the graph distance and E_Y the fitted Euclidean distance.
+The figure shows E_Y as a percentage. Numerical results can vary if an
+environment breaks distance ties differently; the archive fixes the view.
+
+data/cylindrical_strip.npz contains:
+  points                          797 by 3 observed coordinates
+  intrinsic                       797 by 2 uncentered (u,h) coordinates
+  labels                          0 for background, 1-3 for the three groups
+  neighbors                       [8, 48], in display order
+  aligned                         2 by 797 by 2 aligned fitted coordinates
+  cross_seam_edges                shortcut counts in display order
+  median_graph_error_percent       E_G in percent
+  median_embedding_error_percent   E_Y in percent
+
+data/cylindrical_strip.json contains sample and fit summaries.

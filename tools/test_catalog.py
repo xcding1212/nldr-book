@@ -187,6 +187,15 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("E_Y", html)
         self.assertIn("figure_7_3.py --recompute --rgb", html)
 
+    def test_isomap_cylinder_distinguishes_graph_and_fitted_errors(self):
+        figure = next(item for item in self.figures if item["number"] == "7.4")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("223 edges cross the seam", html)
+        self.assertIn("4.0% to 0.6%", html)
+        self.assertIn("3.7% to 14.3%", html)
+        self.assertIn("not supplied to Isomap", html)
+        self.assertIn("figure_7_4.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

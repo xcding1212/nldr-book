@@ -439,6 +439,30 @@
       "recompute_heading": "Fit Isomap at three radii",
       "recompute_note": "Recreate the Swiss roll, construct each weighted radius graph, and fit classical multidimensional scaling to its shortest-path distances. The true coordinates are used only for display and evaluation.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "7.4",
+      "slug": "figure-7-4",
+      "chapter": 7,
+      "chapter_title": "Isomap",
+      "title": "Isomap on an open cylindrical strip",
+      "summary": "See how shortcuts across a seam can distort the distances between three groups even when all three remain visible.",
+      "tags": ["Isomap", "cylinder", "open seam", "clusters", "shortcuts", "k-NN", "nearest neighbors", "graph distance", "embedding error"],
+      "stem": "figure_7_4",
+      "image": "assets/figure-7-4.png",
+      "width": 1484,
+      "height": 1537,
+      "alt": "The open cylinder at upper left unrolls into a rectangle with three dense groups at upper right. At k = 8, the fitted groups retain their triangular arrangement. At k = 48, the left and right groups are much closer together and appear narrower. Fitted distance error rises from 3.7% to 14.3%.",
+      "caption": "The two dark lines on the cylinder mark the edges of the open seam. The upper right shows the true unrolled coordinates. Below, Isomap fits the same observations with 8 and 48 neighbors. The three planar views share the same scale. Colors identify the simulated groups and are not supplied to Isomap.",
+      "facts": ["797 observations", "3 simulated groups", "2 connected graphs"],
+      "notes": ["With 8 neighbors, no edges cross the seam. Groups 1 and 3 remain far apart, as they are in the unrolled plane. With 48 neighbors, 223 edges cross the seam. The resulting shortcuts bring these groups closer together even though all three groups remain distinct.", "The median relative graph-distance error falls from 4.0% to 0.6%, but the fitted-distance error shown as E_Y rises from 3.7% to 14.3%. Both errors use the same 317,206 pairs and the same true distances. A lower median graph error can hide large errors for particular pairs.", "Each fit uses a symmetrized nearest-neighbor graph with edges weighted by their lengths in three dimensions. The fitted coordinates are centered and aligned to the reference without rescaling. The group labels are used only for display."],
+      "data_note": "A 23 by 19 lattice supplies 437 background points. Three groups of 120 points each are sampled in the unrolled rectangle and mapped to the cylinder. The download includes the sample, both embeddings, the group labels, and the numerical results. No external data are required.",
+      "data_links": [],
+      "resource_links": [{"label": "Simulation and error definitions", "path": "examples/figure-7-4/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare the two neighborhood sizes",
+      "recompute_note": "Regenerate the 797 observations with the original seed, fit Isomap at both neighborhood sizes, and compare the shortcut counts, graph distances, and fitted distances.",
+      "recompute_command_label": "Recompute both fits"
     }
   ]
 }
