@@ -1,0 +1,21 @@
+Figure 8.1: Exact local reconstruction
+
+The three neighbors are (0,0), (1,0), and (0,1), in that order.
+Their weights are 0.45, 0.30, and 0.25. The star is their weighted sum,
+(0.30,0.25). The transformation is T(x) = A x + b, with
+
+  A = [[1.22, 0.58], [0.26, 1.00]],    b = [0.12, 0.05].
+
+The transformed star is (0.631,0.378). Since the weights sum to one,
+the weighted sum of the three transformed neighbors contributes exactly
+one copy of the translation b and gives the same transformed star.
+
+The panels share a scale and are positioned separately on the page.
+The two triangles illustrate an exact affine relation, not the result of
+running LLE. The calculation does not assert that refitting weights for
+an inexact reconstruction after an arbitrary affine map preserves them.
+
+data/affine_reconstruction.npz contains neighbors, weights, A, b, mapped,
+point, and mapped_point. Vertex coordinates occupy rows, so the script
+maps all neighbors at once with neighbors @ A.T + b. The JSON file gives
+the same values in human-readable form. No external data are used.

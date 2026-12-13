@@ -1,0 +1,70 @@
+{
+  "figure": "8.1",
+  "construction": "Exact affine reconstruction",
+  "neighbors": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "weights": [
+    0.45,
+    0.3,
+    0.25
+  ],
+  "A": [
+    [
+      1.22,
+      0.58
+    ],
+    [
+      0.26,
+      1.0
+    ]
+  ],
+  "b": [
+    0.12,
+    0.05
+  ],
+  "mapped": [
+    [
+      0.12,
+      0.05
+    ],
+    [
+      1.3399999999999999,
+      0.31
+    ],
+    [
+      0.7,
+      1.05
+    ]
+  ],
+  "point": [
+    0.3,
+    0.25
+  ],
+  "mapped_point": [
+    0.631,
+    0.378
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-8-1.png": "05c08baac4a6271c47f07013e6f32344fdf2864e410a0acbee3254361fec4258",
+    "examples/figure-8-1/figure_8_1.py": "3924632bfbdd3082e4c087185bc186d3e7044cf27d0d496814d1e2d34d1b795a",
+    "examples/figure-8-1/figure_8_1.ipynb": "7d33f87eb21dc7db8aca6d404beaa62e07f9e84bee8245c124f35f4442bcdce5",
+    "examples/figure-8-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-8-1/README.txt": "db50045b428d95401ba48943b0084d0eca3e87f10da4104a2388fb4932d3986d",
+    "examples/figure-8-1/DATA_SOURCE.txt": "aff07cb5bf5d9e3ff7ba308e96b5e3718f82daebebb218ace1768dfe8a40f60b",
+    "examples/figure-8-1/data/affine_reconstruction.npz": "4769041c041a853c3ec22f002d27b89f422447406b1f16e75230b8d782b88db4",
+    "examples/figure-8-1/data/affine_reconstruction.json": "d1a9d503d3a46a5abe0d94592dfdabf9a9c81724f6094c708dacfea26dfe314b"
+  }
+}

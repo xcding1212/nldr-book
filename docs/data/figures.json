@@ -463,6 +463,29 @@
       "recompute_heading": "Compare the two neighborhood sizes",
       "recompute_note": "Regenerate the 797 observations with the original seed, fit Isomap at both neighborhood sizes, and compare the shortcut counts, graph distances, and fitted distances.",
       "recompute_command_label": "Recompute both fits"
+    },
+    {
+      "number": "8.1",
+      "slug": "figure-8-1",
+      "chapter": 8,
+      "chapter_title": "Locally Linear Embedding",
+      "title": "Exact local reconstruction",
+      "summary": "See why the same three weights locate a point before and after an affine transformation of its neighborhood.",
+      "tags": ["LLE", "affine map", "local reconstruction", "reconstruction weights", "barycentric coordinates", "neighbors", "schematic"],
+      "stem": "figure_8_1",
+      "image": "assets/figure-8-1.png",
+      "width": 1484,
+      "height": 640,
+      "alt": "An affine map changes a right triangle into a slanted triangle. A star inside each triangle is the weighted sum of the teal, orange, and blue vertices, with weights 0.45, 0.30, and 0.25 in both panels.",
+      "caption": "Each star is reconstructed from its three neighbors. The triangle changes shape, but the same weights locate the transformed star exactly. Primes denote the images of the original points under the affine map.",
+      "facts": ["Schematic", "3 neighbors", "Weights sum to 1"],
+      "notes": ["The original star is at (0.30, 0.25). Applying the map to that point gives (0.631, 0.378). Applying the map to each neighbor first and then combining them with weights 0.45, 0.30, and 0.25 gives the same result.", "The linear part of the map distributes over the weighted sum. Because the weights sum to one, combining the transformed neighbors adds the translation exactly once.", "This is an exact reconstruction, not a fitted LLE embedding. If the original reconstruction is approximate, fitting the weights again after a shear can change them."],
+      "data_note": "The script constructs the triangles directly. The download includes the coordinates, weights, transformation matrix, and translation, along with a notebook that verifies both calculations. No simulation or external dataset is required.",
+      "data_links": [],
+      "resource_links": [{"label": "Geometry and reconstruction notes", "path": "examples/figure-8-1/DATA_SOURCE.txt"}],
+      "screen_command_label": "Generate the schematic",
+      "download_label": "Download schematic package",
+      "recompute": false
     }
   ]
 }

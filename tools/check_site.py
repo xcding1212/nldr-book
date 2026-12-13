@@ -106,6 +106,8 @@ def check():
                                    "data/swiss_roll_embeddings.npz", "data/swiss_roll_embeddings.json"}),
         "figure-7-4": ("figure_7_4", {"figure_7_4.py", "figure_7_4.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                    "data/cylindrical_strip.npz", "data/cylindrical_strip.json"}),
+        "figure-8-1": ("figure_8_1", {"figure_8_1.py", "figure_8_1.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                   "data/affine_reconstruction.npz", "data/affine_reconstruction.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

@@ -196,6 +196,15 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("not supplied to Isomap", html)
         self.assertIn("figure_7_4.py --recompute --rgb", html)
 
+    def test_lle_schematic_distinguishes_transformation_from_refitting(self):
+        figure = next(item for item in self.figures if item["number"] == "8.1")
+        self.assertIn("Chapter 8: Locally Linear Embedding", render_catalog([figure]))
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("0.45, 0.30, and 0.25", html)
+        self.assertIn("not a fitted LLE embedding", html)
+        self.assertIn("Download schematic package", html)
+        self.assertNotIn("--recompute", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
