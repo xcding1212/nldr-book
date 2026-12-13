@@ -205,6 +205,16 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Download schematic package", html)
         self.assertNotIn("--recompute", html)
 
+    def test_lle_swiss_roll_uses_the_reviewed_fits_and_coordinate_error(self):
+        figure = next(item for item in self.figures if item["number"] == "8.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("k = 5, 8, 12", html)
+        self.assertIn("α = 10⁻⁵", html)
+        for value in ("0.026", "0.980", "0.908"):
+            self.assertIn(value, html)
+        self.assertIn("not a percentage", html)
+        self.assertIn("figure_8_2.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

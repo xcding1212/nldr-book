@@ -486,6 +486,30 @@
       "screen_command_label": "Generate the schematic",
       "download_label": "Download schematic package",
       "recompute": false
+    },
+    {
+      "number": "8.2",
+      "slug": "figure-8-2",
+      "chapter": 8,
+      "chapter_title": "Locally Linear Embedding",
+      "title": "LLE on an elongated Swiss roll",
+      "summary": "Compare three neighborhood sizes and see why a rectangular outline can conceal a change in the ordering of points.",
+      "tags": ["LLE", "Swiss roll", "nearest neighbors", "regularization", "whitening", "normalized reference", "coordinate error", "manifold learning"],
+      "stem": "figure_8_2",
+      "image": "assets/figure-8-2.png",
+      "width": 1484,
+      "height": 1528,
+      "alt": "The reference has nine horizontal rows colored from purple to yellow. With five neighbors LLE nearly reproduces them. With eight neighbors the rows nearly collapse into one arch. With twelve neighbors the rows return, but their color order is disrupted.",
+      "caption": "The upper left shows the centered, whitened intrinsic coordinates of 378 Swiss-roll points. The other panels show LLE with 5, 8, and 12 neighbors at fixed regularization α = 10⁻⁵. Color indicates position along the roll. Each fit is aligned to the reference without rescaling.",
+      "facts": ["378 observations", "k = 5, 8, 12", "α = 10⁻⁵"],
+      "notes": ["With five neighbors, the rows and their color gradients closely match the reference. The normalized reference error is 0.026. With eight neighbors, the height direction nearly disappears and the error rises to 0.980.", "With twelve neighbors, the outline looks rectangular again. Follow the colors along a row: points that were far apart along the roll now appear side by side. The reference error is 0.908.", "The error measures the root mean squared coordinate discrepancy after orthogonal alignment. It is not a percentage or a geodesic-distance error. The displayed settings were chosen after exploring 231 combinations on this sample. Five neighbors need not work best on another dataset."],
+      "data_note": "This example uses the same 42 by 9 grid as Figure 7.3. LLE uses only the observed three-dimensional points. The known intrinsic coordinates are used for alignment and evaluation. The download includes all three fits and their numerical summaries.",
+      "data_links": [],
+      "resource_links": [{"label": "Grid, fitting procedure, and error definition", "path": "examples/figure-8-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Refit LLE at three neighborhood sizes",
+      "recompute_note": "Regenerate the Swiss roll and fit all three embeddings. The archived coordinates preserve the reviewed view if numerical libraries or distance ties affect a refit. Add --sweep to export the exploratory parameter comparison.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }

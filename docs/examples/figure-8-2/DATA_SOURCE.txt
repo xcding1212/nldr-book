@@ -1,0 +1,39 @@
+Figure 8.2: LLE on an elongated Swiss roll
+
+The sample is the deterministic 378-point grid from Figure 7.3. Coordinates
+are (t cos t, h, t sin t). There are 42 approximately equally spaced
+arc-length positions for t in [1.6 pi, 5.8 pi] and nine equally spaced
+heights in [-7.2, 7.2]. The color of each point indicates t.
+
+Fit two-dimensional locally linear embedding to the three observed
+coordinates using directed Euclidean nearest neighbors, excluding the
+point itself. Stable sorting breaks distance ties by sample order.
+For k = 5, 8, 12, the ridge penalty is 1e-5 times the local Gram trace.
+The output is centered and has unit covariance using divisor n.
+
+The known reference has coordinates (s(t), h), where
+s(t) = (t sqrt(1+t^2) + asinh(t))/2. Center it and whiten it to unit
+covariance. Align the fitted coordinates to this reference by an orthogonal
+map without rescaling. E_ref is the Frobenius norm of the difference
+divided by sqrt(2n). It is a coordinate error, not a percentage. The
+reported loss per coordinate is ||(I-W)Y||_F^2 / (2n).
+
+The comparison was chosen after exploring k = 4 through 24 and 11
+logarithmically spaced values of alpha from 1e-6 to 0.1. The reference
+is not used to construct neighborhoods or fit LLE. It is available for
+evaluation because the data are simulated. This example is not a rule for
+choosing parameters. Refits can vary with numerical libraries or tie
+handling. Use the archived coordinates for the exact reviewed view.
+
+data/swiss_roll_lle.npz contains:
+  points           378 by 3 observed coordinates
+  intrinsic        378 by 2 uncentered arc-length and height coordinates
+  t                roll parameter used for color
+  reference        centered and whitened intrinsic coordinates
+  k, alpha         neighborhood sizes and fixed regularization parameter
+  aligned          3 by 378 by 2 aligned fits in order of increasing k
+  reference_error  normalized coordinate errors
+  loss             mean embedding losses per coordinate
+  components       component counts of the undirected neighbor supports
+
+data/swiss_roll_lle.json contains the numerical summaries for the three fits.

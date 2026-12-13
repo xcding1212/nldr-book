@@ -1,0 +1,61 @@
+{
+  "figure": "8.2",
+  "n_points": 378,
+  "alpha": 1e-05,
+  "dimension": 2,
+  "fits": [
+    {
+      "k": 5,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.026488113894334496,
+      "loss_per_coordinate": 2.011871519425086e-11
+    },
+    {
+      "k": 8,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.9803871944448009,
+      "loss_per_coordinate": 8.563219843598753e-11
+    },
+    {
+      "k": 12,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.9077507908366774,
+      "loss_per_coordinate": 1.0631912910686152e-10
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "reference": [
+      378,
+      2
+    ],
+    "k": [
+      3
+    ],
+    "alpha": [],
+    "aligned": [
+      3,
+      378,
+      2
+    ],
+    "reference_error": [
+      3
+    ],
+    "loss": [
+      3
+    ],
+    "components": [
+      3
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "figure": "8.2",
+  "n_points": 378,
+  "alpha": 1e-05,
+  "dimension": 2,
+  "fits": [
+    {
+      "k": 5,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.026488113894334496,
+      "loss_per_coordinate": 2.011871519425086e-11
+    },
+    {
+      "k": 8,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.9803871944448009,
+      "loss_per_coordinate": 8.563219843598753e-11
+    },
+    {
+      "k": 12,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.9077507908366774,
+      "loss_per_coordinate": 1.0631912910686152e-10
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "reference": [
+      378,
+      2
+    ],
+    "k": [
+      3
+    ],
+    "alpha": [],
+    "aligned": [
+      3,
+      378,
+      2
+    ],
+    "reference_error": [
+      3
+    ],
+    "loss": [
+      3
+    ],
+    "components": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-8-2.png": "0ce053514e223e09e780cbc2a5afae52eb7ac91f4f493299b5e8639d1e52b5c8",
+    "examples/figure-8-2/figure_8_2.py": "bc59353c53b662df1eff27627b3d12501a57c7aa8cefebd1d6b1ec7b1fe7572c",
+    "examples/figure-8-2/figure_8_2.ipynb": "59f12b47f18da9e4b388a6090b687b9e1569ea35682c736063f29f115b673c9f",
+    "examples/figure-8-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-8-2/README.txt": "d563a89ed10435a6ea2932f7f78339174e235173f6cc0dadb9ff328846501cc4",
+    "examples/figure-8-2/DATA_SOURCE.txt": "862bda79b4113766c7d7bedc0d0d4e4e2f9424b9173c6778ab2a0419b79fae8d",
+    "examples/figure-8-2/data/swiss_roll_lle.npz": "a02afef1b19025f774ec298c37247b4f72711bae5653ecfe3379f74aa1bd4bea",
+    "examples/figure-8-2/data/swiss_roll_lle.json": "042eab010109e1e82c541f0e9125893c88c70320ce27b170782f9cbbb7b62681"
+  }
+}
