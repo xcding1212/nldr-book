@@ -534,6 +534,30 @@
       "recompute_heading": "Vary neighborhood size and regularization",
       "recompute_note": "Regenerate the strip and refit LLE three times, changing one parameter at a time from the upper-right fit. Use the archived coordinates for the exact displayed view.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "9.1",
+      "slug": "figure-9-1",
+      "chapter": 9,
+      "chapter_title": "Laplacian Eigenmaps",
+      "title": "Laplacian Eigenmaps on an elongated Swiss roll",
+      "summary": "Follow nine points at different heights to see how two embedding coordinates can capture almost the same direction.",
+      "tags": ["Laplacian Eigenmaps", "Swiss roll", "binary weights", "global Gaussian", "local Gaussian", "nearest neighbors", "height", "graph Laplacian", "eigenvectors"],
+      "stem": "figure_9_1",
+      "image": "assets/figure-9-1.png",
+      "width": 1484,
+      "height": 1626,
+      "alt": "The normalized rectangular grid at upper left has nine red diamonds in a vertical column. In each of three arch-shaped embeddings, the diamonds nearly coincide on the left side of the arch.",
+      "caption": "The nine red diamonds mark observations at the same arc length but at different heights. The upper left shows the unrolled reference normalized using the binary graph degrees. The other panels use binary, global Gaussian, and local Gaussian weights on the same graph. The remaining points are colored by their position along the roll.",
+      "facts": ["378 observations", "k = 6", "1,224 edges"],
+      "notes": ["All nine points are drawn in every panel. Their largest pairwise distance is 3.090 in the displayed reference, compared with 0.066 for binary weights, 0.037 for global Gaussian weights, and 0.042 for local Gaussian weights.", "The first two nonconstant modes vary mainly along the long direction of this roll. Changing the edge weights alone does not recover the height direction in these fits.", "Only one reference is shown. Each embedding is aligned to its own degree-weighted reference by an orthogonal transformation, without rescaling. The reference coordinates and red markers do not enter the fitting procedure."],
+      "data_note": "This is the same 42 by 9 grid as in Figures 7.3 and 8.2. The highlighted points form the eleventh column of the unrolled grid. The download includes their indices, the observations, all three weighted references, the aligned embeddings, and numerical diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Grid, edge weights, and highlighted points", "path": "examples/figure-9-1/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare three edge weightings",
+      "recompute_note": "Regenerate the Swiss roll, compute three eigenmaps on the same six-nearest-neighbor graph, and measure the spread of the highlighted points. Use the saved coordinates to reproduce the exact displayed view.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }

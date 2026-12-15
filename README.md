@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, and 8.1-8.3.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, and 9.1.
 
 ## Website
 
@@ -265,6 +265,16 @@ From `docs/examples/figure-8-3/`, install the requirements and run
 fit LLE at three combinations of neighborhood size and regularization.
 Package the executed example with `python tools/prepare_figure_8_3.py
 --figure-dir PATH --preview IMAGE`, then rebuild and check the catalog.
+
+## Reproduce Figure 9.1
+
+From `docs/examples/figure-9-1/`, install the requirements and run
+`python figure_9_1.py --rgb --output-dir outputs`. The notebook and
+`--recompute` option regenerate the 378 Swiss-roll observations, compare
+three edge weightings on a fixed graph, and measure the spread of the
+nine highlighted points. Package the executed example with
+`python tools/prepare_figure_9_1.py --figure-dir PATH --preview IMAGE`,
+then rebuild and check the catalog.
 
 ## Updates
 

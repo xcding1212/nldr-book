@@ -1,0 +1,46 @@
+Figure 9.1: Laplacian Eigenmaps on an elongated Swiss roll
+
+The grid is the same deterministic 378-point sample used for Figures 7.3
+and 8.2. There are 42 approximately equally spaced arc-length positions
+with t in [1.6 pi, 5.8 pi] and nine equally spaced heights h in [-7.2, 7.2].
+Observed points are (t cos t, h, t sin t). Intrinsic coordinates are (s,h),
+where s = (t sqrt(1+t^2) + asinh(t))/2.
+
+For all three fits, take the union of directed Euclidean 6-nearest-neighbor
+lists, excluding self-edges. Stable sorting breaks ties by observation
+order. All 1,224 undirected edges are retained. For edge length r:
+  Binary:          weight 1.
+  Global Gaussian: exp(-r^2 / (2 sigma^2)), with sigma equal to the median
+                   edge length divided by sqrt(2).
+  Local Gaussian:  exp(-r^2 / (rho_i rho_j)), where rho_i is the distance
+                   from point i to its seventh nearest neighbor.
+
+Use the two lowest nonconstant modes of the normalized graph Laplacian,
+transformed back to generalized eigenvectors. Each fit has weighted mean
+zero and covariance I under its own normalized degrees. Center and whiten
+the intrinsic coordinates separately in each of these measures. For display,
+align each fit to its own reference by a weighted orthogonal map, without
+rescaling. Only the binary degree-weighted reference is drawn. Neither
+the reference nor the red markers enter graph construction or fitting.
+
+The nine red diamonds are observations 91 through 99 (one-based indexing)
+from the eleventh arc-length position. They have different heights. All
+nine are plotted without jitter. The reported diameter is their largest
+pairwise Euclidean distance in each displayed panel. It is not a percentage.
+Exact coordinates may vary slightly with numerical libraries or tie
+handling. Use the archived coordinates to reproduce the reviewed image.
+
+data/swiss_roll_eigenmaps.npz contains:
+  points                378 by 3 observed coordinates
+  intrinsic             378 by 2 arc-length and height coordinates
+  t, selected           roll parameters and zero-based highlighted indices
+  weighted_references   three graph-specific normalized reference arrays
+  aligned               three aligned embeddings, each 378 by 2
+  probabilities         normalized degrees for each weighting rule
+  eigenvalues           first five nonconstant eigenvalues per graph
+  k, edges, sigma       neighbor count, undirected edge count, global scale
+  r10                   mean fraction of true ten-nearest neighbors retained
+  column_diameters      four diameters in panel order, starting with reference
+
+The three graph-specific arrays are ordered binary, global Gaussian, local
+Gaussian. data/swiss_roll_eigenmaps.json contains the numerical summaries.

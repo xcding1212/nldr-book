@@ -224,6 +224,16 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_8_3.py --recompute --rgb", html)
 
+    def test_eigenmaps_swiss_roll_identifies_highlighted_column_and_fixed_graph(self):
+        figure = next(item for item in self.figures if item["number"] == "9.1")
+        self.assertIn("Chapter 9: Laplacian Eigenmaps", render_catalog([figure]))
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("nine red diamonds", html)
+        self.assertIn("1,224 edges", html)
+        for value in ("3.090", "0.066", "0.037", "0.042"):
+            self.assertIn(value, html)
+        self.assertIn("figure_9_1.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

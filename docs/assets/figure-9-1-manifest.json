@@ -1,0 +1,112 @@
+{
+  "k": 6,
+  "edges": 1224,
+  "sigma": 2.5455844122715714,
+  "selected": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+  ],
+  "r10": [
+    0.4076719576719576,
+    0.4087301587301587,
+    0.4071428571428571
+  ],
+  "eigenvalues": [
+    [
+      0.0013083501913368737,
+      0.005226114770377084,
+      0.011730913202987277,
+      0.02078385684912331,
+      0.03232763732812458
+    ],
+    [
+      0.000918135180491288,
+      0.0036733254915173232,
+      0.008248385169207242,
+      0.014611927853555338,
+      0.0227193980734375
+    ],
+    [
+      0.001067656859722527,
+      0.004263371539220869,
+      0.009565708689362292,
+      0.016938231720230956,
+      0.026328031146037587
+    ]
+  ],
+  "column_diameters": [
+    3.0902756099524815,
+    0.06589076326137318,
+    0.0366185555932453,
+    0.04171601167237988
+  ],
+  "figure": "9.1",
+  "n_points": 378,
+  "panels": [
+    "Binary degree-weighted reference",
+    "Binary weights",
+    "Global Gaussian",
+    "Local Gaussian"
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "selected": [
+      9
+    ],
+    "weighted_references": [
+      3,
+      378,
+      2
+    ],
+    "aligned": [
+      3,
+      378,
+      2
+    ],
+    "probabilities": [
+      3,
+      378
+    ],
+    "eigenvalues": [
+      3,
+      5
+    ],
+    "k": [],
+    "edges": [],
+    "sigma": [],
+    "r10": [
+      3
+    ],
+    "column_diameters": [
+      4
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-9-1.png": "f1fb81a9148bef51ad2cbc92cf0dfdffe8fa6862eea64dff66c8ef8d35df7ed7",
+    "examples/figure-9-1/figure_9_1.py": "ed2037866f56f8051d42d5847776478991f28b6d03468e61283e73210e9ee8f9",
+    "examples/figure-9-1/figure_9_1.ipynb": "4f2a2500ca7ffb6b399460c7f38c024ab522948b7b55aa42844dcdc86913e681",
+    "examples/figure-9-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-9-1/README.txt": "c291a60fcb7e59e8fef3fe3eb10bc493b05201a66f196fa964c60d411c73fd4c",
+    "examples/figure-9-1/DATA_SOURCE.txt": "d0c6d6151948afa6daceafa739468643097fec01cd3e70c519128b1ed4a230b6",
+    "examples/figure-9-1/data/swiss_roll_eigenmaps.npz": "8029b7fa00429e87e205f4b4c077203c4e5349693b2c567ab6da52aa99186c94",
+    "examples/figure-9-1/data/swiss_roll_eigenmaps.json": "c1c7d037b3a3de2d07e5a8e035cc8c3fcf70f87156506d19aa3f7438c4f43c45"
+  }
+}
