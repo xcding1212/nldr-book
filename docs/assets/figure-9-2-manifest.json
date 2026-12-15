@@ -1,0 +1,112 @@
+{
+  "k": 8,
+  "edges": 3762,
+  "sigma": 0.2945003591265874,
+  "r10": [
+    0.5922208281053952,
+    0.49096612296110415,
+    0.5938519447929735
+  ],
+  "eigenvalues": [
+    [
+      0.0031848984600113357,
+      0.00522217839927238,
+      0.015213597151732858,
+      0.01801353729905513,
+      0.02502815272556415
+    ],
+    [
+      0.0007115187388482594,
+      0.001251167452578336,
+      0.013622192331468483,
+      0.01456764840138312,
+      0.02093236596812218
+    ],
+    [
+      0.0027866202083278316,
+      0.00444317492734004,
+      0.012638167051801926,
+      0.014581511846649006,
+      0.019983352908644832
+    ]
+  ],
+  "degree_ratios": [
+    2.0,
+    25.116519505878028,
+    2.6834002121022515
+  ],
+  "within_group_means": [
+    0.2309587837764526,
+    0.06138875763518547,
+    0.24674742490614862
+  ],
+  "figure": "9.2",
+  "seed": 20261020,
+  "group_counts_including_grid": [
+    437,
+    120,
+    120,
+    120
+  ],
+  "n_points": 797,
+  "panels": [
+    "Binary degree-weighted reference",
+    "Binary",
+    "Global Gaussian",
+    "Local Gaussian"
+  ],
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "weighted_references": [
+      3,
+      797,
+      2
+    ],
+    "aligned": [
+      3,
+      797,
+      2
+    ],
+    "probabilities": [
+      3,
+      797
+    ],
+    "eigenvalues": [
+      3,
+      5
+    ],
+    "k": [],
+    "edges": [],
+    "sigma": [],
+    "r10": [
+      3
+    ],
+    "degree_ratios": [
+      3
+    ],
+    "within_group_means": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-9-2.png": "073be7d670d3e019d35a6a19813dfc1e3a2a35d138431062cd3a7f6fc88ff5d6",
+    "examples/figure-9-2/figure_9_2.py": "be69b7e0cef771247af99b1fdfaa8fbbc019fd57cf1b296f982ecdbef2c220c4",
+    "examples/figure-9-2/figure_9_2.ipynb": "b79765ba5f47f2e5ce2190d8893ebeb0948ef54214027b3b6c7d828828e049f5",
+    "examples/figure-9-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-9-2/README.txt": "655ec96a1104a8188d4988e879798e9d29e6f065262aaadaa4bae9a6649e67cf",
+    "examples/figure-9-2/DATA_SOURCE.txt": "2c65a4dad305a399ec5a860ec9e26abb3822bd06d1193d6eabbd91581fb0003a",
+    "examples/figure-9-2/data/cylindrical_strip_eigenmaps.npz": "ff294a03f805fb43d8feda0a3f6796fdfeda63b365ef59ecf666a20873113709",
+    "examples/figure-9-2/data/cylindrical_strip_eigenmaps.json": "2106ed7fdb31c367cf3a7107f4ce4f5b95eaa437f83247583ff38629f17b2472"
+  }
+}

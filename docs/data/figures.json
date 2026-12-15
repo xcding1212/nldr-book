@@ -558,6 +558,30 @@
       "recompute_heading": "Compare three edge weightings",
       "recompute_note": "Regenerate the Swiss roll, compute three eigenmaps on the same six-nearest-neighbor graph, and measure the spread of the highlighted points. Use the saved coordinates to reproduce the exact displayed view.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "9.2",
+      "slug": "figure-9-2",
+      "chapter": 9,
+      "chapter_title": "Laplacian Eigenmaps",
+      "title": "Laplacian Eigenmaps on a clustered cylindrical strip",
+      "summary": "Compare how three weighting rules change the shape of the groups and the neighborhoods they retain, even when the graph edges stay fixed.",
+      "tags": ["Laplacian Eigenmaps", "cylindrical strip", "cylinder", "binary weights", "global Gaussian", "local Gaussian", "grid points", "neighborhood retention", "clusters", "R10"],
+      "stem": "figure_9_2",
+      "image": "assets/figure-9-2.png",
+      "width": 1484,
+      "height": 1635,
+      "alt": "Three colored groups lie on a rectangular grid in the reference. The three eigenmaps bend the grid into a triangle. The global Gaussian fit compresses the groups most strongly near its corners.",
+      "caption": "The upper left shows the unrolled strip normalized using binary graph degrees. All 437 gray grid points and three groups of 120 points each enter the same graph. Each eigenmap is aligned to its own degree-weighted reference without rescaling. Colors identify the simulated groups and are not used for fitting.",
+      "facts": ["797 observations", "k = 8", "3,762 edges"],
+      "notes": ["Look at the orange group in the lower-left panel. With global Gaussian weights, it contracts to a small patch. The teal and blue groups also shrink. The mean distance between points in the same colored group falls from 0.231 under binary weights to 0.061 under global Gaussian weights. With local Gaussian weights it is 0.247.", "For each observation, count how many of its ten nearest neighbors on the unrolled strip remain among its ten nearest neighbors in the embedding. R₁₀ is the average fraction retained across all 797 observations.", "Binary weights retain 0.592, global Gaussian weights 0.491, and local Gaussian weights 0.594. The fit with the most compact groups retains the fewest original neighbors in this example."],
+      "data_note": "These are the same points as in Figures 7.4 and 8.3. Each fit uses the union of the directed eight-nearest-neighbor lists. Only the edge weights change. The download includes the original sample, group labels, three weighted references, aligned embeddings, and numerical results.",
+      "data_links": [],
+      "resource_links": [{"label": "Simulation, weighting rules, and retention score", "path": "examples/figure-9-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare neighborhood retention",
+      "recompute_note": "Regenerate the clustered cylindrical strip and fit all three eigenmaps on the same graph. The notebook reports the retention scores and mean within-group distances. Use the archived coordinates to reproduce the exact displayed view.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }

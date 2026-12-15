@@ -1,0 +1,48 @@
+Figure 9.2: Laplacian Eigenmaps on a clustered cylindrical strip
+
+The sample is the same as in Figures 7.4 and 8.3. In the unrolled rectangle
+[0, 3.5 pi] x [-4.5, 4.5], 437 points form a regular 23 by 19 grid.
+The three colored groups each contain 120 draws from bivariate normal
+distributions with centers (1.3, -2), (5.5, 2), and (9.7, -2), independent
+coordinate standard deviations (0.50, 0.45), and truncation to the strip.
+The NumPy seed is 20261020. Map (u,h) to (2 cos(u/2), h, 2 sin(u/2)).
+
+All 797 observations enter the union of directed Euclidean 8-nearest-neighbor
+lists, excluding self-edges. Stable sorting breaks ties by observation order.
+The three rules retain the same 3,762 undirected edges. For edge length r:
+  Binary:          weight 1.
+  Global Gaussian: exp(-r^2 / (2 sigma^2)), with sigma equal to the median
+                   edge length divided by sqrt(2).
+  Local Gaussian:  exp(-r^2 / (rho_i rho_j)), where rho_i is the distance
+                   from point i to its seventh nearest neighbor.
+
+Use the first two nonconstant modes of the normalized graph Laplacian,
+transformed back to generalized eigenvectors. Each fit has weighted mean
+zero and covariance I under its normalized degrees. The upper-left panel
+shows only the intrinsic coordinates centered and whitened under binary
+graph degrees. Align each eigenmap to its own degree-weighted reference
+by an orthogonal transformation, with no rescaling.
+
+R_10 is the fraction of each point's original ten nearest neighbors retained
+in the embedding, averaged uniformly over all 797 points. The original
+neighbors are defined using the raw unrolled coordinates, not the whitened
+display reference. The mean within-group distance averages over all unordered
+pairs from the same colored group, excluding grid points. Neither diagnostic
+nor the generating labels enter the fit. Ties and numerical libraries can
+affect refits; use the archived coordinates for the exact reviewed image.
+
+data/cylindrical_strip_eigenmaps.npz contains:
+  points                797 by 3 observed coordinates
+  intrinsic             797 by 2 unrolled coordinates
+  labels                0 for grid points, 1 through 3 for generating groups
+  weighted_references   three graph-specific normalized reference arrays
+  aligned               three aligned embeddings, each 797 by 2
+  probabilities         normalized degrees for each weighting rule
+  eigenvalues           five smallest nonconstant eigenvalues per graph
+  k, edges, sigma       neighbor count, undirected edge count, global scale
+  r10                   mean fraction of intrinsic ten-neighbors retained
+  degree_ratios         maximum degree divided by minimum degree
+  within_group_means    mean pairwise distance within the colored groups
+
+Graph-specific results are ordered binary, global Gaussian, local Gaussian.
+The file data/cylindrical_strip_eigenmaps.json contains numerical summaries.

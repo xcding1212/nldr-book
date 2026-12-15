@@ -234,6 +234,15 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_9_1.py --recompute --rgb", html)
 
+    def test_eigenmaps_cylinder_retention_and_grid(self):
+        figure = next(item for item in self.figures if item["number"] == "9.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("437 gray grid points", html)
+        self.assertIn("3,762 edges", html)
+        for score in ("0.592", "0.491", "0.594"):
+            self.assertIn(score, html)
+        self.assertIn("figure_9_2.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
