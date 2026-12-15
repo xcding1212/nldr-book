@@ -1,0 +1,46 @@
+Figure 10.2: t-SNE on the clustered cylindrical strip
+
+This is the 797-point sample used in Figures 7.4, 8.3, and 9.2. In the
+unrolled coordinates Z = (u, h), a regular grid of 23 by 19 points
+covers [0, 3.5 pi] x [-4.5, 4.5]. Each group adds 120 independent
+Gaussian draws with coordinate standard deviations 0.50 and 0.45,
+restricted to the interior of this rectangle. The three centers are
+(1.3, -2), (5.5, 2), and (9.7, -2). The NumPy seed is 20261020.
+
+The observed coordinates X = (2 cos(u/2), h, 2 sin(u/2)) lie on an
+open cylindrical strip. All 437 gray grid points and 360 colored
+points enter each fit. Neither the labels nor the unrolled coordinates
+are supplied to t-SNE. The outline and shading are for display only.
+
+All three fits use the same PCA initialization, scaled to a first-column
+standard deviation of 0.0001. PCA is not applied before computing input
+distances. Perplexities are 10, 30, and 100. Gaussian row affinities are
+entropy-matched and symmetrized. The optimizer uses the dense t-SNE
+gradient with the one-degree-of-freedom Student kernel, 1,500 updates
+at a learning rate of 50, and exaggeration by 12 for the first 250 steps.
+At that transition momentum changes from 0.5 to 0.8; velocities and
+adaptive gains are reset. The panel ranges differ but both axes in a
+panel have equal units. Coordinates are centered, never rescaled or
+rotated after fitting.
+
+R10(Z) is the mean fraction of ten nearest neighbors in the raw unrolled
+coordinates retained in the embedding. R10(X) uses the 3D observed points
+instead. The point itself is excluded. Exact distance ties are broken by
+sample index. The original coordinates and intrinsic scores are not used
+to align or select displays. Different perplexities define different
+probability targets, so KL values should not rank these runs.
+
+data/cylindrical_strip_tsne.npz contains:
+  points            797 by 3 observed coordinates X
+  intrinsic         797 by 2 unrolled coordinates Z
+  labels            0 for grid points, 1 through 3 for the dense groups
+  initial           797 by 2 shared PCA initialization
+  perplexities      10, 30, 100 in display order
+  embeddings        3 by 797 by 2 final t-SNE coordinates
+  r10_z, r10_x      intrinsic and input ten-neighbor retention
+  kl                final ordinary KL divergence for each target
+  gradient_norm     final ordinary gradient Frobenius norm
+
+data/cylindrical_strip_tsne.json summarizes the settings and numerical results.
+The algorithm follows van der Maaten and Hinton (2008), Visualizing Data
+using t-SNE, JMLR 9, 2579-2605, with the update rules stated in Chapter 10.

@@ -118,6 +118,8 @@ def check():
                                    "data/cylindrical_strip_eigenmaps.npz", "data/cylindrical_strip_eigenmaps.json"}),
         "figure-10-1": ("figure_10_1", {"figure_10_1.py", "figure_10_1.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                     "data/swiss_roll_tsne.npz", "data/swiss_roll_tsne.json"}),
+        "figure-10-2": ("figure_10_2", {"figure_10_2.py", "figure_10_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/cylindrical_strip_tsne.npz", "data/cylindrical_strip_tsne.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

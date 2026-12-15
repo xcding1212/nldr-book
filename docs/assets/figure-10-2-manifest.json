@@ -1,0 +1,84 @@
+{
+  "perplexities": [
+    10,
+    30,
+    100
+  ],
+  "r10_z": [
+    0.7825595984943539,
+    0.8357590966122962,
+    0.855081555834379
+  ],
+  "r10_x": [
+    0.7830614805520705,
+    0.8358845671267253,
+    0.8549560853199499
+  ],
+  "kl": [
+    0.6471218879082912,
+    0.4541083356597051,
+    0.25884951145386026
+  ],
+  "gradient_norm": [
+    3.259386625796449e-05,
+    1.2016508732390375e-05,
+    2.4509356654732062e-17
+  ],
+  "figure": "10.2",
+  "n": 797,
+  "initialization": "pca",
+  "optimizer": {
+    "max_iter": 1500,
+    "learning_rate": 50.0,
+    "exaggeration": 12.0,
+    "exaggeration_iter": 250
+  },
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "perplexities": [
+      3
+    ],
+    "initial": [
+      797,
+      2
+    ],
+    "embeddings": [
+      3,
+      797,
+      2
+    ],
+    "r10_z": [
+      3
+    ],
+    "r10_x": [
+      3
+    ],
+    "kl": [
+      3
+    ],
+    "gradient_norm": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-10-2.png": "dbc46c990d9c5e1db693578ee5bf44e550086fc56bdfdb4956de96db67474b7b",
+    "examples/figure-10-2/figure_10_2.py": "8d6edee66d1c681dc18b6a499c96c83f49925fce3ffe6081b684716bf9b4e1f7",
+    "examples/figure-10-2/figure_10_2.ipynb": "e39f4f1fe1fd614205e38d319d702e9828bc78e76282e0ada9328a12ea6a9c69",
+    "examples/figure-10-2/requirements.txt": "d72fdd806cc61fe3fdf3ff85bcd4d4d696151ab361f4c615dbb37f133754bfbf",
+    "examples/figure-10-2/README.txt": "01f9a431ee809334304bbef76ebbaf6e6e748df58266ee86e9a7d9788c5cb27b",
+    "examples/figure-10-2/DATA_SOURCE.txt": "5eb33c4c167b703b4a10fcdff3835b1ce89294f7cc31f7daa5a8ee64bdaaffe2",
+    "examples/figure-10-2/data/cylindrical_strip_tsne.npz": "2d15d6ee334bb123eb62a98f3c196fcf439fe6639398219e35fdaf2bae62bea2",
+    "examples/figure-10-2/data/cylindrical_strip_tsne.json": "68e60bf6618cdfb3b146a05d76085412d54fa9b3cb361887893ea7dc86559b16"
+  }
+}

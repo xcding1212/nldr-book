@@ -606,6 +606,30 @@
       "recompute_heading": "Vary perplexity on the same Swiss roll",
       "recompute_note": "Run all three exact-gradient t-SNE fits and compare the neighborhood scores. Small numerical differences can affect the optimization. Use the archived coordinates to reproduce the displayed view exactly.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "10.2",
+      "slug": "figure-10-2",
+      "chapter": 10,
+      "chapter_title": "t-SNE",
+      "title": "t-SNE on the clustered cylindrical strip",
+      "summary": "Compare how perplexity affects fragmentation within three dense groups and how well the embedding preserves neighborhoods from the unrolled strip.",
+      "tags": ["t-SNE", "clustered cylinder", "perplexity", "grid points", "PCA initialization", "intrinsic neighbors", "neighborhood retention", "R10"],
+      "stem": "figure_10_2",
+      "image": "assets/figure-10-2.png",
+      "width": 1484,
+      "height": 1662,
+      "alt": "Three colored groups on an open cylindrical strip with a gray grid. At perplexity 10 each group breaks into several pieces. At 30 and 100 the groups appear progressively more compact.",
+      "caption": "All 797 observations enter each t-SNE fit. Gray points form a regular grid on the strip. Colors identify the three simulated groups, whose labels are used only for display. The PCA initialization and optimization settings stay fixed as perplexity changes.",
+      "facts": ["797 observations", "Perplexities 10, 30, 100", "1,500 updates"],
+      "notes": ["For each point, count how many of its ten nearest neighbors on the unrolled strip remain among its ten nearest neighbors in the embedding. The average fraction is R₁₀(Z). The notebook also reports R₁₀(X), which uses distances in the observed three-dimensional space.", "At perplexity 10, the colored groups appear fragmented and R₁₀(Z) is 0.783. Retention rises to 0.836 at 30 and 0.855 at 100. On the Swiss roll in Figure 10.1, the trend goes in the opposite direction.", "Each embedding has its own axis limits, with equal horizontal and vertical units. The coordinates are centered but not rescaled or rotated after fitting. Higher retention of local neighbors does not establish that distances between the groups are accurate."],
+      "data_note": "The sample is the same as in Figures 7.4, 8.3, and 9.2: 437 grid points and three groups of 120 points each. The download includes the observed and unrolled coordinates, group labels, shared PCA initialization, three embeddings, and diagnostic results.",
+      "data_links": [],
+      "resource_links": [{"label": "Cylinder simulation, optimizer, and retention scores", "path": "examples/figure-10-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Vary perplexity on the same cylindrical strip",
+      "recompute_note": "Run the three exact-gradient t-SNE fits and compare the neighborhood scores. Small numerical differences can affect the optimization. Use the archived coordinates to reproduce the displayed view exactly.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }
