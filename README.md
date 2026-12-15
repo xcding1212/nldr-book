@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, and 10.1-10.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, and 11.1.
 
 ## Website
 
@@ -305,6 +305,16 @@ cylindrical strip and refit t-SNE at perplexities 10, 30, and 100.
 They report ten-neighbor retention in observed and intrinsic coordinates.
 Package the executed example with
 `python tools/prepare_figure_10_2.py --figure-dir PATH --preview IMAGE`,
+then rebuild and check the catalog.
+
+## Reproduce Figure 11.1
+
+From `docs/examples/figure-11-1/`, install the requirements and run
+`python figure_11_1.py --rgb --output-dir outputs`. The notebook and
+`--recompute` option regenerate the 378 Swiss-roll observations and
+compare three UMAP fits, varying `n_neighbors` or `min_dist` relative
+to the baseline. Package the executed example with
+`python tools/prepare_figure_11_1.py --figure-dir PATH --preview IMAGE`,
 then rebuild and check the catalog.
 
 ## Updates

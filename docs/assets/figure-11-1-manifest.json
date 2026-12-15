@@ -1,0 +1,82 @@
+{
+  "n_neighbors": [
+    30,
+    100,
+    30
+  ],
+  "min_dist": [
+    0.1,
+    0.1,
+    0.5
+  ],
+  "r10_z": [
+    0.5775132275132275,
+    0.49920634920634915,
+    0.6095238095238096
+  ],
+  "r10_x": [
+    0.5740740740740741,
+    0.49179894179894174,
+    0.6063492063492063
+  ],
+  "figure": "11.1",
+  "n": 378,
+  "seed": 0,
+  "initialization": "pca",
+  "settings": {
+    "n_epochs": 1000,
+    "learning_rate": 1.0,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1.0,
+    "spread": 1.0,
+    "local_connectivity": 1.0,
+    "set_op_mix_ratio": 1.0,
+    "metric": "euclidean",
+    "n_jobs": 1
+  },
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "initial": [
+      378,
+      2
+    ],
+    "n_neighbors": [
+      3
+    ],
+    "min_dist": [
+      3
+    ],
+    "embeddings": [
+      3,
+      378,
+      2
+    ],
+    "r10_z": [
+      3
+    ],
+    "r10_x": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-11-1.png": "3dc7df67f747e0095449e063a77132a868b767a0f3209fbbcc2b929512ec4b4d",
+    "examples/figure-11-1/figure_11_1.py": "4913cf87b7a8920435547af85c8ef831c0140eb60a8bc2421b5e660a5e992e88",
+    "examples/figure-11-1/figure_11_1.ipynb": "26bf689dd8180301058c7a207998cdd3d92804412b149f8b74f069d96cdd529f",
+    "examples/figure-11-1/requirements.txt": "f2749ec0e56e2e2e22737fb29ff42d525816ff203814fad6800cbe802b3cbe77",
+    "examples/figure-11-1/README.txt": "4217e2fbcb244705d07f9791fb0858748dc695c2bd05cde9c750e16c923923ac",
+    "examples/figure-11-1/DATA_SOURCE.txt": "d42e2c6fde804aeda4c5655e8ccec66388daa5b7b582c58e2217729abab1d02e",
+    "examples/figure-11-1/data/swiss_roll_umap.npz": "07eb68a07f6ea4c1ae86e2da48f615d935cf261fd12c0596040d7433cea83b33",
+    "examples/figure-11-1/data/swiss_roll_umap.json": "a50c9f4708e23a6afe948e50e25d2a3c3daeb47de3eac16f41eabf6b8d17244f"
+  }
+}

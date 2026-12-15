@@ -1,0 +1,43 @@
+Figure 11.1: UMAP on the Swiss roll
+
+The sample is the same as in Figures 7.3, 8.2, 9.1, and 10.1. There
+are 42 approximately equally spaced arc-length positions between
+t = 1.6 pi and 5.8 pi, each at nine heights from -7.2 to 7.2. The
+observed coordinates are X = (t cos(t), h, t sin(t)). The intrinsic
+coordinates are Z = (s(t), h), s(t) = (t sqrt(1+t^2) + asinh(t))/2.
+The shaded strip is a visual guide. Colors track t and do not enter
+the graph or fitting procedure.
+
+UMAP settings in display order (n_neighbors, min_dist):
+  (30, 0.1)     baseline
+  (100, 0.1)    larger input neighborhoods
+  (30, 0.5)     changed output profile with the baseline graph
+
+The code uses umap-learn 0.5.8, with precomputed exact Euclidean
+neighbors on the single-precision observed coordinates. The self slot
+counts toward n_neighbors. Distance ties are resolved by sample index.
+All fits use the same two-column PCA initialization, seed 0, one thread,
+1,000 epochs, initial learning rate 1, negative-sample rate 5, and unit
+spread, repulsion strength, local connectivity and set operation mix.
+Only initialization uses PCA. The coordinates are centered after fitting,
+not aligned or rescaled. Each panel uses its own limits with equal axis
+units.
+
+R10(Z) averages the fraction of the ten nearest neighbors in Z that are
+also among the ten nearest neighbors in the embedding. R10(X) uses the
+observed coordinates as the reference. Both diagnostics exclude self
+and break exact ties by sample index. Neither is used to fit UMAP.
+
+data/swiss_roll_umap.npz contains:
+  points            378 by 3 observed coordinates X
+  intrinsic         378 by 2 unrolled coordinates Z
+  t                 roll parameter used for color
+  initial           378 by 2 supplied PCA initialization
+  n_neighbors       three input neighborhood settings
+  min_dist          three output profile settings
+  embeddings        3 by 378 by 2 centered UMAP coordinates
+  r10_z, r10_x      intrinsic and observed ten-neighbor retention
+
+data/swiss_roll_umap.json summarizes the settings and results.
+Method: McInnes, Healy and Melville (2018), UMAP: Uniform Manifold
+Approximation and Projection for Dimension Reduction, arXiv:1802.03426.

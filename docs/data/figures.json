@@ -630,6 +630,30 @@
       "recompute_heading": "Vary perplexity on the same cylindrical strip",
       "recompute_note": "Run the three exact-gradient t-SNE fits and compare the neighborhood scores. Small numerical differences can affect the optimization. Use the archived coordinates to reproduce the displayed view exactly.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "11.1",
+      "slug": "figure-11-1",
+      "chapter": 11,
+      "chapter_title": "UMAP",
+      "title": "UMAP on the Swiss roll",
+      "summary": "Change the neighborhood size or minimum distance one at a time and see how many neighbors stay together after embedding.",
+      "tags": ["UMAP", "Swiss roll", "n_neighbors", "min_dist", "intrinsic neighbors", "neighborhood retention", "R10", "manifold learning"],
+      "stem": "figure_11_1",
+      "image": "assets/figure-11-1.png",
+      "width": 1484,
+      "height": 1573,
+      "alt": "A shaded Swiss roll and three UMAP embeddings. The points form short strands around an opening. The opening is smaller when min_dist increases. Color tracks position along the roll.",
+      "caption": "The same 378 observations appear in every panel. Color tracks position along the roll and is not used to fit UMAP. The baseline uses k = 30 and m = 0.1. The two lower panels change one parameter at a time, keeping the PCA initialization, seed and optimizer settings fixed.",
+      "facts": ["378 observations", "Three UMAP fits", "1,000 epochs"],
+      "notes": ["The baseline retains 0.578 of the ten nearest neighbors on the unrolled strip, averaged over all observations. This is R₁₀(Z). The notebook also reports R₁₀(X), which uses distances in the observed three-dimensional space.", "Increasing k (n_neighbors) from 30 to 100 changes the input graph. Retention falls to 0.499. Increasing m (min_dist) from 0.1 to 0.5 at k = 30 changes the layout while keeping the baseline graph fixed. Retention rises to 0.610 on this sample.", "The short strands come from a single continuous surface, not separate populations. Each display uses its own limits with equal units on both axes. Coordinates are centered but not rescaled or rotated after fitting."],
+      "data_note": "The 42 by 9 grid is the same sample as in Figures 7.3, 8.2, 9.1, and 10.1. The download includes the observed and unrolled coordinates, roll parameter, PCA initialization, all three embeddings, and diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Swiss-roll grid, UMAP settings, and retention scores", "path": "examples/figure-11-1/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Change one UMAP parameter at a time",
+      "recompute_note": "Regenerate the Swiss roll and fit all three settings with umap-learn 0.5.8. The first run may take longer while Numba compiles the routines. Use the archived coordinates to reproduce the displayed view exactly.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }
