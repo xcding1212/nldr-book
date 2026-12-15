@@ -1,0 +1,85 @@
+{
+  "bandwidth": 2.9390969105653797,
+  "alpha": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "times": [
+    1,
+    20,
+    1
+  ],
+  "r10_z": [
+    0.37910052910052905,
+    0.37751322751322747,
+    0.37328042328042327
+  ],
+  "r10_x": [
+    0.3817460317460317,
+    0.3809523809523809,
+    0.37592592592592583
+  ],
+  "f_t2": [
+    0.07447170952523186,
+    0.9335022222764735,
+    0.07909329976645132
+  ],
+  "figure": "12.1",
+  "n": 378,
+  "dimension": 2,
+  "kernel": "full Gaussian",
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "bandwidth": [],
+    "alpha": [
+      3
+    ],
+    "times": [
+      3
+    ],
+    "eigenvalues": [
+      3,
+      377
+    ],
+    "embeddings": [
+      3,
+      378,
+      2
+    ],
+    "stationary": [
+      3,
+      378
+    ],
+    "r10_z": [
+      3
+    ],
+    "r10_x": [
+      3
+    ],
+    "f_t2": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-12-1.png": "b0a03d4555d9343018da934249d4c79473e19103bb3b4266290fdbac14e3025c",
+    "examples/figure-12-1/figure_12_1.py": "f711664fc7688372aae6641e076b8a1c962c51a450b879757608e3f62fe106d0",
+    "examples/figure-12-1/figure_12_1.ipynb": "0c5050028cd3768e4dd28e3fd0a891a8de78385eb4986e2f2c80849bc43ebe0e",
+    "examples/figure-12-1/requirements.txt": "64738125faba53b6b29cd155328a8b8fff8485389122d62a83de0e75250c1509",
+    "examples/figure-12-1/README.txt": "c4e217802549798ff7e2aae633590169c16028b2debde578886b9881ff198376",
+    "examples/figure-12-1/DATA_SOURCE.txt": "8f990fe7f5a653bae77283fc86f8d83cf4677cbf277da10e015a58e8e568c2c6",
+    "examples/figure-12-1/data/swiss_roll_diffusion.npz": "d5272817b2653329d9b0e675e2e3131f43403ce82e64e7beb659bb72bc5f8675",
+    "examples/figure-12-1/data/swiss_roll_diffusion.json": "03559900e85724755b0f06e6bb90d8ea4babcb0597e2263a342a59df08417c89"
+  }
+}

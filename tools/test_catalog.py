@@ -277,6 +277,15 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_11_2.py --recompute --rgb", html)
 
+    def test_diffusion_swiss_roll_compares_both_diagnostics(self):
+        figure = next(item for item in self.figures if item["number"] == "12.1")
+        self.assertIn("Chapter 12: Diffusion Maps", render_catalog([figure]))
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("378 observations", "42 visible locations", "0.379", "0.378",
+                      "0.373", "0.074", "0.934", "0.079"):
+            self.assertIn(value, html)
+        self.assertIn("figure_12_1.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

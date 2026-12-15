@@ -1,0 +1,357 @@
+"""Figure 12.1: time and density normalization in Swiss-roll diffusion maps.
+
+Use a full Gaussian, including self-affinities, and stationary normalization.
+Coifman and Lafon (2006), Applied and Computational Harmonic Analysis 21, 5-30.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
+import numpy as np
+from scipy.linalg import eigh
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial.distance import pdist, squareform
+from threadpoolctl import threadpool_limits
+
+REFERENCE = Path(__file__).resolve().parent / "data" / "swiss_roll_diffusion.npz"
+NAVY, INK = "#17365D", "#2F475E"
+WIDTH, HEIGHT = 334, 380
+STYLE = {"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "pdf.fonttype": 42}
+MAIN_SETTINGS = ((1.0, 1), (1.0, 20), (0.0, 1))
+
+
+def make_swiss_roll_grid(
+    n_turn_coordinates: int = 42,
+    n_heights: int = 9,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Return a regular Swiss-roll grid and its intrinsic coordinates."""
+    lower_turn, upper_turn = 1.6 * np.pi, 5.8 * np.pi
+    dense_turns = np.linspace(lower_turn, upper_turn, 10_000)
+    # Sample uniformly along the rolled direction, not uniformly in angle.
+    arc_lengths = 0.5 * (
+        dense_turns * np.sqrt(1.0 + dense_turns**2) + np.arcsinh(dense_turns)
+    )
+    turns = np.interp(
+        np.linspace(arc_lengths[0], arc_lengths[-1], n_turn_coordinates),
+        arc_lengths,
+        dense_turns,
+    )
+    # Nine equally spaced height levels include h = 0.
+    heights = np.linspace(-7.2, 7.2, n_heights)
+    turn_grid, height_grid = np.meshgrid(turns, heights, indexing="ij")
+
+    points = np.column_stack(
+        (
+            turn_grid.ravel() * np.cos(turn_grid.ravel()),
+            height_grid.ravel(),
+            turn_grid.ravel() * np.sin(turn_grid.ravel()),
+        )
+    )
+    intrinsic = np.column_stack((turn_grid.ravel(), height_grid.ravel()))
+    return points, intrinsic, turns, heights, turn_grid
+
+
+def swiss_sample() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    points, parameters, _, _, _ = make_swiss_roll_grid()
+    t, h = parameters.T
+    s = 0.5 * (t * np.sqrt(1 + t*t) + np.arcsinh(t))
+    return points, np.column_stack((s, h)), t
+
+
+def neighborhood_retention(reference: np.ndarray, coordinates: np.ndarray, m: int = 10) -> float:
+    """Uniform average overlap with reference m-NN sets, not a fit criterion."""
+    if len(reference) != len(coordinates) or not 1 <= m < len(reference):
+        raise ValueError("Matched observations and 1 <= m < n are required.")
+    sets = []
+    for sample in (reference, coordinates):
+        distances = squareform(pdist(sample))
+        np.fill_diagonal(distances, np.inf)
+        sets.append(np.argsort(distances, axis=1, kind="stable")[:, :m])
+    return float(np.mean([len(np.intersect1d(a, b)) / m for a, b in zip(*sets)]))
+
+
+def gaussian_kernel(points: np.ndarray, bandwidth: float) -> np.ndarray:
+    x = np.asarray(points, float)
+    if x.ndim != 2 or len(x) < 3 or x.shape[1] < 1 or not np.isfinite(x).all():
+        raise ValueError("Use finite n by p observations with n >= 3, p >= 1.")
+    if not np.isfinite(bandwidth) or bandwidth <= 0:
+        raise ValueError("Gaussian bandwidth must be finite and positive.")
+    with np.errstate(over="ignore", under="ignore"):
+        weights = np.exp(-squareform(pdist(x, metric="sqeuclidean")) / (2 * bandwidth**2))
+    if not np.isfinite(weights).all() or np.any(weights == 0):
+        raise ValueError("Gaussian underflow/overflow: choose a numerically resolved bandwidth.")
+    return weights
+
+
+def reference_bandwidth(points: np.ndarray, neighbor: int = 7) -> float:
+    """Median nonself seventh-neighbor radius / sqrt(2), not a sparse graph."""
+    x = np.asarray(points, float)
+    if x.ndim != 2 or not np.isfinite(x).all() or not 1 <= neighbor < len(x):
+        raise ValueError("Use finite observations and a feasible nonself neighbor rank.")
+    distances = squareform(pdist(x))
+    np.fill_diagonal(distances, np.inf)
+    radius = np.sort(distances, axis=1)[:, neighbor - 1]
+    bandwidth = float(np.median(radius) / np.sqrt(2))
+    if bandwidth <= 0:
+        raise ValueError("Bandwidth reference is zero; inspect duplicated observations.")
+    return bandwidth
+
+
+def diffusion_operator(kernel: np.ndarray, alpha: float = 1.0) -> dict:
+    """Reversible random walk from a symmetric nonnegative connected affinity.
+
+    General graph inputs may have negative eigenvalues; order by magnitude.
+    Only roundoff-sized eigenvalues are set to zero. The constant stationary
+    mode is removed explicitly via an orthogonal complement, not by blind index.
+    """
+    k = np.asarray(kernel, float)
+    if k.ndim != 2 or len(k) < 3 or k.shape[0] != k.shape[1]:
+        raise ValueError("Affinity must be an n by n matrix with n >= 3.")
+    if not np.isfinite(k).all() or np.any(k < 0) or not np.allclose(k, k.T, atol=1e-13, rtol=1e-13):
+        raise ValueError("Affinity must be finite, symmetric, and nonnegative.")
+    if not np.isfinite(alpha) or not 0 <= alpha <= 1:
+        raise ValueError("These experiments use 0 <= alpha <= 1.")
+    k = 0.5 * (k + k.T)
+    raw_degree = k.sum(axis=1)
+    if np.any(raw_degree <= 0):
+        raise ValueError("An isolated observation has zero degree.")
+    if connected_components(csr_matrix(k > 0), directed=False, return_labels=False) != 1:
+        raise ValueError("Disconnected affinity: fit components separately or reconsider the graph.")
+    normalizer = raw_degree**alpha
+    w = k / normalizer[:, None] / normalizer[None, :]
+    if not np.isfinite(w).all() or np.any((k > 0) & (w == 0)):
+        raise ValueError("Normalization overflow/underflow changed affinity support.")
+    degrees = w.sum(axis=1)
+    pi = degrees / degrees.sum()
+    p = w / degrees[:, None]
+    symmetric = w / np.sqrt(degrees[:, None] * degrees[None, :])
+    root_pi = np.sqrt(pi)
+    # Stable Householder complement: H maps root_pi to -e_1.
+    v = root_pi.copy()
+    v[0] += 1
+    householder = np.eye(len(k)) - 2 * np.outer(v, v) / (v @ v)
+    basis = householder[:, 1:]
+    with threadpool_limits(limits=1):
+        reduced = basis.T @ symmetric @ basis
+        values, vectors = eigh(0.5 * (reduced + reduced.T), driver="evr")
+        order = np.argsort(-np.abs(values), kind="stable")
+        values, vectors = values[order], basis @ vectors[:, order]
+        tolerance = 100 * np.finfo(float).eps * len(k)
+        if np.any(np.abs(values) > 1 + tolerance):
+            raise ArithmeticError("Invalid transition spectrum.")
+        values[np.abs(values) < tolerance] = 0
+        signs = np.sign(vectors[np.argmax(np.abs(vectors), axis=0), np.arange(len(values))])
+        vectors *= signs
+        psi = vectors / root_pi[:, None]
+        residual = p @ psi - psi * values
+        orthogonality = psi.T @ (pi[:, None] * psi)
+    checks = dict(
+        row_sum_max_error=float(np.max(np.abs(p.sum(axis=1) - 1))),
+        stationarity_max_error=float(np.max(np.abs(pi @ p - pi))),
+        detailed_balance_max_error=float(np.max(np.abs(pi[:, None] * p - (pi[:, None] * p).T))),
+        eigenpair_max_error=float(np.max(np.abs(residual))),
+        weighted_orthogonality_max_error=float(np.max(np.abs(orthogonality - np.eye(len(values))))),
+        weighted_centroid_max_error=float(np.max(np.abs(pi @ psi))),
+        constant_mode_max_error=float(np.max(np.abs(symmetric @ root_pi - root_pi))),
+        eigenvalue_zero_tolerance=float(tolerance),
+        eigenvalues_rounded_to_zero=int(np.count_nonzero(values == 0)),
+    )
+    if max(checks[key] for key in checks if key.endswith("max_error")) > 1e-9:
+        raise ArithmeticError(f"Spectral normalization check failed: {checks}")
+    return dict(P=p, S=symmetric, weights=w, raw_degree=raw_degree, degrees=degrees,
+                pi=pi, eigenvalues=values, eigenvectors=psi, alpha=float(alpha), checks=checks)
+
+
+def diffusion_coordinates(model: dict, time: int = 1, dimension: int = 2) -> np.ndarray:
+    if isinstance(time, bool) or not isinstance(time, (int, np.integer)) or time < 1:
+        raise ValueError("Diffusion time is a positive integer number of steps.")
+    if isinstance(dimension, bool) or not isinstance(dimension, (int, np.integer)) or not 1 <= dimension < len(model["pi"]):
+        raise ValueError("Require integer 1 <= embedding dimension < n.")
+    return model["eigenvectors"][:, :dimension] * model["eigenvalues"][:dimension]**time
+
+
+def make_data(recompute=False):
+    if not recompute and REFERENCE.is_file():
+        with np.load(REFERENCE, allow_pickle=False) as saved:
+            return {key: saved[key] for key in saved.files}
+    points, intrinsic, t = swiss_sample()
+    bandwidth = reference_bandwidth(points)
+    with threadpool_limits(limits=1):
+        kernel = gaussian_kernel(points, bandwidth)
+        models = {a: diffusion_operator(kernel, a) for a in (1.0, 0.0)}
+    embeddings = np.stack([diffusion_coordinates(models[a], time, 2)
+                           for a, time in MAIN_SETTINGS])
+    alpha = np.array([a for a, _ in MAIN_SETTINGS])
+    times = np.array([time for _, time in MAIN_SETTINGS])
+    values = np.stack([models[a]["eigenvalues"] for a in alpha])
+    # The stationary mode has already been removed from each spectrum.
+    energy = values ** (2 * times[:, None])
+    return dict(
+        points=points, intrinsic=intrinsic, t=t, bandwidth=np.array(bandwidth),
+        alpha=alpha, times=times, eigenvalues=values, embeddings=embeddings,
+        stationary=np.stack([models[a]["pi"] for a in alpha]),
+        r10_z=np.array([neighborhood_retention(intrinsic, y) for y in embeddings]),
+        r10_x=np.array([neighborhood_retention(points, y) for y in embeddings]),
+        f_t2=energy[:, :2].sum(axis=1) / energy.sum(axis=1),
+    )
+
+
+def project_roll(points, tilt=19, direction=35, rotation=12):
+    """Orthographic camera slightly off the roll axis; no change to diffusion map inputs."""
+    tilt, direction, rotation = np.radians([tilt, direction, rotation])
+    x, h, z = points.T
+    u = np.cos(rotation) * x - np.sin(rotation) * z
+    v = np.sin(rotation) * x + np.cos(rotation) * z
+    along = np.cos(direction) * u + np.sin(direction) * v
+    across = -np.sin(direction) * u + np.cos(direction) * v
+    depth = np.cos(tilt) * h - np.sin(tilt) * along
+    along = np.cos(tilt) * along + np.sin(tilt) * h
+    xy = np.column_stack((np.cos(direction) * along - np.sin(direction) * across,
+                          np.sin(direction) * along + np.cos(direction) * across))
+    return xy, np.argsort(depth)
+
+
+def draw_roll(ax, points, t, colors):
+    """A light guide follows the known generating surface, not graph edges."""
+    xy, order = project_roll(points)
+    turns = np.linspace(t.min(), t.max(), 320)
+    rims = []
+    for h in (points[:, 1].min(), points[:, 1].max()):
+        edge = np.column_stack((turns * np.cos(turns), np.full_like(turns, h),
+                                turns * np.sin(turns)))
+        rims.append(project_roll(edge)[0])
+    lower, upper = rims
+    patches = np.stack((lower[:-1], lower[1:], upper[1:], upper[:-1]), axis=1)
+    shade = plt.get_cmap("viridis")(np.linspace(0, 1, len(patches)))[:, :3]
+    ax.add_collection(PolyCollection(patches, facecolor=0.88 + 0.12 * shade,
+                                     edgecolor="face", linewidths=0.15, antialiased=False, zorder=0))
+    for line, alpha in zip(rims, (0.39, 0.80)):
+        ax.plot(*line.T, color="#7097A5", lw=0.60, alpha=alpha, zorder=1)
+    ax.scatter(*xy[order].T, c=colors[order], s=2.25**2, linewidths=0, zorder=2)
+    ax.margins(0.025)
+    ax.set_aspect("equal")
+    ax.set_axis_off()
+
+
+def draw(data):
+    """Use one common scale to show contraction without rescaling any coordinates."""
+    fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72), facecolor="white")
+    t = data["t"]
+    colors = plt.get_cmap("viridis")(plt.Normalize(t.min(), t.max())(t))
+    radius = 1.08 * np.max(np.abs(data["embeddings"]))
+    side = 128
+    for i in range(4):
+        row, col = divmod(i, 2)
+        x, y = (36 if col == 0 else 199), (217 if row == 0 else 27)
+        title_y = (y + side + 24) / HEIGHT
+        info_y = (y + side + 10) / HEIGHT
+        if i == 0:
+            ax = fig.add_axes([12 / WIDTH, y / HEIGHT, 149 / WIDTH, side / HEIGHT])
+            fig.text(86.5 / WIDTH, title_y, "Observed Swiss roll", ha="center",
+                     va="center", color=NAVY, weight="bold", fontsize=9.3)
+            fig.text(86.5 / WIDTH, info_y, r"42 positions $\times$ 9 heights",
+                     ha="center", va="center", color=INK, fontsize=8.45)
+            draw_roll(ax, data["points"], t, colors)
+            continue
+
+        ax = fig.add_axes([x / WIDTH, y / HEIGHT, side / WIDTH, side / HEIGHT])
+        alpha, time = data["alpha"][i-1], data["times"][i-1]
+        score, fraction = data["r10_z"][i-1], data["f_t2"][i-1]
+        center = (x + side / 2) / WIDTH
+        fig.text(center, title_y, rf"$\alpha=\mathbf{{{alpha:g}}},\quad t=\mathbf{{{time}}}$",
+                 ha="center", color=NAVY, va="center", fontsize=10.2)
+        fig.text(center, info_y,
+                 rf"$R_{{10}}(Z)=\mathbf{{{score:.3f}}}\quad F_{{t,2}}=\mathbf{{{fraction:.3f}}}$",
+                 color=INK, ha="center", va="center", fontsize=8.45)
+        xy = data["embeddings"][i-1]
+        # Plot every observation without jitter: different heights really coincide.
+        ax.scatter(*xy.T, c=colors, s=4.15**2, edgecolors="none", linewidths=0)
+        ticks = [-1.5, 0, 1.5]
+        ax.set(xlim=(-radius, radius), ylim=(-radius, radius),
+               xticks=ticks, yticks=ticks, aspect="equal")
+        ax.xaxis.set_major_formatter("{x:g}")
+        ax.yaxis.set_major_formatter("{x:g}")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.spines[["bottom", "left"]].set(color="#7C909F", linewidth=0.65)
+        ax.tick_params(colors=INK, length=2, width=0.65, pad=2.1, labelsize=7.9)
+        for label in ax.get_xticklabels() + ax.get_yticklabels():
+            label.set_fontweight("bold")
+        ax.set_xlabel("Diffusion 1", weight="bold", fontsize=8.5, color=INK, labelpad=2)
+        ax.set_ylabel("Diffusion 2", weight="bold", fontsize=8.5, color=INK, labelpad=1.8)
+    return fig
+
+
+def report(data):
+    fields = ("bandwidth", "alpha", "times", "r10_z", "r10_x", "f_t2")
+    summary = {key: data[key].tolist() for key in fields}
+    summary.update(figure="12.1", n=len(data["points"]), dimension=2, kernel="full Gaussian")
+    summary["array_shapes"] = {key: list(value.shape) for key, value in data.items()}
+    return summary
+
+
+def to_cmyk(rgb, output):
+    gs = os.environ.get("GHOSTSCRIPT_BIN") or next(
+        (p for cmd in ("gswin64c", "gswin32c", "gs", "mgs")
+         if (p := shutil.which(cmd))), None)
+    if not gs:
+        raise RuntimeError("Set GHOSTSCRIPT_BIN or install Ghostscript for --cmyk.")
+    subprocess.run([
+        gs, "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite",
+        "-dCompatibilityLevel=1.3", "-dPDFSETTINGS=/prepress",
+        "-r600", "-dDownsampleColorImages=false", "-dAutoFilterColorImages=false",
+        "-dColorImageFilter=/FlateEncode",
+        "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
+        "-dOverrideICC", "-dEmbedAllFonts=true", "-dSubsetFonts=true",
+        "-dAutoRotatePages=/None", f"-sOutputFile={output}", str(rgb),
+    ], check=True)
+
+
+def main(output_dir="outputs", *, cmyk=False, recompute=False):
+    out = Path(output_dir)
+    if (out / "data").resolve() == REFERENCE.parent:
+        raise ValueError("Choose a separate output directory to protect the reference data.")
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    data = make_data(recompute)
+    pdf = out / "diffusion_swiss_embeddings.pdf"
+    with plt.rc_context(STYLE):
+        fig = draw(data)
+        try:
+            if cmyk:
+                with tempfile.TemporaryDirectory(dir=out) as temp:
+                    rgb = Path(temp) / "source.pdf"
+                    fig.savefig(rgb)
+                    to_cmyk(rgb, pdf)
+            else:
+                fig.savefig(pdf)
+            fig.savefig(pdf.with_suffix(".png"), dpi=320)
+        finally:
+            plt.close(fig)
+    np.savez_compressed(out / "data/swiss_roll_diffusion.npz", **data)
+    (out / "data/swiss_roll_diffusion.json").write_text(
+        json.dumps(report(data), indent=2) + "\n", encoding="utf-8")
+    return pdf
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs"))
+    parser.add_argument("--recompute", action="store_true",
+                        help="Generate the Swiss roll and recompute all three diffusion maps.")
+    color = parser.add_mutually_exclusive_group()
+    color.add_argument("--rgb", dest="cmyk", action="store_false")
+    color.add_argument("--cmyk", dest="cmyk", action="store_true")
+    parser.set_defaults(cmyk=False)
+    args = parser.parse_args()
+    print(main(args.output_dir, cmyk=args.cmyk, recompute=args.recompute))

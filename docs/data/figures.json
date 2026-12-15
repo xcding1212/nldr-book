@@ -678,6 +678,30 @@
       "recompute_heading": "Change one UMAP parameter at a time",
       "recompute_note": "Regenerate the clustered cylindrical strip and fit all three settings with umap-learn 0.5.8. The first run may take longer while Numba compiles the routines. Use the archived coordinates to reproduce the displayed view exactly.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "12.1",
+      "slug": "figure-12-1",
+      "chapter": 12,
+      "chapter_title": "Diffusion Maps",
+      "title": "Diffusion maps on the Swiss roll",
+      "summary": "See why two coordinates can capture most of the long-time diffusion distance without recovering the height of the Swiss roll.",
+      "tags": ["diffusion maps", "Swiss roll", "diffusion time", "density normalization", "Gaussian kernel", "intrinsic neighbors", "neighborhood retention", "R10", "retained diffusion fraction", "eigenvalues"],
+      "stem": "figure_12_1",
+      "image": "assets/figure-12-1.png",
+      "width": 1484,
+      "height": 1688,
+      "alt": "A shaded Swiss roll with 42 positions and nine heights. Three diffusion maps show a loop of colored points on identical axes. The loop contracts at time 20, while the two time-1 maps have similar extents.",
+      "caption": "All 378 observations are plotted. In each diffusion map the nine heights at a given position along the roll overlap to numerical precision, leaving 42 visible locations. Color tracks position along the roll and is not used in the fit.",
+      "facts": ["378 observations", "Two diffusion coordinates", "Three settings"],
+      "notes": ["The baseline uses α = 1 and t = 1. Increasing t to 20 changes the weights of the same diffusion coordinates. Setting α = 0 at t = 1 instead changes the normalization of the same Gaussian kernel. All three plots use identical limits without rescaling the coordinates.", "At α = 1, the fraction of the stationary-weighted mean squared diffusion distance captured by two coordinates rises from 0.074 to 0.934 as time increases. The distance being approximated also changes with time.", "The fraction of the ten nearest neighbors on the unrolled strip retained in the embedding, R₁₀(Z), barely changes: 0.379 at time 1 and 0.378 at time 20. At α = 0 and time 1, the corresponding neighborhood and diffusion fractions are 0.373 and 0.079."],
+      "data_note": "The sample is the same as in Figures 7.3, 8.2, 9.1, 10.1, and 11.1. The download includes the observed and unrolled coordinates, all three embeddings, stationary probabilities, nonconstant eigenvalues, and diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Swiss-roll grid, Gaussian bandwidth, and diagnostics", "path": "examples/figure-12-1/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare diffusion time and normalization",
+      "recompute_note": "Regenerate the Swiss roll, build the two diffusion operators, and compute all three embeddings. Nearly tied distances can affect neighbor rankings across systems. Use the saved arrays to reproduce the displayed view exactly.",
+      "recompute_command_label": "Recompute all three maps"
     }
   ]
 }

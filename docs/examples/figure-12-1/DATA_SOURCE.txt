@@ -1,0 +1,49 @@
+Figure 12.1: Diffusion maps on the Swiss roll
+
+The sample is the same as in Figures 7.3, 8.2, 9.1, 10.1, and 11.1.
+There are 42 approximately equally spaced arc-length positions between
+t = 1.6 pi and 5.8 pi, each at nine heights from -7.2 to 7.2. The
+observed coordinates are X = (t cos(t), h, t sin(t)). The intrinsic
+coordinates are Z = (s(t), h), s(t) = (t sqrt(1+t^2) + asinh(t))/2.
+The shaded strip is a visual guide. Colors track t and do not enter
+the graph or fitting procedure.
+
+Settings in display order (alpha, diffusion time):
+  (1, 1)     baseline
+  (1, 20)    longer time with the baseline operator
+  (0, 1)     changed density normalization of the same raw kernel
+
+The full Gaussian kernel includes self-affinities. The bandwidth is the
+median distance to the seventh other point divided by sqrt(2). The two
+leading nonconstant eigenfunctions are orthonormal under the stationary
+distribution. Each coordinate is weighted by its eigenvalue raised to
+the diffusion time. There is no post-fit centering, rescaling, whitening
+or alignment. The common axis limits make contraction visible.
+
+R10(Z) is the mean fraction of each observation's ten nearest neighbors
+in the unrolled coordinates that are retained by the embedding. R10(X)
+uses the observed coordinates instead. Exclude self and break exact ties
+by sample index. All 378 observations enter each calculation. The nine
+heights at each roll position overlap to numerical precision in these
+embeddings, so rankings of nearly tied points may vary across systems.
+
+F(t,2) is the fraction of the stationary-pair mean squared diffusion
+distance at time t retained by the first two nonconstant modes. Sum the
+first two eigenvalues raised to power 2t and divide by the sum over all
+nonconstant modes. This is not a measure of intrinsic surface recovery.
+
+data/swiss_roll_diffusion.npz contains:
+  points            378 by 3 observed coordinates X
+  intrinsic         378 by 2 unrolled coordinates Z
+  t                 roll parameter used for color, not diffusion time
+  bandwidth         common Gaussian bandwidth
+  alpha, times      density normalization and diffusion time per panel
+  eigenvalues       3 by 377 nonconstant eigenvalues in panel order
+  stationary        3 by 378 stationary probabilities
+  embeddings        3 by 378 by 2 diffusion coordinates
+  r10_z, r10_x      intrinsic and observed ten-neighbor retention
+  f_t2              retained diffusion fractions
+
+data/swiss_roll_diffusion.json summarizes the settings and results.
+Method: Coifman and Lafon (2006), Diffusion maps, Applied and
+Computational Harmonic Analysis 21, 5-30.
