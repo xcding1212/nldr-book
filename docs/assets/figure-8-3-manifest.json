@@ -1,0 +1,83 @@
+{
+  "figure": "8.3",
+  "n_points": 797,
+  "seed": 20261020,
+  "dimension": 2,
+  "group_counts_including_grid": [
+    437,
+    120,
+    120,
+    120
+  ],
+  "fits": [
+    {
+      "k": 8,
+      "alpha": 0.001,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.02577079133008625,
+      "loss_per_coordinate": 6.233927921104831e-08
+    },
+    {
+      "k": 24,
+      "alpha": 0.001,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.5073988548514338,
+      "loss_per_coordinate": 5.398573205846212e-06
+    },
+    {
+      "k": 8,
+      "alpha": 0.1,
+      "neighbor_components": 1,
+      "normalized_reference_error": 0.4702636964556364,
+      "loss_per_coordinate": 9.065747919213674e-07
+    }
+  ],
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "reference": [
+      797,
+      2
+    ],
+    "aligned": [
+      3,
+      797,
+      2
+    ],
+    "k": [
+      3
+    ],
+    "alpha": [
+      3
+    ],
+    "reference_error": [
+      3
+    ],
+    "loss": [
+      3
+    ],
+    "components": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-8-3.png": "0c0fb5cee30efee067ea7ec430da3e535e7cbf26542ed2859ecb6187ea5edd74",
+    "examples/figure-8-3/figure_8_3.py": "1dbdea123cfb37db9aa3e4e8da4749fbdece17f9c1d3fc46072c54af9152aa56",
+    "examples/figure-8-3/figure_8_3.ipynb": "2cc3d284113dcdd125a7171ba4514750b35485ea0aba0dd81c252ff7897dc027",
+    "examples/figure-8-3/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-8-3/README.txt": "3fa0939881eb022fab0d8d56c99eab8d68435da6f237f5141973912a08103d5c",
+    "examples/figure-8-3/DATA_SOURCE.txt": "0e524e366191d6133c3853b1175f1e4dc1d2f72d61535aa34c3be846f3bab89a",
+    "examples/figure-8-3/data/cylindrical_strip_lle.npz": "1ce61b4e0db8ce1d2b1c6e92a38eb894b91f5a078262dfdd0078ec7a9fe3a3c1",
+    "examples/figure-8-3/data/cylindrical_strip_lle.json": "ef5c56bd13843fba143ab355032dfa8845efc972156080c59ec1a35587e0b16b"
+  }
+}

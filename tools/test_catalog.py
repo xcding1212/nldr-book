@@ -215,6 +215,15 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("not a percentage", html)
         self.assertIn("figure_8_2.py --recompute --rgb", html)
 
+    def test_lle_cylinder_identifies_grid_points_and_both_parameter_changes(self):
+        figure = next(item for item in self.figures if item["number"] == "8.3")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("437 gray grid points", html)
+        self.assertIn("All 797 observations enter LLE", html)
+        for value in ("k to 24", "α to 0.1", "0.026", "0.507", "0.470"):
+            self.assertIn(value, html)
+        self.assertIn("figure_8_3.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

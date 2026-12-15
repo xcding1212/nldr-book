@@ -510,6 +510,30 @@
       "recompute_heading": "Refit LLE at three neighborhood sizes",
       "recompute_note": "Regenerate the Swiss roll and fit all three embeddings. The archived coordinates preserve the reviewed view if numerical libraries or distance ties affect a refit. Add --sweep to export the exploratory parameter comparison.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "8.3",
+      "slug": "figure-8-3",
+      "chapter": 8,
+      "chapter_title": "Locally Linear Embedding",
+      "title": "LLE on a clustered cylindrical strip",
+      "summary": "Follow the gray grid to see how the surface changes shape even when all three groups remain separated.",
+      "tags": ["LLE", "cylindrical strip", "cylinder", "grid points", "regularization", "nearest neighbors", "neighborhood size", "coordinate error", "clusters"],
+      "stem": "figure_8_3",
+      "image": "assets/figure-8-3.png",
+      "width": 1484,
+      "height": 1635,
+      "alt": "Three colored groups sit on a rectangular grid. The upper-right LLE fit nearly reproduces the reference. Below, more neighbors skew the grid and stretch two groups, while stronger regularization concentrates the groups at the tips of a triangle.",
+      "caption": "The upper left shows the centered, whitened coordinates of the unrolled strip. The 437 gray grid points sample the surface between three colored groups of 120 points each. All 797 observations enter LLE. Colors identify the simulated groups and play no role in fitting.",
+      "facts": ["797 observations", "23 × 19 grid", "3 groups of 120"],
+      "notes": ["The upper-right fit uses k = 8 and α = 0.001. It closely reproduces the grid and the groups, with a normalized reference error of 0.026.", "At lower left, increasing k to 24 while keeping α = 0.001 stretches the teal group and shifts the orange group to the left. The error rises to 0.507.", "At lower right, keeping k = 8 and increasing α to 0.1 compresses the groups near the vertices of a triangle. They still look distinct, yet the error is 0.470. All panels use the same scale. The error measures coordinate differences after orthogonal alignment without rescaling."],
+      "data_note": "This is the same cylindrical strip as in Figure 7.4. The gray points form a regular grid before rolling. They are observations, not a fourth cluster. The download includes the three-dimensional sample, the unrolled reference, the labels, and all three fits. No external data are needed.",
+      "data_links": [],
+      "resource_links": [{"label": "Simulation, grid, and error definition", "path": "examples/figure-8-3/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Vary neighborhood size and regularization",
+      "recompute_note": "Regenerate the strip and refit LLE three times, changing one parameter at a time from the upper-right fit. Use the archived coordinates for the exact displayed view.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }
