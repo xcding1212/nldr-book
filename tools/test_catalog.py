@@ -243,6 +243,15 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(score, html)
         self.assertIn("figure_9_2.py --recompute --rgb", html)
 
+    def test_tsne_swiss_roll_shows_perplexity_and_intrinsic_retention(self):
+        figure = next(item for item in self.figures if item["number"] == "10.1")
+        self.assertIn("Chapter 10: t-SNE", render_catalog([figure]))
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        self.assertIn("Perplexities 10, 30, 100", html)
+        for score in ("0.794", "0.771", "0.437"):
+            self.assertIn(score, html)
+        self.assertIn("figure_10_1.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

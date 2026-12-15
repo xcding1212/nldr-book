@@ -1,0 +1,84 @@
+{
+  "perplexities": [
+    10,
+    30,
+    100
+  ],
+  "r10_z": [
+    0.7936507936507936,
+    0.7711640211640212,
+    0.4365079365079365
+  ],
+  "r10_x": [
+    0.782804232804233,
+    0.7724867724867724,
+    0.4489417989417989
+  ],
+  "kl": [
+    0.5296657726561271,
+    0.553585315804539,
+    0.2860394623069933
+  ],
+  "gradient_norm": [
+    4.726968358450007e-05,
+    5.9056246098584e-06,
+    1.2674808942003875e-17
+  ],
+  "figure": "10.1",
+  "n": 378,
+  "initialization": "pca",
+  "optimizer": {
+    "max_iter": 1500,
+    "learning_rate": 50.0,
+    "exaggeration": 12.0,
+    "exaggeration_iter": 250
+  },
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "perplexities": [
+      3
+    ],
+    "initial": [
+      378,
+      2
+    ],
+    "embeddings": [
+      3,
+      378,
+      2
+    ],
+    "r10_z": [
+      3
+    ],
+    "r10_x": [
+      3
+    ],
+    "kl": [
+      3
+    ],
+    "gradient_norm": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-10-1.png": "d3a949a86a20c32d528e675b981e2149382a86fd639073c0d21f3a261eb07a04",
+    "examples/figure-10-1/figure_10_1.py": "893da75b45a2d1ea8af1bcc16988b5df5d3a3deda79d87d5556d783c3cdeb31c",
+    "examples/figure-10-1/figure_10_1.ipynb": "f1910db7a702715cdf71a61138bf81863f8cd395e8fd72916717282f6d8ebe68",
+    "examples/figure-10-1/requirements.txt": "d72fdd806cc61fe3fdf3ff85bcd4d4d696151ab361f4c615dbb37f133754bfbf",
+    "examples/figure-10-1/README.txt": "9ca04dd469b7375debe869c37a6a3f490e98fa92ebbcc5a01f60056e43d4b9a2",
+    "examples/figure-10-1/DATA_SOURCE.txt": "dc217407c268e00f3481b6a00536bc33b645656e2794a92268a16a476b60e743",
+    "examples/figure-10-1/data/swiss_roll_tsne.npz": "1a5b1a24403c2081f061f0a21c3ba2ba566cdeacdf4cfb97aedc2118c2c22e29",
+    "examples/figure-10-1/data/swiss_roll_tsne.json": "b568897de1af111796fa183cb44515ff9eede433588878aa2b9751ceb1544880"
+  }
+}

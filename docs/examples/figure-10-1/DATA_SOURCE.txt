@@ -1,0 +1,44 @@
+Figure 10.1: t-SNE on the Swiss roll
+
+This is the 378-point sample used in Figures 7.3, 8.2, and 9.1. The grid
+uses 42 approximately equally spaced arc-length positions for t between
+1.6 pi and 5.8 pi and nine heights h evenly spaced from -7.2 to 7.2.
+Observed coordinates X are (t cos(t), h, t sin(t)). Intrinsic coordinates
+Z are (s(t), h), with s(t) = (t sqrt(1+t^2) + asinh(t))/2.
+
+Only the observed 3D coordinates enter the fit. Colors indicate t. The
+shaded strip in the observed panel is a display guide, not additional
+observations. Its viewing angle does not affect the computed affinities.
+
+All three fits use the same PCA initialization, scaled to a first-column
+standard deviation of 0.0001. PCA is not applied before computing input
+distances. Perplexities are 10, 30, and 100. Gaussian row affinities are
+entropy-matched and symmetrized. The optimizer uses the dense t-SNE
+gradient with the one-degree-of-freedom Student kernel, 1,500 updates
+at a learning rate of 50, and exaggeration by 12 for the first 250 steps.
+At that transition momentum changes from 0.5 to 0.8; velocities and
+adaptive gains are reset. The panel ranges differ but both axes in a
+panel have equal units. Coordinates are centered, never rescaled or
+rotated after fitting.
+
+R10(Z) is the mean fraction of ten nearest neighbors in the raw unrolled
+coordinates retained in the embedding. R10(X) uses the 3D observed points
+instead. The point itself is excluded. Exact distance ties are broken by
+sample index. The original coordinates and intrinsic scores are not used
+to align or select displays. Different perplexities define different
+probability targets, so KL values should not rank these runs.
+
+data/swiss_roll_tsne.npz contains:
+  points            378 by 3 observed coordinates X
+  intrinsic         378 by 2 unrolled coordinates Z
+  t                 roll parameter used for color
+  initial           378 by 2 shared PCA initialization
+  perplexities      10, 30, 100 in display order
+  embeddings        3 by 378 by 2 final t-SNE coordinates
+  r10_z, r10_x      intrinsic and input ten-neighbor retention
+  kl                final ordinary KL divergence for each target
+  gradient_norm     final ordinary gradient Frobenius norm
+
+data/swiss_roll_tsne.json summarizes the settings and numerical results.
+The algorithm follows van der Maaten and Hinton (2008), Visualizing Data
+using t-SNE, JMLR 9, 2579-2605, with the update rules stated in Chapter 10.

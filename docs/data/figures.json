@@ -582,6 +582,30 @@
       "recompute_heading": "Compare neighborhood retention",
       "recompute_note": "Regenerate the clustered cylindrical strip and fit all three eigenmaps on the same graph. The notebook reports the retention scores and mean within-group distances. Use the archived coordinates to reproduce the exact displayed view.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "10.1",
+      "slug": "figure-10-1",
+      "chapter": 10,
+      "chapter_title": "t-SNE",
+      "title": "t-SNE on the Swiss roll",
+      "summary": "See how perplexity changes the apparent gaps in a continuous surface and the fraction of intrinsic neighbors that stay together.",
+      "tags": ["t-SNE", "Swiss roll", "perplexity", "PCA initialization", "intrinsic neighbors", "neighborhood retention", "R10", "manifold learning"],
+      "stem": "figure_10_1",
+      "image": "assets/figure-10-1.png",
+      "width": 1484,
+      "height": 1573,
+      "alt": "A shaded Swiss roll with points colored from purple to yellow. At perplexity 10, t-SNE produces separated strips. At 30, the strips lie closer together. At 100, the points form a ring with a hollow center.",
+      "caption": "All three t-SNE fits use the same 378 observations, PCA initialization, and optimization settings. Only the perplexity changes. Color tracks position along the roll. The shaded surface is a visual guide and does not enter the fits.",
+      "facts": ["378 observations", "Perplexities 10, 30, 100", "1,500 updates"],
+      "notes": ["Each point has ten nearest neighbors on the unrolled strip. The displayed score R₁₀(Z) is the average fraction of those neighbors retained in the embedding. The notebook also reports R₁₀(X), which uses distances in the three observed dimensions.", "The fragmented view at perplexity 10 retains 0.794 of the intrinsic neighbors. At 30, the strips move closer together and retention is 0.771. The smoother ring at 100 retains only 0.437. A more continuous picture does not necessarily preserve the surface better.", "Each embedding has its own axis ranges and equal horizontal and vertical units. The fitted coordinates are centered but not rescaled or rotated. Compare the neighborhoods rather than the apparent sizes of the panels."],
+      "data_note": "The 42 by 9 grid is the same sample as in Figures 7.3, 8.2, and 9.1. Only observed three-dimensional distances determine the t-SNE input probabilities. The download includes the sample, unrolled coordinates, shared initialization, all three embeddings, and diagnostic results.",
+      "data_links": [],
+      "resource_links": [{"label": "Swiss-roll grid, optimizer, and retention scores", "path": "examples/figure-10-1/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Vary perplexity on the same Swiss roll",
+      "recompute_note": "Run all three exact-gradient t-SNE fits and compare the neighborhood scores. Small numerical differences can affect the optimization. Use the archived coordinates to reproduce the displayed view exactly.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }
