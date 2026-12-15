@@ -654,6 +654,30 @@
       "recompute_heading": "Change one UMAP parameter at a time",
       "recompute_note": "Regenerate the Swiss roll and fit all three settings with umap-learn 0.5.8. The first run may take longer while Numba compiles the routines. Use the archived coordinates to reproduce the displayed view exactly.",
       "recompute_command_label": "Recompute all three fits"
+    },
+    {
+      "number": "11.2",
+      "slug": "figure-11-2",
+      "chapter": 11,
+      "chapter_title": "UMAP",
+      "title": "UMAP on the clustered cylindrical strip",
+      "summary": "Compare how neighborhood size and minimum distance affect the arrangement of three dense groups and the neighbors retained on the unrolled strip.",
+      "tags": ["UMAP", "clustered cylinder", "grid points", "n_neighbors", "min_dist", "intrinsic neighbors", "neighborhood retention", "R10"],
+      "stem": "figure_11_2",
+      "image": "assets/figure-11-2.png",
+      "width": 1484,
+      "height": 1662,
+      "alt": "An open cylindrical strip with three colored groups and a gray grid, followed by three UMAP embeddings. The groups remain visible while their positions and the shape of the grid change.",
+      "caption": "All 797 observations enter each fit. Gray points form a regular grid on the strip. The colors identify the simulated groups, but UMAP does not use these labels. The baseline uses k = 30 and m = 0.1. Each lower panel changes one parameter while keeping the PCA initialization, seed, and optimization settings fixed.",
+      "facts": ["797 observations", "Three UMAP fits", "1,000 epochs"],
+      "notes": ["The score R₁₀(Z) is the average fraction of each point's ten nearest neighbors on the unrolled strip that remain among its ten nearest neighbors in the embedding. The notebook also reports R₁₀(X), using distances in the observed three-dimensional space.", "Increasing k (n_neighbors) from 30 to 100 changes the input graph but barely changes retention, from 0.768 to 0.771. The same increase in k reduced retention on the Swiss roll in Figure 11.1.", "Increasing m (min_dist) from 0.1 to 0.5 at k = 30 keeps the baseline graph fixed. Retention rises to 0.812 on this sample. This local score does not establish that distances between groups are accurate. Each panel has its own limits with equal units on both axes."],
+      "data_note": "As in Figures 7.4, 8.3, 9.2, and 10.2, the sample contains 437 grid points and three groups of 120 points each. The download includes the observed and unrolled coordinates, group labels, shared PCA initialization, all three centered embeddings, and diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Cylinder simulation, UMAP settings, and retention scores", "path": "examples/figure-11-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Change one UMAP parameter at a time",
+      "recompute_note": "Regenerate the clustered cylindrical strip and fit all three settings with umap-learn 0.5.8. The first run may take longer while Numba compiles the routines. Use the archived coordinates to reproduce the displayed view exactly.",
+      "recompute_command_label": "Recompute all three fits"
     }
   ]
 }

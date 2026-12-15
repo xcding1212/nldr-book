@@ -269,6 +269,14 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_11_1.py --recompute --rgb", html)
 
+    def test_umap_cylinder_compares_graph_and_layout(self):
+        figure = next(item for item in self.figures if item["number"] == "11.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("797 observations", "437 grid points", "n_neighbors", "min_dist",
+                      "0.768", "0.771", "0.812"):
+            self.assertIn(value, html)
+        self.assertIn("figure_11_2.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
