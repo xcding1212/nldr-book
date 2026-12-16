@@ -320,6 +320,15 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_13_1.py --recompute --rgb", html)
 
+    def test_tangent_cylinder_compares_four_neighborhood_sizes(self):
+        figure = next(item for item in self.figures if item["number"] == "13.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("797 observations", "k = 8, 12, 20, and 32", "0.920", "0.658",
+                      "0.650", "0.516", "0.195", "0.546", "0.197",
+                      "Recompute all eight embeddings"):
+            self.assertIn(value, html)
+        self.assertIn("figure_13_2.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

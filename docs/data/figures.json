@@ -798,6 +798,30 @@
       "recompute_heading": "Compare the two sampling designs",
       "recompute_note": "Regenerate both Swiss rolls and fit LTSA and Hessian LLE with tangent and output dimensions fixed at two. The notebook also shows the normalized reference grids beside the fitted maps.",
       "recompute_command_label": "Recompute all four embeddings"
+    },
+    {
+      "number": "13.2",
+      "slug": "figure-13-2",
+      "chapter": 13,
+      "chapter_title": "Local Tangent Space Alignment and Hessian LLE",
+      "title": "Neighborhood size on the clustered cylinder",
+      "summary": "LTSA and Hessian LLE give similar maps at 12 neighbors. How does their ability to preserve local neighborhoods change as the patches grow?",
+      "tags": ["LTSA", "local tangent space alignment", "Hessian LLE", "Hessian eigenmaps", "clustered cylinder", "neighborhood size", "sensitivity", "uneven density", "intrinsic neighbors", "R10"],
+      "stem": "figure_13_2",
+      "image": "assets/figure-13-2.png",
+      "width": 1484,
+      "height": 1315,
+      "alt": "The reference grid is rectangular. At 12 neighbors both methods bend the grid around three colored groups. Below, two retention curves nearly coincide at 8 and 12 neighbors, then diverge at 20 and 32, with lower retention for Hessian LLE.",
+      "caption": "The top row compares a normalized reference with LTSA and Hessian LLE at k = 12. Each patch contains its center and k other observations. Both fits preserve the three visible groups but distort the gray grid. The lower plot shows the fraction of intrinsic neighbors retained at each of the four tested values of k.",
+      "facts": ["797 observations", "Four neighborhood sizes", "Eight embeddings"],
+      "notes": ["The fitting neighborhood size k varies, but the evaluation always uses ten neighbors. R10 is the mean fraction of those ten neighbors in the raw unrolled coordinates that remain neighbors in the fitted map. The normalized reference is used only for display.", "At k = 8 both scores round to 0.920. At k = 12, LTSA retains 0.658 and Hessian LLE 0.650. The gap widens at k = 20 (0.516 versus 0.195) and k = 32 (0.546 versus 0.197). These comparisons describe this sample, not a general ranking.", "The notebook shows all eight fits. Two Hessian LLE points at k = 20 and four at k = 32 fall outside the common plotting window. Separate full-range views show these points, and all observations enter every score."],
+      "data_note": "The same 437 grid points and three groups of 120 observations appear in Figure 12.4. The download includes observed and unrolled coordinates, display labels, all eight raw fits, the normalized reference, display rotations, eigenvalues, and retention scores.",
+      "data_links": [],
+      "resource_links": [{"label": "Cylinder simulation, local patches, and neighbor retention", "path": "examples/figure-13-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Vary the neighborhood size",
+      "recompute_note": "Regenerate the cylinder and fit both methods at k = 8, 12, 20, and 32. Tangent and output dimensions stay fixed at two. Use the supplied coordinates for the reviewed view.",
+      "recompute_command_label": "Recompute all eight embeddings"
     }
   ]
 }

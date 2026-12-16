@@ -1,0 +1,55 @@
+Figure 13.2: Neighborhood size on the clustered cylinder
+
+This is the 797-point sample used in Figures 7.4, 8.3, 9.2, 10.2, 11.2, 12.2, and 12.4.
+In the unrolled coordinates Z = (u, h), a regular grid of 23 by 19 points
+covers [0, 3.5 pi] x [-4.5, 4.5]. Each group adds 120 independent
+Gaussian draws with coordinate standard deviations 0.50 and 0.45,
+restricted to the interior of this rectangle. The three centers are
+(1.3, -2), (5.5, 2), and (9.7, -2). The NumPy seed is 20261020.
+
+The observed coordinates X = (2 cos(u/2), h, 2 sin(u/2)) lie on an
+open cylindrical strip. All 437 gray grid points and 360 colored
+points enter each fit. Neither the labels nor the unrolled coordinates
+enter the fit.
+
+Each patch contains its center and k nearest other observations in X
+for k = 8, 12, 20, 32. LTSA and Hessian LLE use the same patches at
+each k. The book displays both fits at k = 12, not a value selected by
+the diagnostic. The other three settings are shown in the supplement.
+Exact distance ties are resolved by observation index. Local tangent
+and output dimensions are both two. LTSA penalizes the entire residual
+from the patchwise affine fit; the Hessian LLE implementation uses the
+orthonormalized quadratic contrasts in that residual space. The program
+checks patch connectivity and local ranks before solving each centered
+eigenproblem. Embeddings have zero mean and identity sample second
+moment with divisor n. The only excluded mode is the known constant.
+
+R10 is the mean fraction of 10 nearest other neighbors in raw Z
+retained in the fitted coordinates. It does not use the whitened
+reference. Display alignment uses only orthogonal rotations or
+reflections against that reference; no fitted scaling or shearing.
+The main figure compares all three planar displays on a common scale.
+The lower plot uses the actual k values on a linear axis. Its lines
+connect the computed scores; there are no fits between those settings.
+
+In the supplement the common viewing window excludes two observations
+at k = 20 and four at k = 32 in the Hessian LLE plots. Full-range
+panels show all points for these two fits. No observations were removed
+from fitting or from any calculation of neighbor retention.
+
+data/cylindrical_strip_tangent.npz contains the following arrays.
+For the method axis, the order is LTSA, Hessian LLE.
+
+  points       797 by 3 observed coordinates
+  intrinsic    797 by 2 raw unrolled coordinates
+  labels       0 for grid points, 1 through 3 for the dense groups
+  reference    797 by 2 whitened coordinates for display only
+  k            four fitting neighborhood sizes in increasing order
+  embeddings   4 by 2 by 797 by 2 raw fitted coordinates
+  rotations    4 by 2 by 2 by 2 orthogonal display transformations
+  eigenvalues  4 by 2 by 796 spectra on the centered subspace
+  r10          4 by 2 intrinsic ten-neighbor retention scores
+
+data/cylindrical_strip_tangent.json summarizes the settings and scores.
+Methods: Zhang and Zha (2004), LTSA; Donoho and Grimes (2003),
+Hessian eigenmaps. See Chapter 13 for the patch penalties used here.

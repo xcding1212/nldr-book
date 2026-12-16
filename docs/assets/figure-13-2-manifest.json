@@ -1,0 +1,46 @@
+{
+  "figure": "13.2",
+  "n": 797,
+  "main_k": 12,
+  "k": [
+    8,
+    12,
+    20,
+    32
+  ],
+  "tangent_dimension": 2,
+  "output_dimension": 2,
+  "methods": [
+    "ltsa",
+    "hessian"
+  ],
+  "r10": [
+    [
+      0.9198243412797994,
+      0.9199498117942285
+    ],
+    [
+      0.6580928481806776,
+      0.6500627352572145
+    ],
+    [
+      0.5159347553324969,
+      0.19498117942283563
+    ],
+    [
+      0.5457967377666249,
+      0.19673776662484319
+    ]
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-13-2.png": "14d91729c1acf62962903469228eb7f38ed81f9f11afe35110c608ade8bf0b64",
+    "examples/figure-13-2/figure_13_2.py": "73d5a459f2e59151c1ac6c3076dc8d0ae4b71b96a0f107d13b37c31fa5d79ebb",
+    "examples/figure-13-2/figure_13_2.ipynb": "92db2ec0620ed73400bfa007a104f18dfb57205bb83ec84f3903b8e7bfd40371",
+    "examples/figure-13-2/requirements.txt": "64738125faba53b6b29cd155328a8b8fff8485389122d62a83de0e75250c1509",
+    "examples/figure-13-2/README.txt": "f6c3dc63dc933f0a25b8c508c4b2c8c421ce375aba7a55987de39db673f7aae9",
+    "examples/figure-13-2/DATA_SOURCE.txt": "5f21aff221e7c4d559fc4709d3e0c66c69cfbbbeb776cb86eafb04515e7b8c8a",
+    "examples/figure-13-2/data/cylindrical_strip_tangent.npz": "8dfe65849bef11697a5cf5e9bd83e4893a826a7a28f48b73b9740f3e03d5a3a6",
+    "examples/figure-13-2/data/cylindrical_strip_tangent.json": "99c41f682a6b0e4851fcd65754ccb42e0c97fb2b7bc2492ac0f7c5882ff28b2a"
+  }
+}
