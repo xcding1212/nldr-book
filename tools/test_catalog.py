@@ -341,6 +341,17 @@ class CatalogTests(unittest.TestCase):
             self.assertIn("Recompute all five embeddings", html)
             self.assertIn("0.542" if n == 1 else "0.134", html)
 
+    def test_bunny_pair_distinguishes_the_mesh_reference(self):
+        pair = [item for item in self.figures if item["number"] in ("14.3", "14.4")]
+        self.assertEqual(len(pair), 2)
+        for n, figure in enumerate(pair, start=3):
+            html = render_figure(figure, '<header></header>', '<footer></footer>')
+            for text in ("2,000 vertices", "Stanford University Computer Graphics Laboratory",
+                         "https://graphics.stanford.edu/data/3Dscanrep/", "mesh edges",
+                         f"downloads/figure-14-{n}.zip", f"figure_14_{n}.py --recompute --rgb"):
+                self.assertIn(text, html)
+            self.assertIn("0.879" if n == 3 else "79.5%", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

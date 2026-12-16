@@ -1,0 +1,44 @@
+{
+  "figure": "14.3",
+  "n": 2000,
+  "central_scale": 24,
+  "sample_seed": 20261022,
+  "fit_seed": 0,
+  "source": "Stanford University Computer Graphics Laboratory",
+  "repository": "https://graphics.stanford.edu/data/3Dscanrep/",
+  "mesh": "bunny/reconstruction/bun_zipper.ply",
+  "source_archive_sha256": "a5720bd96d158df403d153381b8411a727a1d73cff2f33dc9b212d6f75455b84",
+  "reference": "Shortest paths along the full mesh edges, weighted by Euclidean length.",
+  "scores": {
+    "PCA": {
+      "T10": 0.8958432098765432,
+      "C10": 0.9972983875031494,
+      "Q10": 0.49205,
+      "rho_D": 0.8758757015224732
+    },
+    "Classical MDS": {
+      "T10": 0.8958432098765432,
+      "C10": 0.9972983875031494,
+      "Q10": 0.49205,
+      "rho_D": 0.8758757015224732
+    },
+    "Isomap": {
+      "T10": 0.8937458301839254,
+      "C10": 0.9970877802973042,
+      "Q10": 0.4869,
+      "rho_D": 0.8793426146374198
+    },
+    "LLE": {
+      "T10": 0.9027469639707735,
+      "C10": 0.9940127991937516,
+      "Q10": 0.42085,
+      "rho_D": 0.772818735389954
+    },
+    "Laplacian eigenmaps": {
+      "T10": 0.905584908037289,
+      "C10": 0.9896385235575712,
+      "Q10": 0.38045,
+      "rho_D": 0.5885852710486641
+    }
+  }
+}

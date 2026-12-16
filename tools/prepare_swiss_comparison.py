@@ -1,4 +1,4 @@
-"""Package the reviewed chapter 14 Swiss-roll pair, without the book PDFs."""
+"""Package the reviewed chapter 14 Swiss-roll or Bunny pair, without book PDFs."""
 
 import argparse
 from base64 import b64decode
@@ -17,7 +17,8 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 def prepare(source, preview, number):
     slug = f"figure-14-{number}"
     stem = f"figure_14_{number}"
-    base = f"data/swiss_comparison_{number}"
+    dataset, count = ("swiss", 600) if number in (1, 2) else ("bunny", 2000)
+    base = f"data/{dataset}_comparison_{number}"
     files = (f"{stem}.py", f"{stem}.ipynb", "requirements.txt", "README.txt",
              "DATA_SOURCE.txt", f"{base}.npz", f"{base}.json")
     destination = DOCS / "examples" / slug
@@ -46,7 +47,7 @@ def prepare(source, preview, number):
         for name in files:
             archive.write(destination / name, name)
     manifest = json.loads((destination / f"{base}.json").read_text(encoding="utf-8"))
-    if manifest["figure"] != f"14.{number}" or manifest["n"] != 600:
+    if manifest["figure"] != f"14.{number}" or manifest["n"] != count:
         raise ValueError("Unexpected figure or sample.")
     manifest["external_download_required"] = False
     manifest["files"] = {
@@ -61,7 +62,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--numerical-dir", type=Path, required=True)
     parser.add_argument("--figure-dir", type=Path, required=True)
+    parser.add_argument("--dataset", choices=("swiss", "bunny"), default="swiss")
     args = parser.parse_args()
-    for n in (1, 2):
+    numbers = (1, 2) if args.dataset == "swiss" else (3, 4)
+    for panel, n in enumerate(numbers, start=1):
         prepare(args.numerical_dir / f"figure 14.{n}",
-                args.figure_dir / f"comparison_swiss_embeddings_{n}.png", n)
+                args.figure_dir / f"comparison_{args.dataset}_embeddings_{panel}.png", n)
