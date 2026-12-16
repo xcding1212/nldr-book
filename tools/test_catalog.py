@@ -286,6 +286,14 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_12_1.py --recompute --rgb", html)
 
+    def test_diffusion_cylinder_compares_both_diagnostics(self):
+        figure = next(item for item in self.figures if item["number"] == "12.2")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("797 observations", "437 grid points", "0.772", "0.440",
+                      "0.026", "0.329", "0.028"):
+            self.assertIn(value, html)
+        self.assertIn("figure_12_2.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

@@ -1,0 +1,53 @@
+Figure 12.2: Diffusion maps on the clustered cylindrical strip
+
+This is the 797-point sample used in Figures 7.4, 8.3, 9.2, 10.2, and 11.2.
+In the unrolled coordinates Z = (u, h), a regular grid of 23 by 19 points
+covers [0, 3.5 pi] x [-4.5, 4.5]. Each group adds 120 independent
+Gaussian draws with coordinate standard deviations 0.50 and 0.45,
+restricted to the interior of this rectangle. The three centers are
+(1.3, -2), (5.5, 2), and (9.7, -2). The NumPy seed is 20261020.
+
+The observed coordinates X = (2 cos(u/2), h, 2 sin(u/2)) lie on an
+open cylindrical strip. All 437 gray grid points and 360 colored
+points enter each fit. Neither the labels nor the unrolled coordinates
+enter the fit. The outline and shading are for display only.
+
+Settings in display order (alpha, diffusion time):
+  (1, 1)     baseline
+  (1, 20)    longer time with the baseline operator
+  (0, 1)     changed density normalization of the same raw kernel
+
+The full Gaussian kernel includes self-affinities. The bandwidth is the
+median distance to the seventh other point divided by sqrt(2). The two
+leading nonconstant eigenfunctions are orthonormal under the stationary
+distribution. Each coordinate is weighted by its eigenvalue raised to
+the diffusion time. There is no post-fit centering, rescaling, whitening
+or alignment. The common axis limits make contraction visible.
+
+R10(Z) is the mean fraction of each observation's ten nearest neighbors
+in the unrolled coordinates that are retained by the embedding. R10(X)
+uses the observed coordinates instead. Exclude self and break exact ties
+by sample index. All 797 observations enter each calculation. The three
+dense groups are compressed toward the corners at alpha = 0. This does
+not imply that the graph is disconnected.
+
+F(t,2) is the fraction of the stationary-pair mean squared diffusion
+distance at time t retained by the first two nonconstant modes. Sum the
+first two eigenvalues raised to power 2t and divide by the sum over all
+nonconstant modes. This is not a measure of intrinsic surface recovery.
+
+data/cylindrical_strip_diffusion.npz contains:
+  points            797 by 3 observed coordinates X
+  intrinsic         797 by 2 unrolled coordinates Z
+  labels            0 for grid points, 1 through 3 for the dense groups
+  bandwidth         common Gaussian bandwidth
+  alpha, times      density normalization and diffusion time per panel
+  eigenvalues       3 by 796 nonconstant eigenvalues in panel order
+  stationary        3 by 797 stationary probabilities
+  embeddings        3 by 797 by 2 diffusion coordinates
+  r10_z, r10_x      intrinsic and observed ten-neighbor retention
+  f_t2              retained diffusion fractions
+
+data/cylindrical_strip_diffusion.json summarizes the settings and results.
+Method: Coifman and Lafon (2006), Diffusion maps, Applied and
+Computational Harmonic Analysis 21, 5-30.

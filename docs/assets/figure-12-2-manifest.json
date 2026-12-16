@@ -1,0 +1,85 @@
+{
+  "bandwidth": 0.35355339059327373,
+  "alpha": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "times": [
+    1,
+    20,
+    1
+  ],
+  "r10_z": [
+    0.7717691342534505,
+    0.7720200752823086,
+    0.440276035131744
+  ],
+  "r10_x": [
+    0.7717691342534503,
+    0.7720200752823088,
+    0.44052697616060227
+  ],
+  "f_t2": [
+    0.025624313485722014,
+    0.3285547765499859,
+    0.028279430354173598
+  ],
+  "figure": "12.2",
+  "n": 797,
+  "dimension": 2,
+  "kernel": "full Gaussian",
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "bandwidth": [],
+    "alpha": [
+      3
+    ],
+    "times": [
+      3
+    ],
+    "eigenvalues": [
+      3,
+      796
+    ],
+    "embeddings": [
+      3,
+      797,
+      2
+    ],
+    "stationary": [
+      3,
+      797
+    ],
+    "r10_z": [
+      3
+    ],
+    "r10_x": [
+      3
+    ],
+    "f_t2": [
+      3
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-12-2.png": "a6f0e760cda62795566a2f027e3b24615e947277310fc6441d743837ba7771e9",
+    "examples/figure-12-2/figure_12_2.py": "1fc23752a0683509a6859c74515a7e97a0b885ea56128ad9283d2f767b33642b",
+    "examples/figure-12-2/figure_12_2.ipynb": "c0a4b4f41ec04f462053cf6b0195db49017cd95ea393e022a88893f9cecf36e0",
+    "examples/figure-12-2/requirements.txt": "64738125faba53b6b29cd155328a8b8fff8485389122d62a83de0e75250c1509",
+    "examples/figure-12-2/README.txt": "639a6746a6e882b5146a50c580630b61d0af67e5c5bb9246f821300077995d11",
+    "examples/figure-12-2/DATA_SOURCE.txt": "691aa4c26225fa8575184440837868009a97f27bf4eb1a4046e361d90ea68497",
+    "examples/figure-12-2/data/cylindrical_strip_diffusion.npz": "848f653e661cdea6ba5b8c7c206036fd0408ca4cfde50b0f4fbb0d33b568e77c",
+    "examples/figure-12-2/data/cylindrical_strip_diffusion.json": "7a6a017351bea79c4683f427da1786712e99b86cfdf26a96ce925495d7c82880"
+  }
+}

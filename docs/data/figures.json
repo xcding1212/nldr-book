@@ -702,6 +702,30 @@
       "recompute_heading": "Compare diffusion time and normalization",
       "recompute_note": "Regenerate the Swiss roll, build the two diffusion operators, and compute all three embeddings. Nearly tied distances can affect neighbor rankings across systems. Use the saved arrays to reproduce the displayed view exactly.",
       "recompute_command_label": "Recompute all three maps"
+    },
+    {
+      "number": "12.2",
+      "slug": "figure-12-2",
+      "chapter": 12,
+      "chapter_title": "Diffusion Maps",
+      "title": "Diffusion maps on the clustered cylindrical strip",
+      "summary": "Compare how diffusion time and density normalization change the shape of the embedding and the neighborhoods it preserves.",
+      "tags": ["diffusion maps", "clustered cylinder", "grid points", "diffusion time", "density normalization", "Gaussian kernel", "intrinsic neighbors", "neighborhood retention", "R10", "retained diffusion fraction"],
+      "stem": "figure_12_2",
+      "image": "assets/figure-12-2.png",
+      "width": 1484,
+      "height": 1777,
+      "alt": "An open cylindrical strip with three colored groups and a gray grid. At alpha one the grid fills a broad region at both times. At alpha zero the groups lie near the corners of a triangle.",
+      "caption": "All 797 observations enter each diffusion map. Gray points form a grid on the strip. Colors identify the three simulated groups, but the group labels are not used in fitting. The same axis limits and equal units show the change in scale without rescaling the fitted coordinates.",
+      "facts": ["797 observations", "Two diffusion coordinates", "Three settings"],
+      "notes": ["The baseline uses α = 1 and t = 1. The embedding retains 0.772 of the ten nearest neighbors on the unrolled strip, averaged over all points. The first two nonconstant modes capture 0.026 of the stationary-weighted mean squared diffusion distance at that time.", "Increasing t to 20 keeps the operator fixed. The retained diffusion fraction rises to 0.329 for the longer-time distance, while intrinsic-neighbor retention still rounds to 0.772.", "Setting α = 0 at t = 1 changes how the same Gaussian kernel is normalized. The groups compress toward three corners, but the graph remains connected. Intrinsic-neighbor retention falls to 0.440 and the retained diffusion fraction is 0.028."],
+      "data_note": "As in Figures 7.4, 8.3, 9.2, 10.2, and 11.2, the sample contains 437 grid points and three groups of 120 observations. The download includes observed and unrolled coordinates, group labels, all three maps, stationary probabilities, nonconstant eigenvalues, and diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Cylinder simulation, Gaussian bandwidth, and diagnostics", "path": "examples/figure-12-2/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare diffusion time and normalization",
+      "recompute_note": "Regenerate the cylindrical strip, build the two diffusion operators, and recompute all three maps. Use the archived coordinates to reproduce the displayed view exactly.",
+      "recompute_command_label": "Recompute all three maps"
     }
   ]
 }
