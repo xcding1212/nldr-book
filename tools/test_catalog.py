@@ -294,6 +294,14 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_12_2.py --recompute --rgb", html)
 
+    def test_diffusion_swiss_compares_support_and_fixed_graph_profiles(self):
+        figure = next(item for item in self.figures if item["number"] == "12.3")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("378 observations", "71,253", "1,224", "0.379", "0.407",
+                      "0.074", "0.035", "Recompute all five maps"):
+            self.assertIn(value, html)
+        self.assertIn("figure_12_3.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

@@ -1,0 +1,102 @@
+{
+  "bandwidth": 2.9390969105653797,
+  "edge_counts": [
+    71253,
+    1224,
+    1224,
+    1224,
+    1224
+  ],
+  "r10_z": [
+    0.37910052910052905,
+    0.40714285714285714,
+    0.40582010582010575,
+    0.4066137566137566,
+    0.4071428571428571
+  ],
+  "r10_x": [
+    0.3817460317460317,
+    0.405026455026455,
+    0.4039682539682539,
+    0.405026455026455,
+    0.405026455026455
+  ],
+  "f_t2": [
+    0.07447170952523186,
+    0.03451390009940191,
+    0.034252342640197074,
+    0.03549121099849477,
+    0.03722801307456715
+  ],
+  "figure": "12.3",
+  "n": 378,
+  "dimension": 2,
+  "alpha": 1.0,
+  "time": 1,
+  "neighbors": 6,
+  "profiles": [
+    "full",
+    "gaussian",
+    "exponential",
+    "local",
+    "compact"
+  ],
+  "displayed": [
+    "full",
+    "gaussian"
+  ],
+  "array_shapes": {
+    "points": [
+      378,
+      3
+    ],
+    "intrinsic": [
+      378,
+      2
+    ],
+    "t": [
+      378
+    ],
+    "bandwidth": [],
+    "edge_counts": [
+      5
+    ],
+    "edges": [
+      1224,
+      2
+    ],
+    "eigenvalues": [
+      5,
+      377
+    ],
+    "embeddings": [
+      5,
+      378,
+      2
+    ],
+    "stationary": [
+      5,
+      378
+    ],
+    "r10_z": [
+      5
+    ],
+    "r10_x": [
+      5
+    ],
+    "f_t2": [
+      5
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-12-3.png": "a179252a9eababcffd14681692b24c4350a8f5f99ddca56d25dcb1bd9e756b8e",
+    "examples/figure-12-3/figure_12_3.py": "19356fbd49f43bef64cc4ca65c7ff1e9de24fb129689c46ccfd0da64bdf576e9",
+    "examples/figure-12-3/figure_12_3.ipynb": "6e73dcf4392985c7996d2b256edee0c1da13f3309332b31c6a4ec4134bd784ac",
+    "examples/figure-12-3/requirements.txt": "64738125faba53b6b29cd155328a8b8fff8485389122d62a83de0e75250c1509",
+    "examples/figure-12-3/README.txt": "a64bb4261aa434e33915cf500e1ca81e9e34580e57dc7d5670fc138bab46c059",
+    "examples/figure-12-3/DATA_SOURCE.txt": "f98ce88cf4358f973b6191486e6acbb5f807ea82bf561c71c1b177386c5eabca",
+    "examples/figure-12-3/data/swiss_roll_diffusion_support.npz": "1df2531b46cc8a3cd54c4f45f54520de1c32ca22b8912cc038d625ba95aad13d",
+    "examples/figure-12-3/data/swiss_roll_diffusion_support.json": "295e354a381f83baab21e4aea206b20f25d92e673339684e0173063da33d88fc"
+  }
+}

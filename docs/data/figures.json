@@ -726,6 +726,30 @@
       "recompute_heading": "Compare diffusion time and normalization",
       "recompute_note": "Regenerate the cylindrical strip, build the two diffusion operators, and recompute all three maps. Use the archived coordinates to reproduce the displayed view exactly.",
       "recompute_command_label": "Recompute all three maps"
+    },
+    {
+      "number": "12.3",
+      "slug": "figure-12-3",
+      "chapter": 12,
+      "chapter_title": "Diffusion Maps",
+      "title": "Full and graph-restricted Gaussian diffusion maps",
+      "summary": "On the same Swiss roll, a loop becomes a U-shaped curve when the Gaussian weights are restricted to a 6-nearest-neighbor graph.",
+      "tags": ["diffusion maps", "Swiss roll", "Gaussian kernel", "graph support", "6-NN", "kernel profiles", "intrinsic neighbors", "neighborhood retention", "R10", "retained diffusion fraction"],
+      "stem": "figure_12_3",
+      "image": "assets/figure-12-3.png",
+      "width": 1484,
+      "height": 844,
+      "alt": "Colored points trace a nearly closed loop under the full Gaussian on the left and a U-shaped curve on the 6-NN graph on the right. Both panels use equal units and identical limits.",
+      "caption": "The full Gaussian assigns positive weight to all 71,253 distinct pairs. The graph keeps 1,224 pairs: a pair remains if either point selects the other among its six nearest neighbors. Colors track position along the roll. The nine heights at each position overlap in the left panel and nearly overlap in the right.",
+      "facts": ["378 observations", "Two diffusion coordinates", "One Gaussian bandwidth"],
+      "notes": ["Both fits use the same Gaussian bandwidth (σ = 2.9391), unit self-affinities, α = 1, and t = 1. The graph stays connected after removing edges. No fitted coordinates are rescaled.", "The mean fraction of ten intrinsic neighbors retained, R10(Z), rises from 0.379 to 0.407. The fraction of mean squared diffusion distance retained by two coordinates falls from 0.074 to 0.035. Each fraction refers to its own diffusion operator and stationary distribution.", "The notebook also compares global Gaussian, exponential, local Gaussian, and compactly supported weights on the same 1,224 edges. All four maps are U-shaped on this sample. Neither choice of graph recovers the unrolled rectangular strip."],
+      "data_note": "The 42 positions and nine heights match Figure 12.1. The download includes observed and intrinsic coordinates, graph edges, all five maps, stationary probabilities, nonconstant eigenvalues, and diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Swiss-roll simulation, graph construction, and kernel profiles", "path": "examples/figure-12-3/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare graph support and kernel weights",
+      "recompute_note": "Generate the Swiss roll and fit the full Gaussian and the four graph-restricted profiles. Nearly tied distances can affect neighbor rankings across systems. Use the supplied coordinates for the reviewed view.",
+      "recompute_command_label": "Recompute all five maps"
     }
   ]
 }

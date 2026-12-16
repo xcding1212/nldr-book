@@ -1,0 +1,64 @@
+Figure 12.3: Full and graph-restricted Gaussian diffusion maps
+
+The sample is the same as in Figures 7.3, 8.2, 9.1, 10.1, 11.1, and 12.1.
+There are 42 approximately equally spaced arc-length positions between
+t = 1.6 pi and 5.8 pi, each at nine heights from -7.2 to 7.2. The
+observed coordinates are X = (t cos(t), h, t sin(t)). The intrinsic
+coordinates are Z = (s(t), h), s(t) = (t sqrt(1+t^2) + asinh(t))/2.
+Colors track the roll parameter and do not enter the analysis.
+
+The figure compares the first two fits in the following list. The
+supplement compares the last four. All include unit self-affinities,
+alpha = 1, diffusion time = 1, and two nonconstant coordinates.
+
+  full:        exp(-d^2/(2 sigma^2)) for every pair
+  gaussian:    the same weights on the undirected 6-NN graph
+  exponential: exp(-d/(sqrt(2) sigma)) on that graph
+  local:       exp(-d^2/(rho_i rho_j)) on that graph
+  compact:     max(1 - (d/R)^2, 0) on that graph
+
+Here d is the observed Euclidean distance, rho_i is the distance
+to the seventh other observation, sigma = median(rho_i)/sqrt(2),
+and R is 1.1 times the longest selected edge. Each point selects
+six other points, breaking exact ties by index. Keep an edge if
+either endpoint selects the other. Of the 71,253 unordered pairs
+of distinct points, 1,224 are retained by all four graph profiles.
+The graph is connected. The two displayed fits differ only in
+which pairs are retained before normalization.
+
+The eigenfunctions are orthonormal under each stationary distribution.
+The maps use the two largest nonconstant eigenvalues in absolute
+value, with each eigenfunction weighted by its signed eigenvalue.
+No scaling or alignment is applied in the main figure. Only the
+supplement reflects coordinate signs for comparison with its first
+panel. The stored coordinates are the unreflected fits.
+
+R10(Z) is the mean fraction of each observation's ten nearest neighbors
+in the unrolled coordinates that are retained by the embedding. R10(X)
+uses the observed coordinates instead. Exclude self and break exact ties
+by sample index. All 378 observations enter each calculation. The nine
+heights at a given roll position coincide to numerical precision in the
+full Gaussian map. In the four graph-restricted maps they remain close
+but need not coincide. Nearly tied rankings may vary across systems.
+
+F(t,2) is the fraction of the stationary-pair mean squared diffusion
+distance at time t retained by the first two nonconstant modes. Sum the
+first two eigenvalues raised to power 2t and divide by the sum over all
+nonconstant modes. This is not a measure of intrinsic surface recovery.
+
+data/swiss_roll_diffusion_support.npz contains:
+  points            378 by 3 observed coordinates X
+  intrinsic         378 by 2 unrolled coordinates Z
+  t                 roll parameter used for color, not diffusion time
+  bandwidth         common Gaussian bandwidth
+  edge_counts       off-diagonal undirected pair counts per fit
+  edges             1,224 by 2 zero-based graph edge indices
+  eigenvalues       5 by 377 nonconstant eigenvalues in list order
+  stationary        5 by 378 stationary probabilities
+  embeddings        5 by 378 by 2 diffusion coordinates
+  r10_z, r10_x      intrinsic and observed ten-neighbor retention
+  f_t2              retained diffusion fractions
+
+data/swiss_roll_diffusion_support.json summarizes the settings and results.
+Method: Coifman and Lafon (2006), Diffusion maps, Applied and
+Computational Harmonic Analysis 21, 5-30.
