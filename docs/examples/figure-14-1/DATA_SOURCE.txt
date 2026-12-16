@@ -1,0 +1,23 @@
+Figure 14.1: Swiss roll: PCA through Laplacian eigenmaps
+
+The same 600 independent uniform pairs (seed 20261022) determine arc
+length and height on a Swiss roll. Arc length is inverted using 20,000
+grid points on [1.5*pi,3.5*pi]. Height h is uniform on [-15,15].
+The observed input x is (t*cos(t),h,t*sin(t)) transformed by a fixed
+orthogonal matrix. Only x enters fitting. The reference truth consists
+of arc length from the start of the strip and h. Colors encode t.
+
+The NPZ contains x, truth, t and five raw 600-by-2 coordinate arrays:
+PCA, CMDS (classical MDS), Isomap, LLE, LE (Laplacian eigenmaps).
+PCA uses full SVD; classical MDS uses Euclidean distances. Isomap uses
+weighted shortest paths in a union graph of 24 other neighbors. LLE
+uses 24 directed neighbors and a trace-relative ridge of 0.001.
+Laplacian eigenmaps uses Gaussian weights on the union graph with
+sigma equal to the median 24th-neighbor distance divided by sqrt(2).
+
+The JSON reports trustworthiness (T10), continuity (C10), average
+neighbor overlap (Q10) and Spearman correlation of pairwise distances
+(rho_D) relative to truth. Neighbor ranks exclude self and break ties
+by observation index. All scores use all 600 points. Plot limits differ
+between panels, with equal units within each panel. No reference
+alignment or post-fit rescaling is used. No external data are needed.

@@ -1,0 +1,67 @@
+"""Package the reviewed chapter 14 Swiss-roll pair, without the book PDFs."""
+
+import argparse
+from base64 import b64decode
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+import zipfile
+
+import nbformat
+
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+
+
+def prepare(source, preview, number):
+    slug = f"figure-14-{number}"
+    stem = f"figure_14_{number}"
+    base = f"data/swiss_comparison_{number}"
+    files = (f"{stem}.py", f"{stem}.ipynb", "requirements.txt", "README.txt",
+             "DATA_SOURCE.txt", f"{base}.npz", f"{base}.json")
+    destination = DOCS / "examples" / slug
+    notebook = nbformat.read(source / f"{stem}.ipynb", as_version=4)
+    nbformat.validate(notebook)
+    images = [output.data["image/png"] for cell in notebook.cells if cell.cell_type == "code"
+              for output in cell.outputs if output.output_type == "display_data"
+              and "image/png" in output.data]
+    if len(images) != 1 or b64decode(images[0]) != preview.read_bytes():
+        raise ValueError("Run the matching notebook before packaging the approved image.")
+
+    for name in files:
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name.endswith(".npz"):
+            shutil.copyfile(source / name, target)
+        else:
+            text = (source / name).read_text(encoding="utf-8")
+            if "C:\\" in text or "/Users/" in text:
+                raise ValueError(f"Unexpected local path in {name}.")
+            target.write_text(text, encoding="utf-8", newline="\n")
+
+    image = DOCS / "assets" / f"{slug}.png"
+    shutil.copyfile(preview, image)
+    with zipfile.ZipFile(DOCS / "downloads" / f"{slug}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in files:
+            archive.write(destination / name, name)
+    manifest = json.loads((destination / f"{base}.json").read_text(encoding="utf-8"))
+    if manifest["figure"] != f"14.{number}" or manifest["n"] != 600:
+        raise ValueError("Unexpected figure or sample.")
+    manifest["external_download_required"] = False
+    manifest["files"] = {
+        path.relative_to(DOCS).as_posix(): sha256(path.read_bytes()).hexdigest()
+        for path in [image, *(destination / name for name in files)]
+    }
+    (DOCS / "assets" / f"{slug}-manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--numerical-dir", type=Path, required=True)
+    parser.add_argument("--figure-dir", type=Path, required=True)
+    args = parser.parse_args()
+    for n in (1, 2):
+        prepare(args.numerical_dir / f"figure 14.{n}",
+                args.figure_dir / f"comparison_swiss_embeddings_{n}.png", n)

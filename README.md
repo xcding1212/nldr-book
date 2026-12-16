@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, and 13.1-13.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.2.
 
 ## Website
 
@@ -386,6 +386,18 @@ Hessian LLE at four neighborhood sizes. The supplement includes all
 eight maps and full-range views of both zoomed panels.
 Package the executed example with
 `python tools/prepare_figure_13_2.py --figure-dir PATH --preview IMAGE`,
+then rebuild and check the catalog.
+
+## Reproduce Figures 14.1 and 14.2
+
+From `docs/examples/figure-14-1/` or `docs/examples/figure-14-2/`,
+install the requirements and run `python figure_14_1.py --rgb` or
+`python figure_14_2.py --rgb`, respectively. Each package includes
+the same 600 observations and five fitted maps. Use `--recompute`
+to regenerate the sample and refit the methods. Each executed notebook
+compares the saved and recomputed neighborhood scores.
+Package both with
+`python tools/prepare_swiss_comparison.py --numerical-dir PATH --figure-dir PATH`,
 then rebuild and check the catalog.
 
 ## Updates

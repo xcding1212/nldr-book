@@ -136,6 +136,10 @@ def check():
                                     "data/swiss_roll_tangent.npz", "data/swiss_roll_tangent.json"}),
         "figure-13-2": ("figure_13_2", {"figure_13_2.py", "figure_13_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                     "data/cylindrical_strip_tangent.npz", "data/cylindrical_strip_tangent.json"}),
+        "figure-14-1": ("figure_14_1", {"figure_14_1.py", "figure_14_1.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/swiss_comparison_1.npz", "data/swiss_comparison_1.json"}),
+        "figure-14-2": ("figure_14_2", {"figure_14_2.py", "figure_14_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/swiss_comparison_2.npz", "data/swiss_comparison_2.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

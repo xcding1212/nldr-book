@@ -1,0 +1,26 @@
+Figure 14.2: Swiss roll: t-SNE through Hessian LLE
+
+The same 600 independent uniform pairs (seed 20261022) determine arc
+length and height on a Swiss roll. Arc length is inverted using 20,000
+grid points on [1.5*pi,3.5*pi]. Height h is uniform on [-15,15].
+The observed input x is (t*cos(t),h,t*sin(t)) transformed by a fixed
+orthogonal matrix. Only x enters fitting. The reference truth consists
+of arc length from the start of the strip and h. Colors encode t.
+
+The NPZ contains x, truth, t and five raw 600-by-2 coordinate arrays:
+t-SNE, UMAP, DM (diffusion maps), LTSA, HLLE (Hessian LLE).
+Barnes-Hut t-SNE uses perplexity 24, random initialization, automatic
+learning rate, early exaggeration 12, angle 0.5 and up to 1000 steps.
+UMAP uses 25 slots including self, PCA initialization, min_dist 0.1,
+spread 1 and 500 epochs. Both stochastic methods use seed zero.
+Diffusion maps uses a full Gaussian kernel with diagonal ones, sigma
+equal to the median 24th-neighbor distance divided by sqrt(2), alpha 1
+and time 1. LTSA and Hessian LLE use the same 25-point patches (center
+plus 24 neighbors) and tangent dimension two.
+
+The JSON reports trustworthiness (T10), continuity (C10), average
+neighbor overlap (Q10) and Spearman correlation of pairwise distances
+(rho_D) relative to truth. Neighbor ranks exclude self and break ties
+by observation index. All scores use all 600 points. Plot limits differ
+between panels, with equal units within each panel. No reference
+alignment or post-fit rescaling is used. No external data are needed.

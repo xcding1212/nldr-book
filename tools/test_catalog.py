@@ -329,6 +329,18 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_13_2.py --recompute --rgb", html)
 
+    def test_swiss_comparison_pages_share_the_sample(self):
+        pair = [item for item in self.figures if item["number"] in ("14.1", "14.2")]
+        self.assertEqual(len(pair), 2)
+        self.assertIn("Chapter 14: Comparative Study", render_catalog(pair))
+        for n, figure in enumerate(pair, start=1):
+            html = render_figure(figure, '<header></header>', '<footer></footer>')
+            self.assertIn(f"figure_14_{n}.py --recompute --rgb", html)
+            self.assertIn(f"downloads/figure-14-{n}.zip", html)
+            self.assertIn("600 observations", html)
+            self.assertIn("Recompute all five embeddings", html)
+            self.assertIn("0.542" if n == 1 else "0.134", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
