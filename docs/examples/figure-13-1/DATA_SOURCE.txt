@@ -1,0 +1,45 @@
+Figure 13.1: LTSA and Hessian LLE on two Swiss rolls
+
+The inputs are deterministic grids. For each design, X = (t cos(t), h,
+t sin(t)) and Z = (s(t), h), where s(t) = (t sqrt(1+t^2) + asinh(t))/2
+is arc length along the roll. Interpolation on 10,000 parameter values
+gives 42 equally spaced arc-length levels up to interpolation error.
+
+  Balanced:  t in [1.5 pi, 3.5 pi], 25 heights in [-15, 15], n = 1050.
+  Elongated: t in [1.6 pi, 5.8 pi], 9 heights in [-7.2, 7.2], n = 378.
+
+Colors represent t on a separate scale for each design. Neither the
+colors nor the unrolled coordinates enter the fits. Both domain and
+sampling resolution change, so neither effect is isolated here.
+
+Each patch contains its center and 12 other nearest neighbors in X.
+Exact distance ties are resolved by observation index. Local tangent
+and output dimensions are both two. LTSA penalizes the entire residual
+from the patchwise affine fit; the Hessian LLE implementation uses the
+orthonormalized quadratic contrasts in that residual space. The program
+checks patch connectivity and local ranks before solving each centered
+eigenproblem. Embeddings have zero mean and identity sample second
+moment with divisor n. The only excluded mode is the known constant.
+
+R10 is the mean fraction of 10 nearest other neighbors in raw Z
+retained in the fitted coordinates. It does not use the whitened
+reference. Display alignment uses only orthogonal rotations or
+reflections against that reference; no fitted scaling or shearing.
+All four embedding panels use identical limits and equal axis units.
+
+data/swiss_roll_tangent.npz contains arrays with the prefixes
+balanced_ and elongated_. The two methods are ordered LTSA, Hessian LLE.
+
+  points       n by 3 observed coordinates
+  intrinsic    n by 2 unrolled coordinates
+  t            n roll parameters used for color
+  patches      n by 13 zero-based indices, center first
+  reference    n by 2 whitened display reference
+  embeddings   2 by n by 2 raw fitted coordinates
+  rotations    2 by 2 by 2 orthogonal display transformations
+  eigenvalues  2 by (n-1) spectra after restricting to centered vectors
+  r10          two intrinsic ten-neighbor retention scores
+
+data/swiss_roll_tangent.json summarizes the settings and scores.
+Methods: Zhang and Zha (2004), LTSA; Donoho and Grimes (2003),
+Hessian eigenmaps. See Chapter 13 for the patch penalties used here.

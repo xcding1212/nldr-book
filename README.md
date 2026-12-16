@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, and 12.1-12.4.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, and 13.1.
 
 ## Website
 
@@ -365,6 +365,16 @@ From `docs/examples/figure-12-4/`, install the requirements and run
 compare four weight profiles on the same symmetric 8-NN graph.
 The book figure shows the global and local Gaussian maps. Package the
 example with `python tools/prepare_figure_12_4.py --figure-dir PATH --preview IMAGE`,
+then rebuild and check the catalog.
+
+## Reproduce Figure 13.1
+
+From `docs/examples/figure-13-1/`, install the requirements and run
+`python figure_13_1.py --rgb --output-dir outputs`. The notebook and
+`--recompute` option generate both Swiss rolls and fit LTSA and Hessian
+LLE. A supplement compares all four fits with normalized references.
+Package the executed example with
+`python tools/prepare_figure_13_1.py --figure-dir PATH --preview IMAGE`,
 then rebuild and check the catalog.
 
 ## Updates

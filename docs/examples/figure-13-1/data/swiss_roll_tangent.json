@@ -1,0 +1,25 @@
+{
+  "figure": "13.1",
+  "k": 12,
+  "patch_size": 13,
+  "tangent_dimension": 2,
+  "output_dimension": 2,
+  "methods": [
+    "ltsa",
+    "hessian"
+  ],
+  "balanced": {
+    "n": 1050,
+    "r10": {
+      "ltsa": 0.9804761904761905,
+      "hessian": 0.9822857142857143
+    }
+  },
+  "elongated": {
+    "n": 378,
+    "r10": {
+      "ltsa": 0.37539682539682534,
+      "hessian": 0.40767195767195763
+    }
+  }
+}

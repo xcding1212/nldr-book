@@ -310,6 +310,16 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_12_4.py --recompute --rgb", html)
 
+    def test_tangent_methods_compare_both_swiss_rolls(self):
+        figure = next(item for item in self.figures if item["number"] == "13.1")
+        self.assertIn("Chapter 13: Local Tangent Space Alignment and Hessian LLE",
+                      render_catalog([figure]))
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("1,050 observations", "378", "13 points per patch", "0.980",
+                      "0.982", "0.375", "0.408", "Recompute all four embeddings"):
+            self.assertIn(value, html)
+        self.assertIn("figure_13_1.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')

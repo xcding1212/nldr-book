@@ -1,0 +1,36 @@
+{
+  "figure": "13.1",
+  "k": 12,
+  "patch_size": 13,
+  "tangent_dimension": 2,
+  "output_dimension": 2,
+  "methods": [
+    "ltsa",
+    "hessian"
+  ],
+  "balanced": {
+    "n": 1050,
+    "r10": {
+      "ltsa": 0.9804761904761905,
+      "hessian": 0.9822857142857143
+    }
+  },
+  "elongated": {
+    "n": 378,
+    "r10": {
+      "ltsa": 0.37539682539682534,
+      "hessian": 0.40767195767195763
+    }
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-13-1.png": "67903e2e9e880dbcd9f71cdd3426c5bc0d4784a4ca80002b23cc7046cd1cdae8",
+    "examples/figure-13-1/figure_13_1.py": "3c51a74d25f82ba45de791ddba3fc2ab5440c318e8b5ec8669bd9a9d95fbd63d",
+    "examples/figure-13-1/figure_13_1.ipynb": "add89821dca9ca5e6570e896a1e9fe01f16629b84c9ce255f0851ff386573626",
+    "examples/figure-13-1/requirements.txt": "64738125faba53b6b29cd155328a8b8fff8485389122d62a83de0e75250c1509",
+    "examples/figure-13-1/README.txt": "3cf104003201e52b77ac8d43d377497c371adfe70516f12016e11205c2441a9d",
+    "examples/figure-13-1/DATA_SOURCE.txt": "e0c4901e5ba46b070bacb7588602b3432fd2199e10601a3ba68f6befeac5c0ef",
+    "examples/figure-13-1/data/swiss_roll_tangent.npz": "1cd5c4584fa186abd9154ed1aab43c433812fcf8ab962b5cb171e4875bfce3e6",
+    "examples/figure-13-1/data/swiss_roll_tangent.json": "7076e2d101cc3fbc58bfb5718ef3050939ed3f2dc6a0292d087515330fde0657"
+  }
+}

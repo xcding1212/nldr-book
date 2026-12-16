@@ -132,6 +132,8 @@ def check():
                                     "data/swiss_roll_diffusion_support.npz", "data/swiss_roll_diffusion_support.json"}),
         "figure-12-4": ("figure_12_4", {"figure_12_4.py", "figure_12_4.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                     "data/cylindrical_strip_diffusion_profiles.npz", "data/cylindrical_strip_diffusion_profiles.json"}),
+        "figure-13-1": ("figure_13_1", {"figure_13_1.py", "figure_13_1.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/swiss_roll_tangent.npz", "data/swiss_roll_tangent.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

@@ -774,6 +774,30 @@
       "recompute_heading": "Compare four profiles on a fixed graph",
       "recompute_note": "Generate the cylindrical strip and fit the global Gaussian, exponential, local Gaussian, and compactly supported kernels. The notebook includes a four-panel comparison alongside the book figure.",
       "recompute_command_label": "Recompute all four maps"
+    },
+    {
+      "number": "13.1",
+      "slug": "figure-13-1",
+      "chapter": 13,
+      "chapter_title": "Local Tangent Space Alignment and Hessian LLE",
+      "title": "LTSA and Hessian LLE on two Swiss rolls",
+      "summary": "Both methods unfold the balanced strip into a grid. How much local structure do they preserve on a longer, more sparsely sampled strip?",
+      "tags": ["LTSA", "local tangent space alignment", "Hessian LLE", "Hessian eigenmaps", "Swiss roll", "balanced strip", "elongated strip", "intrinsic neighbors", "neighborhood retention", "R10"],
+      "stem": "figure_13_1",
+      "image": "assets/figure-13-1.png",
+      "width": 1484,
+      "height": 1244,
+      "alt": "Two rows compare the observed Swiss rolls with LTSA and Hessian LLE. Both methods produce rectangular grids on the balanced strip. On the elongated strip, LTSA forms a ring and Hessian LLE produces a distorted pattern of small groups.",
+      "caption": "The balanced strip has 1,050 observations and the elongated strip has 378. Within each row, color tracks position along the roll. Both methods use the same patches, each containing a center and its 12 nearest neighbors. The four fitted maps share identical axis limits. Only rotations and reflections are used for display.",
+      "facts": ["Two Swiss rolls", "13 points per patch", "Two output coordinates"],
+      "notes": ["R10 measures the average fraction of ten neighbors in the original unrolled coordinates retained by the fitted map. Neither method uses those coordinates or the colors in fitting.", "On the balanced strip, LTSA retains 0.980 of the intrinsic neighbors and Hessian LLE retains 0.982. On the elongated strip, these fractions drop to 0.375 and 0.408, respectively, even though every patch passes the local rank checks.", "The two designs differ in both the extent of the strip and the sampling resolution. These results do not isolate the effect of either change."],
+      "data_note": "The balanced sample uses 42 arc-length levels and 25 heights. The elongated sample uses 42 levels and 9 heights, as in Figure 12.1. The download includes both samples, patch indices, raw fits, normalized references, display rotations, eigenvalues, and scores.",
+      "data_links": [],
+      "resource_links": [{"label": "Swiss-roll designs, patch construction, and neighbor retention", "path": "examples/figure-13-1/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare the two sampling designs",
+      "recompute_note": "Regenerate both Swiss rolls and fit LTSA and Hessian LLE with tangent and output dimensions fixed at two. The notebook also shows the normalized reference grids beside the fitted maps.",
+      "recompute_command_label": "Recompute all four embeddings"
     }
   ]
 }

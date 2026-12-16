@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Figure 13.1: Both methods unfold the balanced strip into a grid. How much local structure do they preserve on a longer, more sparsely sampled strip? Code, notebook, data notes, and reproduction instructions.">
+  <meta name="theme-color" content="#102d3d">
+  <title>Figure 13.1 | LTSA and Hessian LLE on two Swiss rolls</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=f8b98c2f01c3">
+  <script src="../site.js?v=ab9aa35bb31a" defer></script>
+</head>
+<body class="figure-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html#home" aria-label="Nonlinear dimension reduction, home"><span class="wordmark-icon" aria-hidden="true">N</span><span>Nonlinear dimension reduction<span class="wordmark-sub">The book companion</span></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="../index.html#book">The book</a><a href="../index.html#code">Code &amp; figures</a><a href="../index.html#start">Get started</a><a href="../index.html#data">Data</a><a href="../index.html#errata">Errata</a>
+      <a class="nav-github" href="https://github.com/xcding1212/nldr-book">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="section-width figure-page-main">
+    <div class="figure-page-heading">
+      <p class="figure-breadcrumb"><a href="../index.html#code">Code &amp; figures</a><span aria-hidden="true"> / </span><a href="../index.html#chapter-13">Chapter 13</a></p>
+      <p class="eyebrow">Local Tangent Space Alignment and Hessian LLE <span class="dot-separator">/</span> Figure 13.1</p>
+      <h1>LTSA and Hessian LLE on two Swiss rolls</h1>
+      <ul class="figure-facts" aria-label="Example details"><li>Two Swiss rolls</li><li>13 points per patch</li><li>Two output coordinates</li></ul>
+    </div>
+    <figure class="figure-artwork">
+      <img src="../assets/figure-13-1.png" width="1484" height="1244" alt="Two rows compare the observed Swiss rolls with LTSA and Hessian LLE. Both methods produce rectangular grids on the balanced strip. On the elongated strip, LTSA forms a ring and Hessian LLE produces a distorted pattern of small groups." decoding="async">
+      <figcaption><strong>Figure 13.1.</strong> The balanced strip has 1,050 observations and the elongated strip has 378. Within each row, color tracks position along the roll. Both methods use the same patches, each containing a center and its 12 nearest neighbors. The four fitted maps share identical axis limits. Only rotations and reflections are used for display.</figcaption>
+    </figure>
+    <div class="figure-page-resources">
+      <section class="figure-context" aria-labelledby="about-figure">
+        <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2><p>R10 measures the average fraction of ten neighbors in the original unrolled coordinates retained by the fitted map. Neither method uses those coordinates or the colors in fitting.</p><p>On the balanced strip, LTSA retains 0.980 of the intrinsic neighbors and Hessian LLE retains 0.982. On the elongated strip, these fractions drop to 0.375 and 0.408, respectively, even though every patch passes the local rank checks.</p><p>The two designs differ in both the extent of the strip and the sampling resolution. These results do not isolate the effect of either change.</p>
+        <div class="resource-downloads"><a class="button button-primary" href="../downloads/figure-13-1.zip" download>Download complete example</a><a class="text-link" href="../examples/figure-13-1/figure_13_1.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/figure-13-1/figure_13_1.py" download>Python script (.py)</a><a class="text-link" href="../examples/figure-13-1/README.txt">Reproduction notes</a><a class="text-link" href="../examples/figure-13-1/DATA_SOURCE.txt">Swiss-roll designs, patch construction, and neighbor retention</a></div>
+        <p class="download-note">Use the complete package to keep the required files together. Individual script and notebook links are also provided for inspection.</p>
+      </section>
+      <section class="terminal-guide" aria-label="Reproduction commands">
+        <div class="terminal-heading"><span>Figure 13.1</span><span>Python 3.12 recommended</span></div>
+        <p>Unzip the example, open a terminal in its folder, then run:</p>
+        <div class="command-block"><div><span class="command-label">Install dependencies</span><button type="button" class="copy-button" data-copy="python -m pip install -r requirements.txt" aria-label="Copy install dependencies command">Copy</button></div><pre><code>python -m pip install -r requirements.txt</code></pre></div>
+        <div class="command-block"><div><span class="command-label">Generate the screen artwork</span><button type="button" class="copy-button" data-copy="python figure_13_1.py --rgb --output-dir outputs" aria-label="Copy generate the screen artwork command">Copy</button></div><pre><code>python figure_13_1.py --rgb --output-dir outputs</code></pre></div>
+        <p>The PNG and PDF are saved in <code>outputs/</code>. Open <code>figure_13_1.ipynb</code> in Jupyter or VS Code using the same Python environment for the notebook version.</p>
+        <details><summary>Prepare CMYK artwork</summary><p>Install Ghostscript on PATH or set <code>GHOSTSCRIPT_BIN</code>, then use <code>--cmyk</code> instead of <code>--rgb</code>. RGB export does not require Ghostscript.</p></details>
+        <details><summary>Compare the two sampling designs</summary><p>Regenerate both Swiss rolls and fit LTSA and Hessian LLE with tangent and output dimensions fixed at two. The notebook also shows the normalized reference grids beside the fitted maps.</p><div class="command-block"><div><span class="command-label">Recompute all four embeddings</span><button type="button" class="copy-button" data-copy="python figure_13_1.py --recompute --rgb --output-dir outputs" aria-label="Copy recompute all four embeddings command">Copy</button></div><pre><code>python figure_13_1.py --recompute --rgb --output-dir outputs</code></pre></div></details>
+      </section>
+    </div>
+    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>The balanced sample uses 42 arc-length levels and 25 heights. The elongated sample uses 42 levels and 9 heights, as in Figure 12.1. The download includes both samples, patch indices, raw fits, normalized references, display rotations, eigenvalues, and scores.</p><div class="data-source-links"></div></section>
+    <nav class="figure-pagination" aria-label="Figure navigation"><a href="figure-12-4.html">Previous: Figure 12.4</a><a href="../index.html#code">All figures</a></nav>
+    <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer section-width"><div><strong>Nonlinear Dimension Reduction</strong><p>Theory, Methods, and Applications</p></div><p>Xiucai Ding<br><a href="https://xcding1212.github.io/">Author website</a> <span aria-hidden="true">&middot;</span> <a href="https://github.com/xcding1212/nldr-book">Source repository</a></p><p class="footer-note">Companion materials only.<br>The book manuscript is not distributed here.</p></footer>
+</body>
+</html>
