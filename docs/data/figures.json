@@ -750,6 +750,30 @@
       "recompute_heading": "Compare graph support and kernel weights",
       "recompute_note": "Generate the Swiss roll and fit the full Gaussian and the four graph-restricted profiles. Nearly tied distances can affect neighbor rankings across systems. Use the supplied coordinates for the reviewed view.",
       "recompute_command_label": "Recompute all five maps"
+    },
+    {
+      "number": "12.4",
+      "slug": "figure-12-4",
+      "chapter": 12,
+      "chapter_title": "Diffusion Maps",
+      "title": "Global and local Gaussian weights on the clustered cylinder",
+      "summary": "Compare two diffusion maps that use the same edges but assign different weights to them.",
+      "tags": ["diffusion maps", "clustered cylinder", "8-NN", "global Gaussian", "local Gaussian", "kernel profiles", "local scaling", "neighborhood retention", "R10", "retained diffusion fraction"],
+      "stem": "figure_12_4",
+      "image": "assets/figure-12-4.png",
+      "width": 1484,
+      "height": 933,
+      "alt": "A gray grid with teal and blue groups at the upper corners and an orange group near the bottom. The grid spans a broad rectangle with global Gaussian weights and narrows to a triangle with local weights.",
+      "caption": "Both maps use the same 3,762 edges of a symmetrized 8-nearest-neighbor graph. The global Gaussian uses one bandwidth. The local Gaussian uses a scale for each point based on its seventh nearest neighbor. The gray grid points enter both fits. Colors identify simulated groups and are not used in fitting.",
+      "facts": ["797 observations", "3,762 edges", "Two diffusion coordinates"],
+      "notes": ["Both maps use unit self-affinities, α = 1, and t = 1. The axes share the same limits and units. Only eigenvector signs are matched to the global Gaussian map.", "The global map preserves 0.761 of the ten nearest neighbors on the unrolled strip, on average. The local map preserves 0.609. On this sample, tighter groups do not imply better recovery of intrinsic neighborhoods.", "The fraction of mean squared diffusion distance captured by the first two modes is 0.018 for global and 0.021 for local weights. Each fraction refers to its own diffusion distance and stationary distribution."],
+      "data_note": "As in Figure 12.2, the sample contains 437 grid points and three groups of 120 observations. The download includes observed and unrolled coordinates, group labels, edges, all four maps, display signs, stationary probabilities, eigenvalues, and diagnostics.",
+      "data_links": [],
+      "resource_links": [{"label": "Cylinder simulation, graph construction, and kernel profiles", "path": "examples/figure-12-4/DATA_SOURCE.txt"}],
+      "recompute": true,
+      "recompute_heading": "Compare four profiles on a fixed graph",
+      "recompute_note": "Generate the cylindrical strip and fit the global Gaussian, exponential, local Gaussian, and compactly supported kernels. The notebook includes a four-panel comparison alongside the book figure.",
+      "recompute_command_label": "Recompute all four maps"
     }
   ]
 }

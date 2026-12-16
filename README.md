@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, and 12.1-12.3.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, and 12.1-12.4.
 
 ## Website
 
@@ -355,6 +355,16 @@ From `docs/examples/figure-12-3/`, install the requirements and run
 Gaussian with its restriction to a symmetric 6-NN graph. A supplement
 compares four profiles on that fixed graph. Package the example with
 `python tools/prepare_figure_12_3.py --figure-dir PATH --preview IMAGE`,
+then rebuild and check the catalog.
+
+## Reproduce Figure 12.4
+
+From `docs/examples/figure-12-4/`, install the requirements and run
+`python figure_12_4.py --rgb --output-dir outputs`. The notebook and
+`--recompute` option regenerate the clustered cylindrical strip and
+compare four weight profiles on the same symmetric 8-NN graph.
+The book figure shows the global and local Gaussian maps. Package the
+example with `python tools/prepare_figure_12_4.py --figure-dir PATH --preview IMAGE`,
 then rebuild and check the catalog.
 
 ## Updates

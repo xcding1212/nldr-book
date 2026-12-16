@@ -1,0 +1,111 @@
+{
+  "bandwidth": 0.35355339059327373,
+  "display_signs": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      -1
+    ]
+  ],
+  "r10_z": [
+    0.7606022584692598,
+    0.7218318695106649,
+    0.6090338770388959,
+    0.6521957340025094
+  ],
+  "r10_x": [
+    0.7607277289836888,
+    0.7217063989962359,
+    0.609159347553325,
+    0.6520702634880804
+  ],
+  "f_t2": [
+    0.017945628859099654,
+    0.020539898980174748,
+    0.02128220082594662,
+    0.025369958827935003
+  ],
+  "figure": "12.4",
+  "n": 797,
+  "dimension": 2,
+  "alpha": 1.0,
+  "time": 1,
+  "neighbors": 8,
+  "edges": 3762,
+  "profiles": [
+    "gaussian",
+    "exponential",
+    "local",
+    "compact"
+  ],
+  "displayed": [
+    "gaussian",
+    "local"
+  ],
+  "array_shapes": {
+    "points": [
+      797,
+      3
+    ],
+    "intrinsic": [
+      797,
+      2
+    ],
+    "labels": [
+      797
+    ],
+    "bandwidth": [],
+    "edges": [
+      3762,
+      2
+    ],
+    "eigenvalues": [
+      4,
+      796
+    ],
+    "embeddings": [
+      4,
+      797,
+      2
+    ],
+    "display_signs": [
+      4,
+      2
+    ],
+    "stationary": [
+      4,
+      797
+    ],
+    "r10_z": [
+      4
+    ],
+    "r10_x": [
+      4
+    ],
+    "f_t2": [
+      4
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-12-4.png": "de27e03f75af3ae1adf96614eac601bbff8a5282d9669748c99de7a4dca91940",
+    "examples/figure-12-4/figure_12_4.py": "44a9b6f51b96caef8a6faad023be6ac7fb2cc3cc67c38eef0d1db0e488483788",
+    "examples/figure-12-4/figure_12_4.ipynb": "a137ff76d22c791b100a01d2f7df715d691dca012d5060af5241f63b0e1d496d",
+    "examples/figure-12-4/requirements.txt": "64738125faba53b6b29cd155328a8b8fff8485389122d62a83de0e75250c1509",
+    "examples/figure-12-4/README.txt": "2c9d5d77172f4c61c82fac0b81c367657e134f044e473833ed90a1a0ddadfac2",
+    "examples/figure-12-4/DATA_SOURCE.txt": "3edb6ad284ce895e8db3844dba79c47d09c99ceaef47dc58b52e0ffdcd548319",
+    "examples/figure-12-4/data/cylindrical_strip_diffusion_profiles.npz": "466168edd9bf0e0b5fe164a8bb737eb69694a380be0899042110b7fd1d9cc218",
+    "examples/figure-12-4/data/cylindrical_strip_diffusion_profiles.json": "3fe83bcd94919cafd3d9ae43ccfc249714491e56f5fddacf2c6fbba196329b45"
+  }
+}

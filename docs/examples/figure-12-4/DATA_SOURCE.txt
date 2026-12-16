@@ -1,0 +1,64 @@
+Figure 12.4: Global and local Gaussian weights on the clustered cylinder
+
+This is the 797-point sample used in Figures 7.4, 8.3, 9.2, 10.2, 11.2, and 12.2.
+In the unrolled coordinates Z = (u, h), a regular grid of 23 by 19 points
+covers [0, 3.5 pi] x [-4.5, 4.5]. Each group adds 120 independent
+Gaussian draws with coordinate standard deviations 0.50 and 0.45,
+restricted to the interior of this rectangle. The three centers are
+(1.3, -2), (5.5, 2), and (9.7, -2). The NumPy seed is 20261020.
+
+The observed coordinates X = (2 cos(u/2), h, 2 sin(u/2)) lie on an
+open cylindrical strip. All 437 gray grid points and 360 colored
+points enter each fit. Neither the labels nor the unrolled coordinates
+enter the fit.
+
+Build an 8-nearest-neighbor graph from Euclidean distances in X,
+excluding self and breaking exact ties by sample index. Keep a pair
+if either endpoint chooses the other. The resulting graph is connected
+with 3,762 undirected edges. All four fits use precisely these edges,
+unit self-affinities, alpha = 1, diffusion time = 1, and two coordinates.
+
+The book shows global and local Gaussian weights. The notebook also
+compares all four profiles on this graph in the following order:
+  gaussian:    exp(-d^2/(2 sigma^2))
+  exponential: exp(-d/(sqrt(2) sigma))
+  local:       exp(-d^2/(rho_i rho_j))
+  compact:     max(1 - (d/R)^2, 0)
+
+Here d is the observed distance, rho_i is the distance from point i
+to its seventh nearest neighbor (excluding itself), and sigma is the
+median of the rho_i divided by sqrt(2). R is 1.1 times the longest
+edge length. No distances outside the graph enter the weighting.
+
+The nonconstant eigenfunctions are orthonormal under the stationary
+distribution. They are ranked by absolute eigenvalue, and the two
+leading coordinates are weighted by their signed eigenvalues. Only
+eigenvector signs are matched to the global Gaussian map for display.
+All four maps share the same limits. There is no rescaling or rotation.
+
+R10(Z) is the mean fraction of each observation's ten nearest neighbors
+in the unrolled coordinates that are retained by the embedding. R10(X)
+uses the observed coordinates instead. Exclude self and break exact ties
+by sample index. All 797 observations enter each calculation.
+
+F(t,2) is the fraction of the stationary-pair mean squared diffusion
+distance at time t retained by the first two nonconstant modes. Sum the
+first two eigenvalues raised to power 2t and divide by the sum over all
+nonconstant modes. This is not a measure of intrinsic surface recovery.
+
+data/cylindrical_strip_diffusion_profiles.npz contains:
+  points            797 by 3 observed coordinates X
+  intrinsic         797 by 2 unrolled coordinates Z
+  labels            0 for grid points, 1 through 3 for the dense groups
+  bandwidth         global Gaussian bandwidth
+  edges             3,762 by 2 zero-based graph edge indices
+  display_signs     4 by 2 coordinate signs for display only
+  eigenvalues       4 by 796 nonconstant eigenvalues in list order
+  stationary        4 by 797 stationary probabilities
+  embeddings        4 by 797 by 2 raw diffusion coordinates
+  r10_z, r10_x      intrinsic and observed ten-neighbor retention
+  f_t2              retained diffusion fractions
+
+data/cylindrical_strip_diffusion_profiles.json summarizes the settings and results.
+Method: Coifman and Lafon (2006), Diffusion maps, Applied and
+Computational Harmonic Analysis 21, 5-30.

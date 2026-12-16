@@ -302,6 +302,14 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertIn("figure_12_3.py --recompute --rgb", html)
 
+    def test_diffusion_cylinder_compares_weights_on_fixed_graph(self):
+        figure = next(item for item in self.figures if item["number"] == "12.4")
+        html = render_figure(figure, '<header></header>', '<footer></footer>')
+        for value in ("797 observations", "3,762 edges", "437 grid points", "0.761",
+                      "0.609", "0.018", "0.021", "Recompute all four maps"):
+            self.assertIn(value, html)
+        self.assertIn("figure_12_4.py --recompute --rgb", html)
+
     def test_kde_page_explains_estimator_and_percentile_band(self):
         figure = next(item for item in self.figures if item["number"] == "2.2")
         html = render_figure(figure, '<header></header>', '<footer></footer>')
