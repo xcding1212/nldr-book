@@ -1,0 +1,55 @@
+{
+  "figure": "14.5",
+  "n": 2000,
+  "central_scale": 24,
+  "sample_seed": 20261022,
+  "fit_seed": 0,
+  "source": "Stanford University Computer Graphics Laboratory",
+  "repository": "https://graphics.stanford.edu/data/3Dscanrep/",
+  "mesh": "bunny/reconstruction/bun_zipper.ply",
+  "source_archive_sha256": "a5720bd96d158df403d153381b8411a727a1d73cff2f33dc9b212d6f75455b84",
+  "reference": "Shortest paths along the full mesh edges, weighted by Euclidean length.",
+  "scores": {
+    "PCA": {
+      "T10": 0.8958432098765432,
+      "C10": 0.9972983875031494,
+      "Q10": 0.49205,
+      "rho_D": 0.8758757015224732
+    },
+    "Classical MDS": {
+      "T10": 0.8958432098765432,
+      "C10": 0.9972983875031494,
+      "Q10": 0.49205,
+      "rho_D": 0.8758757015224732
+    },
+    "Isomap": {
+      "T10": 0.8937458301839254,
+      "C10": 0.9970877802973042,
+      "Q10": 0.4869,
+      "rho_D": 0.8793426146374198
+    },
+    "LLE": {
+      "T10": 0.9027469639707735,
+      "C10": 0.9940127991937516,
+      "Q10": 0.42085,
+      "rho_D": 0.772818735389954
+    },
+    "Laplacian eigenmaps": {
+      "T10": 0.905584908037289,
+      "C10": 0.9896385235575712,
+      "Q10": 0.38045,
+      "rho_D": 0.5885852710486641
+    }
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-14-5.png": "633b316ed34d85bda9c9f719b779e2cd6b56d54028809b140bdcecb3d0793c8b",
+    "examples/figure-14-5/figure_14_5.py": "da07abe87e5ebf4edd0fa24f7accb889a2667ed1b9a7c133fd803d8c89a3f1df",
+    "examples/figure-14-5/figure_14_5.ipynb": "fb6586ba8141666ccf6beed5d25baf5da7858e8ad5e406e4ea61b3f6fe46f86e",
+    "examples/figure-14-5/requirements.txt": "285ecbe0ae1d9f238d55502ec9554cc958af0fa5ab0ece7e5f22ad2071ed632f",
+    "examples/figure-14-5/README.txt": "2f9ed4d5ddda3470d23a4a3bdef94705716daef7a6a0e9d7ed57d9e09e0ea308",
+    "examples/figure-14-5/DATA_SOURCE.txt": "e058f24d9109febe2aab3369d73545134d952731fdef6d15a40429aace4ae01d",
+    "examples/figure-14-5/data/bunny_comparison_5.npz": "90a8a6eed96ceddffc9e80ed8c4b9740e84b7dee8aff0f9eb643b12fbbb85952",
+    "examples/figure-14-5/data/bunny_comparison_5.json": "9e42e0fec078cc4c742aa090555a31ccc8513cac214324d5c8b3d90149be9abd"
+  }
+}

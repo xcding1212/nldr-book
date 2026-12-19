@@ -141,9 +141,13 @@ def check():
         "figure-14-2": ("figure_14_2", {"figure_14_2.py", "figure_14_2.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                     "data/swiss_comparison_2.npz", "data/swiss_comparison_2.json"}),
         "figure-14-3": ("figure_14_3", {"figure_14_3.py", "figure_14_3.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
-                                    "data/bunny_comparison_3.npz", "data/bunny_comparison_3.json"}),
+                                    "data/hole_comparison_3.npz", "data/hole_comparison_3.json"}),
         "figure-14-4": ("figure_14_4", {"figure_14_4.py", "figure_14_4.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
-                                    "data/bunny_comparison_4.npz", "data/bunny_comparison_4.json"}),
+                                    "data/hole_comparison_4.npz", "data/hole_comparison_4.json"}),
+        "figure-14-5": ("figure_14_5", {"figure_14_5.py", "figure_14_5.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/bunny_comparison_5.npz", "data/bunny_comparison_5.json"}),
+        "figure-14-6": ("figure_14_6", {"figure_14_6.py", "figure_14_6.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/bunny_comparison_6.npz", "data/bunny_comparison_6.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

@@ -12,12 +12,15 @@ import nbformat
 
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+PAIRS = {"swiss": ((1, 2), 600), "hole": ((3, 4), 600), "bunny": ((5, 6), 2000)}
 
 
-def prepare(source, preview, number):
+def prepare(source, preview, number, dataset):
     slug = f"figure-14-{number}"
     stem = f"figure_14_{number}"
-    dataset, count = ("swiss", 600) if number in (1, 2) else ("bunny", 2000)
+    numbers, count = PAIRS[dataset]
+    if number not in numbers:
+        raise ValueError(f"Unexpected figure 14.{number} for {dataset}")
     base = f"data/{dataset}_comparison_{number}"
     files = (f"{stem}.py", f"{stem}.ipynb", "requirements.txt", "README.txt",
              "DATA_SOURCE.txt", f"{base}.npz", f"{base}.json")
@@ -62,9 +65,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--numerical-dir", type=Path, required=True)
     parser.add_argument("--figure-dir", type=Path, required=True)
-    parser.add_argument("--dataset", choices=("swiss", "bunny"), default="swiss")
+    parser.add_argument("--dataset", choices=tuple(PAIRS), default="swiss")
     args = parser.parse_args()
-    numbers = (1, 2) if args.dataset == "swiss" else (3, 4)
+    numbers, _ = PAIRS[args.dataset]
     for panel, n in enumerate(numbers, start=1):
         prepare(args.numerical_dir / f"figure 14.{n}",
-                args.figure_dir / f"comparison_{args.dataset}_embeddings_{panel}.png", n)
+                args.figure_dir / f"comparison_{args.dataset}_embeddings_{panel}.png", n, args.dataset)

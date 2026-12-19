@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Figure 14.3: Does a recognizable silhouette mean nearby points on the surface are still neighbors in the map? Code, notebook, data notes, and reproduction instructions.">
+  <meta name="description" content="Figure 14.3: What happens to a rectangular gap when PCA, classical MDS, Isomap, LLE and Laplacian eigenmaps map a rolled sheet to the plane? Code, notebook, data notes, and reproduction instructions.">
   <meta name="theme-color" content="#102d3d">
-  <title>Figure 14.3 | Stanford Bunny: PCA through Laplacian eigenmaps</title>
+  <title>Figure 14.3 | Swiss roll with a gap: PCA through Laplacian eigenmaps</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=f8b98c2f01c3">
   <script src="../site.js?v=ab9aa35bb31a" defer></script>
@@ -24,17 +24,17 @@
     <div class="figure-page-heading">
       <p class="figure-breadcrumb"><a href="../index.html#code">Code &amp; figures</a><span aria-hidden="true"> / </span><a href="../index.html#chapter-14">Chapter 14</a></p>
       <p class="eyebrow">Comparative Study <span class="dot-separator">/</span> Figure 14.3</p>
-      <h1>Stanford Bunny: PCA through Laplacian eigenmaps</h1>
-      <ul class="figure-facts" aria-label="Example details"><li>2,000 vertices</li><li>Five embeddings</li><li>Ten neighbors for evaluation</li></ul>
+      <h1>Swiss roll with a gap: PCA through Laplacian eigenmaps</h1>
+      <ul class="figure-facts" aria-label="Example details"><li>600 observations</li><li>Five embeddings</li><li>12% of the sheet excluded</li></ul>
     </div>
     <figure class="figure-artwork">
-      <img src="../assets/figure-14-3.png" width="1484" height="995" alt="A shaded bunny is colored from purple at one ear to yellow near the tail. PCA and classical MDS show the same point pattern in different orientations. Isomap separates the two ears, while LLE and Laplacian eigenmaps compress much of the body." decoding="async">
-      <figcaption><strong>Figure 14.3.</strong> The upper left shows the reconstructed Stanford Bunny. Each map uses the same 2,000 sampled vertices. Color indicates the shortest distance along mesh edges from the highest ear tip, divided by the largest such distance on the connected surface. Only the three observed coordinates enter the fits.</figcaption>
+      <img src="../assets/figure-14-3.png" width="1391" height="975" alt="The unrolled reference has a dashed rectangular gap. PCA and classical MDS mix the color bands. Isomap widens the opening, LLE distorts the bands and Laplacian eigenmaps forms a narrow ring." decoding="async">
+      <figcaption><strong>Figure 14.3.</strong> The dashed rectangle marks the missing 12% of the original sheet. Color tracks the roll parameter. Only the three observed coordinates enter the fits. Each panel has equal units on its axes but its own limits.</figcaption>
     </figure>
     <div class="figure-page-resources">
       <section class="figure-context" aria-labelledby="about-figure">
-        <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2><p>PCA and classical MDS preserve the same pairwise distances in their two-dimensional configurations, up to roundoff. Both retain 49.2% of the ten nearest neighbors on the mesh.</p><p>At the fixed setting, Isomap retains 48.7% of the neighbors but its distance rank correlation is 0.879, slightly above the PCA value of 0.876. LLE and Laplacian eigenmaps retain 42.1% and 38.0% of neighbors, respectively.</p><p>The evaluation uses shortest paths on the original surface mesh, including unsampled vertices. Isomap instead estimates paths on a neighbor graph built from the 2,000 observed points.</p>
-        <div class="resource-downloads"><a class="button button-primary" href="../downloads/figure-14-3.zip" download>Download complete example</a><a class="text-link" href="../examples/figure-14-3/figure_14_3.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/figure-14-3/figure_14_3.py" download>Python script (.py)</a><a class="text-link" href="../examples/figure-14-3/README.txt">Reproduction notes</a><a class="text-link" href="../examples/figure-14-3/DATA_SOURCE.txt">Data source and license</a></div>
+        <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2><p>The reference uses straight-line distances in the unrolled plane, even across the gap. Paths on a graph of the observed sample may go around it.</p><p>PCA and classical MDS retain the same fraction of reference neighbors (0.579). Their configurations differ by a reflection.</p><p>Isomap retains 0.508 of ten-neighbor relationships but has a distance rank correlation of 0.860. LLE retains 0.689 with a lower rank correlation of 0.668.</p>
+        <div class="resource-downloads"><a class="button button-primary" href="../downloads/figure-14-3.zip" download>Download complete example</a><a class="text-link" href="../examples/figure-14-3/figure_14_3.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/figure-14-3/figure_14_3.py" download>Python script (.py)</a><a class="text-link" href="../examples/figure-14-3/README.txt">Reproduction notes</a><a class="text-link" href="../examples/figure-14-3/DATA_SOURCE.txt">Sampling rule, fitting settings and scores</a></div>
         <p class="download-note">Use the complete package to keep the required files together. Individual script and notebook links are also provided for inspection.</p>
       </section>
       <section class="terminal-guide" aria-label="Reproduction commands">
@@ -44,10 +44,10 @@
         <div class="command-block"><div><span class="command-label">Generate the screen artwork</span><button type="button" class="copy-button" data-copy="python figure_14_3.py --rgb --output-dir outputs" aria-label="Copy generate the screen artwork command">Copy</button></div><pre><code>python figure_14_3.py --rgb --output-dir outputs</code></pre></div>
         <p>The PNG and PDF are saved in <code>outputs/</code>. Open <code>figure_14_3.ipynb</code> in Jupyter or VS Code using the same Python environment for the notebook version.</p>
         <details><summary>Prepare CMYK artwork</summary><p>Install Ghostscript on PATH or set <code>GHOSTSCRIPT_BIN</code>, then use <code>--cmyk</code> instead of <code>--rgb</code>. RGB export does not require Ghostscript.</p></details>
-        <details><summary>Resample the Bunny and refit</summary><p>The script draws the same sample with seed 20261022 and refits the five methods in Figure 14.3. Computing the mesh distances and new scores can take several minutes. The default command uses the reviewed coordinates.</p><div class="command-block"><div><span class="command-label">Recompute all five embeddings</span><button type="button" class="copy-button" data-copy="python figure_14_3.py --recompute --rgb --output-dir outputs" aria-label="Copy recompute all five embeddings command">Copy</button></div><pre><code>python figure_14_3.py --recompute --rgb --output-dir outputs</code></pre></div></details>
+        <details><summary>Regenerate the sample and refit</summary><p>Using seed 20261022, reject points in the central rectangle until 600 points remain. Refit all five methods in Figure 14.3, or use the saved coordinates to reproduce the reviewed panels exactly.</p><div class="command-block"><div><span class="command-label">Recompute all five embeddings</span><button type="button" class="copy-button" data-copy="python figure_14_3.py --recompute --rgb --output-dir outputs" aria-label="Copy recompute all five embeddings command">Copy</button></div><pre><code>python figure_14_3.py --recompute --rgb --output-dir outputs</code></pre></div></details>
       </section>
     </div>
-    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>Stanford Bunny, courtesy of the Stanford University Computer Graphics Laboratory. The download includes the reconstructed mesh, sample indices, coordinates, five fitted maps and their scores. Each vertex was sampled without replacement with weight proportional to the area of its incident triangles.</p><div class="data-source-links"><a class="text-link" href="https://graphics.stanford.edu/data/3Dscanrep/">Stanford 3D Scanning Repository</a></div></section>
+    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>The download includes the observed coordinates, unrolled reference, roll parameter, five fitted maps and four scores per method. The reference and colors are not used for fitting.</p><div class="data-source-links"></div></section>
     <nav class="figure-pagination" aria-label="Figure navigation"><a href="figure-14-2.html">Previous: Figure 14.2</a><a href="figure-14-4.html">Next: Figure 14.4</a></nav>
     <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
   </main>

@@ -1,55 +1,60 @@
 {
   "figure": "14.4",
-  "n": 2000,
-  "central_scale": 24,
-  "sample_seed": 20261022,
+  "n": 600,
+  "simulation_seed": 20261022,
   "fit_seed": 0,
-  "source": "Stanford University Computer Graphics Laboratory",
-  "repository": "https://graphics.stanford.edu/data/3Dscanrep/",
-  "mesh": "bunny/reconstruction/bun_zipper.ply",
-  "source_archive_sha256": "a5720bd96d158df403d153381b8411a727a1d73cff2f33dc9b212d6f75455b84",
-  "reference": "Shortest paths along the full mesh edges, weighted by Euclidean length.",
+  "reference": "straight-line distance in unrolled arc length and height",
+  "gap_u": [
+    0.35,
+    0.65
+  ],
+  "gap_v": [
+    0.3,
+    0.7
+  ],
+  "central_scale": 24,
+  "dimension": 2,
   "scores": {
     "t-SNE": {
-      "T10": 0.9984173595364072,
-      "C10": 0.9909226001511716,
-      "Q10": 0.795,
-      "rho_D": 0.7797935060368577
+      "T10": 0.9989523809523809,
+      "C10": 0.9977111491303108,
+      "Q10": 0.8598333333333333,
+      "rho_D": 0.9840903371508043
     },
     "UMAP": {
-      "T10": 0.9980733938019652,
-      "C10": 0.9918557571176618,
-      "Q10": 0.72,
-      "rho_D": 0.7753704561262073
+      "T10": 0.9973068149415455,
+      "C10": 0.9941599657827203,
+      "Q10": 0.776,
+      "rho_D": 0.9290713936084771
     },
     "Diffusion maps": {
-      "T10": 0.9037005542957924,
-      "C10": 0.9933190224237843,
-      "Q10": 0.41225,
-      "rho_D": 0.7466978555712964
+      "T10": 0.9854750499001996,
+      "C10": 0.9934174508126604,
+      "Q10": 0.6341666666666667,
+      "rho_D": 0.7487671445901238
     },
     "LTSA": {
-      "T10": 0.8976950617283951,
-      "C10": 0.9943610481229529,
-      "Q10": 0.41615,
-      "rho_D": 0.8207096506974839
+      "T10": 0.9178172226974622,
+      "C10": 0.9945546050755631,
+      "Q10": 0.6156666666666667,
+      "rho_D": 0.7512888055513985
     },
     "Hessian LLE": {
-      "T10": 0.8861780549256739,
-      "C10": 0.9879871504157218,
-      "Q10": 0.31565,
-      "rho_D": 0.8298709878240793
+      "T10": 0.6804841745081266,
+      "C10": 0.9238329056173368,
+      "Q10": 0.13116666666666665,
+      "rho_D": 0.35345448894716236
     }
   },
   "external_download_required": false,
   "files": {
-    "assets/figure-14-4.png": "d8f6aa01338d766bed4539653aafadf44668b7aa5c8683123fe6d44c296b92c2",
-    "examples/figure-14-4/figure_14_4.py": "e1ea9a3ac1f6a884cf06a79b2690c9af24ac69dbe000d7a00a26e5ca331235bc",
-    "examples/figure-14-4/figure_14_4.ipynb": "6e8e2de6bb53134299fe0b90f1dd02bce3576f70fce2cd6de08baf379700c55a",
+    "assets/figure-14-4.png": "1400eedfff524e9185b64d0be74d3a938964cde9159b0f330115fe900d6a4c96",
+    "examples/figure-14-4/figure_14_4.py": "87514945b9bb2f0984698ead52eb7c9a43a658c0e5ed873991d917cb88994d21",
+    "examples/figure-14-4/figure_14_4.ipynb": "7e1704e8a4d9ea7ba578dbb7c7f75d8e4a0191f62586d67647127a7dcb88fee3",
     "examples/figure-14-4/requirements.txt": "51810a0e4ecd3b8461b6b501bcf6a171e33d3e2825ea7b9dde807bf0404ec563",
-    "examples/figure-14-4/README.txt": "2fe0570a310962165dea8b38e8707694ab23a6942f9dacf51c877f6617aa5fad",
-    "examples/figure-14-4/DATA_SOURCE.txt": "a9aa5b130d04d90f7288281e52f76f7935d775621beeca1bff49e740f6fe7620",
-    "examples/figure-14-4/data/bunny_comparison_4.npz": "9264fd97b609bc5c9eaebebb20ee5c02d59a9c0c13ba132c57b4a6fd96ec2d63",
-    "examples/figure-14-4/data/bunny_comparison_4.json": "2c419c1fcc928fd33928cf26ba37af3dea7d9708125e6ef63497d9c88aa1d2e2"
+    "examples/figure-14-4/README.txt": "92b391d2df1df90510b2f1379794082feea020f2b66a162809817ede86a4b844",
+    "examples/figure-14-4/DATA_SOURCE.txt": "5b3af4527d53ecfddb8ae5523f8576e11ad0cc3e6cb2435e95aeed58e6b71d4c",
+    "examples/figure-14-4/data/hole_comparison_4.npz": "fe0b27a831e38d366db192a183fa61da5ccb506c742ccf40f5c5b73eb3e19ef9",
+    "examples/figure-14-4/data/hole_comparison_4.json": "b14aa1ebe2602ba72ce5d5ddeb75bcf5c256afb71a3d68f2c54f3ae5ebe81cf1"
   }
 }

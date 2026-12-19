@@ -1,21 +1,18 @@
-Figure 14.4: t-SNE, UMAP, diffusion maps, LTSA and Hessian LLE on the Stanford Bunny
+Figure 14.4: Swiss roll with a sampling gap: t-SNE through Hessian LLE
 
-From the extracted folder with Python 3.12:
+From this folder with Python 3.12:
   python -m pip install -r requirements.txt
   python figure_14_4.py --rgb --output-dir outputs
 
-To resample the mesh, refit and compute all scores from scratch:
+To regenerate the sample and fit all five methods:
   python figure_14_4.py --recompute --rgb --output-dir outputs/refit
 
-The Jupyter notebook figure_14_4.ipynb executes both options using
-the accompanying script. The refit can take several minutes. For the
-reviewed view use the supplied coordinates: numerical environments
-can affect eigenvector signs or stochastic optimization.
+Alternatively, open figure_14_4.ipynb in Jupyter with the same
+Python environment. It runs both calculations. Use the supplied
+coordinates for the exact book view; floating-point differences,
+eigenvector signs and optimizer behavior can vary across systems.
 
-Each command writes a PDF, an RGB PNG, numerical arrays and scores
-inside the chosen output folder. The supplied data are self-contained.
-For print use --cmyk instead of --rgb with Ghostscript on PATH or
-set GHOSTSCRIPT_BIN to its executable.
-
-Bunny mesh: Stanford University Computer Graphics Laboratory.
-See DATA_SOURCE.txt for attribution, conditions and numerical details.
+The output folder contains the PDF, PNG and a data subfolder with
+coordinates and scores. Use an output folder separate from the example.
+For print, use --cmyk with Ghostscript on PATH or set GHOSTSCRIPT_BIN.
+See DATA_SOURCE.txt for the sampling and fitting protocol.

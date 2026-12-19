@@ -1,8 +1,4 @@
-"""Figure 14.3: the Stanford Bunny and five two-dimensional embeddings.
-
-Source: Stanford University Computer Graphics Laboratory.
-https://graphics.stanford.edu/data/3Dscanrep/ (bun_zipper.ply)
-"""
+"""Figure 14.3: Swiss roll with a sampling gap using the five prespecified fits."""
 
 from __future__ import annotations
 
@@ -14,69 +10,47 @@ import shutil
 import subprocess
 import tempfile
 
-os.environ.setdefault("LOKY_MAX_CPU_COUNT", "1")
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.collections import PolyCollection
+from matplotlib.patches import Rectangle
 import numpy as np
 from scipy.linalg import eigh, solve
 from scipy.sparse import csr_matrix, eye
-from scipy.sparse.csgraph import dijkstra, connected_components, shortest_path
+from scipy.sparse.csgraph import connected_components, shortest_path
 from scipy.spatial.distance import pdist, squareform
 from scipy.stats import spearmanr
 from threadpoolctl import threadpool_limits
 
 HERE = Path(__file__).resolve().parent
-REFERENCE = HERE / "data" / "bunny_comparison_3.npz"
-STEM = "comparison_bunny_embeddings_1"
-SEED, N, Q = 20261022, 2000, 24
-WIDTH, HEIGHT = 334, 224
+REFERENCE = HERE / "data" / "hole_comparison_3.npz"
+STEM = "comparison_hole_embeddings_1"
+WIDTH, HEIGHT = 334, 234
 NAVY, INK = "#17365D", "#2F475E"
-STYLE = {"font.family":"DejaVu Sans", "mathtext.fontset":"dejavusans", "pdf.fonttype":42}
+STYLE = {"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "pdf.fonttype": 42}
 PANELS = (
-    ("mesh", "Stanford Bunny"), ("PCA", "PCA"), ("CMDS", "Classical MDS"),
+    ("truth", "Intrinsic reference"), ("PCA", "PCA"), ("CMDS", "Classical MDS"),
     ("Isomap", "Isomap"), ("LLE", "LLE"), ("LE", "Laplacian eigenmaps"),
 )
 
 
-def sample_mesh(v, f):
-    edges = np.unique(np.sort(f[:, [0,1,1,2,2,0]].reshape(-1, 2), axis=1), axis=0)
-    i, j = edges.T
-    length = np.linalg.norm(v[i] - v[j], axis=1)
-    graph = csr_matrix((length, (i, j)), shape=(len(v), len(v)))
-    graph = graph + graph.T
-    _, labels = connected_components(graph, directed=False)
-    big = np.bincount(labels).argmax()
-    surface = labels == big
-    a,b,c = v[f].transpose(1,0,2)
-    area = np.linalg.norm(np.cross(b-a, c-a), axis=1) / 2
-    masses = np.bincount(f.ravel(), weights=np.repeat(area/3, 3), minlength=len(v))
-    masses[~surface] = 0
-    assert int(surface.sum()) == 34834 and np.all(surface[f[:, 0]])
-    ids = np.random.default_rng(SEED).choice(len(v), size=N, replace=False, p=masses/masses.sum())
-    # The uppermost vertex defines the reference landmark for display only.
-    tip = np.argmax(np.where(surface, v[:,1], -np.inf))
-    color = dijkstra(graph, indices=tip, directed=False)
-    assert np.isfinite(color[ids]).all() and len(np.unique(ids)) == N
-    return graph, dict(vertices=v, faces=f, indices=ids, tip=tip, edge_distance=color, x=v[ids])
-
-
-def surface_reference(graph, indices):
-    # Edge lengths approximate intrinsics, not exact continuous geodesics.
-    distances = np.empty((N, N))
-    for start in range(0, N, 64):
-        block = indices[start:start+64]
-        distances[start:start+len(block)] = dijkstra(graph, indices=block, directed=False)[:, indices]
-    assert np.isfinite(distances).all() and np.allclose(distances, distances.T)
-    distances = (distances + distances.T) / 2
-    np.fill_diagonal(distances, np.inf)
-    order = np.argsort(distances, axis=1, kind="stable")[:, :-1]
-    np.fill_diagonal(distances, 0)
-    ranks = np.zeros((N, N), dtype=np.int32)
-    ranks[np.arange(N)[:, None], order] = np.arange(1, N)
-    return dict(order=order, ranks=ranks, distances=distances)
+def simulate_roll(n=600, seed=20261022):
+    """Draw from the unrolled sheet outside the rectangular gap, then roll and rotate."""
+    grid = np.linspace(1.5 * np.pi, 3.5 * np.pi, 20000)
+    arc = 0.5 * (grid * np.sqrt(1 + grid**2) + np.arcsinh(grid))
+    rng = np.random.default_rng(seed)
+    batches = []
+    while sum(len(batch) for batch in batches) < n:
+        pairs = rng.uniform(size=(n, 2))
+        u0, v0 = pairs.T
+        inside = (0.35 < u0) & (u0 < 0.65) & (0.30 < v0) & (v0 < 0.70)
+        batches.append(pairs[~inside])
+    u = np.concatenate(batches)[:n]
+    s, h = (arc[-1] - arc[0]) * u[:, 0], 30 * (u[:, 1] - 0.5)
+    t = np.interp(s + arc[0], arc, grid)
+    clean = np.column_stack((t * np.cos(t), h, t * np.sin(t)))
+    rotation = np.linalg.qr(np.random.default_rng(seed + 100000).normal(size=(3, 3)))[0]
+    return {"x": clean @ rotation.T, "truth": np.column_stack((s, h)), "t": t}
 
 
 def classical_mds(distances: np.ndarray, dimension: int = 2) -> np.ndarray:
@@ -327,108 +301,81 @@ def neighborhood_scores(reference, y, ks=(10,)):
 
 
 def make_data(recompute=False):
-    """Use the reviewed coordinates or resample the original triangulation."""
-    with np.load(REFERENCE, allow_pickle=False) as archive:
-        if recompute:
-            with threadpool_limits(limits=1):
-                graph, data = sample_mesh(archive["vertices"], archive["faces"])
-                data.update(fit(data["x"].copy(), q=Q))
-                reference = surface_reference(graph, data["indices"])
-                scores = {}
-                for key, name in PANELS[1:]:
-                    result = neighborhood_scores(reference, data[key], (10,))
-                    row = result["10"]
-                    scores[name] = dict(T10=row["trustworthiness"], C10=row["continuity"],
-                                        Q10=row["overlap"], rho_D=result["distance_spearman"])
-        else:
+    if recompute:
+        with threadpool_limits(limits=1):
+            data = simulate_roll()
+            data.update(fit(data["x"]))
+    else:
+        with np.load(REFERENCE, allow_pickle=False) as archive:
             data = dict(archive)
-            saved = json.loads(REFERENCE.with_suffix(".json").read_text(encoding="utf-8"))
-            scores = saved["scores"]
-    np.testing.assert_array_equal(data["x"], data["vertices"][data["indices"]])
-    assert data["x"].shape == (N, 3) and len(np.unique(data["indices"])) == N
-    for key, _ in PANELS[1:]:
-        if data[key].shape != (N, 2) or not np.isfinite(data[key]).all():
-            raise ValueError(f"Invalid embedding: {key}")
-    return data, scores
+    for key in ("x", "t", *(k for k, _ in PANELS)):
+        shape = {"x": (600, 3), "t": (600,)}.get(key, (600, 2))
+        if data[key].shape != shape or not np.isfinite(data[key]).all():
+            raise ValueError(f"Invalid coordinates: {key}")
+    np.testing.assert_allclose(np.linalg.norm(data["x"], axis=1),
+                               np.hypot(data["t"], data["truth"][:, 1]), atol=1e-10)
+    return data
 
 
-def report(scores):
-    return dict(figure="14.3", n=N, central_scale=Q, sample_seed=SEED, fit_seed=0,
-                source="Stanford University Computer Graphics Laboratory",
-                repository="https://graphics.stanford.edu/data/3Dscanrep/",
-                mesh="bunny/reconstruction/bun_zipper.ply",
-                source_archive_sha256="a5720bd96d158df403d153381b8411a727a1d73cff2f33dc9b212d6f75455b84",
-                reference="Shortest paths along the full mesh edges, weighted by Euclidean length.",
+def report(data):
+    reference = ranked_geometry(data["truth"])
+    scores = {}
+    for key, name in PANELS[1:]:
+        result = neighborhood_scores(reference, data[key])
+        scores[name] = dict(T10=result["10"]["trustworthiness"],
+                            C10=result["10"]["continuity"],
+                            Q10=result["10"]["overlap"],
+                            rho_D=result["distance_spearman"])
+    return dict(figure="14.3", n=600, simulation_seed=20261022, fit_seed=0,
+                reference="straight-line distance in unrolled arc length and height",
+                gap_u=[0.35, 0.65], gap_v=[0.30, 0.70], central_scale=24, dimension=2,
                 scores=scores)
 
 
-CREDIT = "Stanford Bunny: Stanford University Computer Graphics Laboratory."
-
-
-def draw_mesh(ax, v, f, c, azimuth=12, elevation=7):
-    """Orthographic projection of the original surface, not a fitted embedding."""
-    a, b = np.deg2rad([azimuth, elevation])
-    right = np.array([np.cos(a), 0, np.sin(a)])
-    front = np.array([-np.sin(a)*np.cos(b), np.sin(b), np.cos(a)*np.cos(b)])
-    display = (v - v.mean(0)) @ np.stack([right, np.cross(front, right), front]).T
-    faces = display[f]
-    normal = np.cross(faces[:,1] - faces[:,0], faces[:,2] - faces[:,0])
-    normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-12)
-    normal *= np.where(normal[:,2:] >= 0, 1, -1)
-    light = np.array([-0.38, 0.58, 0.72])
-    shade = 0.56 + 0.5 * np.maximum(0, normal @ light)
-    rgb = plt.colormaps["viridis"](c[f].mean(axis=1))[:, :3]
-    rgb = np.clip(rgb * shade[:,None] + 0.025, 0, 1)
-    idx = np.argsort(faces[:,:,2].mean(axis=1))
-    triangles = PolyCollection(faces[idx,:,:2], facecolors=rgb[idx], edgecolors="none",
-                               linewidths=0, antialiased=False, rasterized=True)
-    ax.add_collection(triangles)
-    ax.autoscale_view()
-    ax.margins(0.025)
-
-
-def axes_at(fig,x,y,w,h):
-    return fig.add_axes([x/WIDTH, y/HEIGHT, w/WIDTH, h/HEIGHT])
+def axes_at(fig, x, y, w, h):
+    return fig.add_axes([x / WIDTH, y / HEIGHT, w / WIDTH, h / HEIGHT])
 
 
 def draw(data):
-    vertices, faces, indices = (data[key] for key in ("vertices", "faces", "indices"))
-    distance = data["edge_distance"]
-    c = distance / np.max(distance[np.isfinite(distance)])
-    assert np.isfinite(c[indices]).all()
     fig = plt.figure(figsize=(WIDTH/72, HEIGHT/72), facecolor="white")
-    for j,(key, title) in enumerate(PANELS):
+    norm = plt.Normalize(data["t"].min(), data["t"].max())
+    axes, labels = {}, []
+    for j, (key, title) in enumerate(PANELS):
         row, col = divmod(j, 3)
-        cx, base = 56 + 111*col, HEIGHT - 98 - row*100
-        fig.text(cx/WIDTH, (base+89)/HEIGHT, title, color=NAVY, size=8.55,
-                 weight="bold", ha="center", va="center")
-        ax = axes_at(fig, cx-52, base, 104, 79)
+        cx = 56 + 111 * col
+        base = 136 - row * 100
+        labels.append(fig.text(cx / WIDTH, (base + 89) / HEIGHT, title,
+                               ha="center", va="center", color=NAVY, weight="bold", size=8.55))
+        ax = axes[key] = axes_at(fig, cx - 52, base, 104, 79)
+        y = data[key]
+        ax.scatter(*y.T, c=data["t"], norm=norm, cmap="viridis", s=3.55,
+                   alpha=0.86, linewidths=0, edgecolors="none")
+        if key == "truth":
+            # The sampling rectangle is specified in normalized arc length and height.
+            ends = np.pi * np.array([1.5, 3.5])
+            arc = 0.5 * (ends * np.sqrt(1 + ends**2) + np.arcsinh(ends))
+            length = arc[1] - arc[0]
+            ax.add_patch(Rectangle((0.35 * length, -6), 0.30 * length, 12,
+                                   fill=False, lw=0.72, ls=(0, (2.2, 1.5)),
+                                   ec=INK, zorder=3))
         ax.set_aspect("equal", adjustable="box")
+        ax.margins(0.04)
         ax.set_axis_off()
-        if key == "mesh":
-            draw_mesh(ax, vertices, faces, c)
-        else:
-            y = data[key]
-            assert y.shape == (len(indices), 2) and np.isfinite(y).all()
-            ax.scatter(*y.T, c=c[indices], vmin=0, vmax=1, cmap="viridis", s=1.78,
-                       alpha=0.84, linewidths=0, edgecolors="none")
-            ax.margins(0.04)
 
-    cax = axes_at(fig, 73, 14, 188, 5.2)
-    bar = fig.colorbar(plt.cm.ScalarMappable(norm=plt.Normalize(0,1), cmap="viridis"),
-                       cax=cax, orientation="horizontal", ticks=np.linspace(0,1,5))
+    cax = axes_at(fig, 73, 24, 188, 5.2)
+    bar = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap="viridis"), cax=cax,
+                       orientation="horizontal", ticks=np.arange(5, 11))
     bar.outline.set_visible(False)
-    bar.set_ticklabels(["0", "0.25", "0.50", "0.75", "1"])
     bar.ax.tick_params(labelsize=7.3, length=2, width=0.65, pad=1.1, colors=INK)
     plt.setp(bar.ax.get_xticklabels(), weight="bold")
+    bar.set_label(r"Roll parameter $t$", weight="bold", fontsize=8, color=INK, labelpad=1.3)
     fig.canvas.draw()
-    labels = list(fig.texts) + bar.ax.get_xticklabels()
-    boxes = [label.get_window_extent() for label in labels]
-    for i,box in enumerate(boxes):
-        assert box.x0 >= 0 and box.y0 >= 0 and box.x1 <= fig.bbox.width and box.y1 <= fig.bbox.height
-        assert not any(box.overlaps(other) for other in boxes[:i])
-    for ax in fig.axes[:6]:
-        assert np.isclose(*np.diag(ax.transData.get_matrix())[:2])
+    renderer = fig.canvas.get_renderer()
+    for label in labels:
+        assert label.get_window_extent(renderer).width * 72 / fig.dpi < 108, label.get_text()
+    for ax in axes.values():
+        sx, sy = np.diag(ax.transData.get_matrix())[:2]
+        assert np.isclose(sx, sy)
     return fig
 
 
@@ -454,7 +401,7 @@ def main(output_dir="outputs", *, cmyk=False, recompute=False):
     if (out / "data").resolve() == REFERENCE.parent:
         raise ValueError("Choose an output directory separate from the supplied data.")
     (out / "data").mkdir(parents=True, exist_ok=True)
-    data, scores = make_data(recompute)
+    data = make_data(recompute)
     pdf = out / (STEM + ".pdf")
     with plt.rc_context(STYLE):
         fig = draw(data)
@@ -462,16 +409,16 @@ def main(output_dir="outputs", *, cmyk=False, recompute=False):
             if cmyk:
                 with tempfile.TemporaryDirectory(dir=out) as temp:
                     rgb = Path(temp) / "source.pdf"
-                    fig.savefig(rgb, dpi=600, metadata={"Subject": CREDIT})
+                    fig.savefig(rgb)
                     to_cmyk(rgb, pdf)
             else:
-                fig.savefig(pdf, dpi=600, metadata={"Subject": CREDIT})
-            fig.savefig(pdf.with_suffix(".png"), dpi=320, metadata={"Description": CREDIT})
+                fig.savefig(pdf)
+            fig.savefig(pdf.with_suffix(".png"), dpi=300)
         finally:
             plt.close(fig)
     np.savez_compressed(out / "data" / REFERENCE.name, **data)
     metrics = out / "data" / REFERENCE.with_suffix(".json").name
-    metrics.write_text(json.dumps(report(scores), indent=2) + "\n", encoding="utf-8")
+    metrics.write_text(json.dumps(report(data), indent=2) + "\n", encoding="utf-8")
     return pdf
 
 
@@ -479,7 +426,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs"))
     parser.add_argument("--recompute", action="store_true",
-                        help="Resample the Bunny, refit all five maps and recompute the four scores.")
+                        help="Regenerate the Swiss roll and refit all five embeddings.")
     color = parser.add_mutually_exclusive_group()
     color.add_argument("--rgb", dest="cmyk", action="store_false")
     color.add_argument("--cmyk", dest="cmyk", action="store_true")

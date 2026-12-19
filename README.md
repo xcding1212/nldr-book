@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.4.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.6.
 
 ## Website
 
@@ -402,12 +402,23 @@ then rebuild and check the catalog.
 
 ## Reproduce Figures 14.3 and 14.4
 
+The two examples share 600 points on a Swiss roll with a rectangular
+sampling gap. In `docs/examples/figure-14-3/` or `docs/examples/figure-14-4/`,
+install the requirements and run `python figure_14_3.py --rgb` or
+`python figure_14_4.py --rgb`. Add `--recompute` to regenerate the
+sample and fit the five methods. Scores use straight-line distances
+in the unrolled sheet rather than paths around the missing region.
+Package both with
+`python tools/prepare_swiss_comparison.py --dataset hole --numerical-dir PATH --figure-dir PATH`.
+
+## Reproduce Figures 14.5 and 14.6
+
 The Stanford Bunny is courtesy of the [Stanford University Computer Graphics
 Laboratory](https://graphics.stanford.edu/data/3Dscanrep/). Each example
 contains the reconstructed mesh, sample indices, scores and five fits.
-Install the requirements in `docs/examples/figure-14-3/` or
-`docs/examples/figure-14-4/` and run `python figure_14_3.py --rgb` or
-`python figure_14_4.py --rgb`, respectively. Use `--recompute` to repeat
+Install the requirements in `docs/examples/figure-14-5/` or
+`docs/examples/figure-14-6/` and run `python figure_14_5.py --rgb` or
+`python figure_14_6.py --rgb`, respectively. Use `--recompute` to repeat
 the sampling, fitting and full-mesh shortest-path evaluation.
 Package both with
 `python tools/prepare_swiss_comparison.py --dataset bunny --numerical-dir PATH --figure-dir PATH`.

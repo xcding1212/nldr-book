@@ -1,0 +1,41 @@
+Figure 14.6: t-SNE, UMAP, diffusion maps, LTSA and Hessian LLE on the Stanford Bunny
+
+Stanford Bunny. Credit: Stanford University Computer Graphics Laboratory.
+Source and terms: https://graphics.stanford.edu/data/3Dscanrep/
+Archive: https://graphics.stanford.edu/pub/3Dscanrep/bunny.tar.gz
+Archive SHA-256:
+a5720bd96d158df403d153381b8411a727a1d73cff2f33dc9b212d6f75455b84
+Reconstruction: bunny/reconstruction/bun_zipper.ply
+
+Stanford allows free redistribution and scholarly use with credit.
+Refer to the repository for its conditions, including restrictions on
+other commercial uses. This example does not relicense the mesh.
+
+The NPZ contains all 35,947 vertex coordinates and 69,451 triangles
+of the reconstructed mesh. There are 34,834 vertices in the connected
+surface. The 1,113 unused vertices have zero sampling mass. A weighted
+sample of 2,000 vertices is drawn without replacement with seed 20261022.
+Each vertex gets one third of the total area of incident triangles.
+The original indices, 3D input x and five raw 2D fits are included.
+
+Colors show Euclidean-length mesh-edge distances from the highest
+vertex (index 23637, zero-based), divided by the largest finite such
+distance. Neither colors nor mesh connectivity are inputs to fitting.
+The reference for all scores consists of shortest paths between
+sampled vertices along edges of the full mesh, including unsampled
+vertices. These approximate, but do not equal, continuous geodesics.
+
+Barnes-Hut t-SNE uses perplexity 24, random initialization, automatic
+learning rate, early exaggeration 12, angle 0.5 and up to 1,000 steps.
+UMAP uses 25 slots including self, PCA initialization, min_dist 0.1,
+spread 1 and 500 epochs. Both use seed zero. Diffusion maps (DM) uses
+the full Gaussian kernel with bandwidth the median 24th-neighbor
+distance divided by sqrt(2), diagonal ones, alpha 1 and time 1.
+LTSA and Hessian LLE (HLLE) use the same 25-point patches (center plus
+24 neighbors) with two tangent dimensions and two output coordinates.
+
+Scores in the JSON file: trustworthiness (T10), continuity (C10),
+mean overlap of ten nearest neighbors (Q10), and Spearman correlation
+of all unordered pairs of distances (rho_D). Rankings exclude the
+point itself, breaking ties by sample index. Coordinates are not
+aligned or rescaled to match the reference.

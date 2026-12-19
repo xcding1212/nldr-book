@@ -1,41 +1,30 @@
-Figure 14.4: t-SNE, UMAP, diffusion maps, LTSA and Hessian LLE on the Stanford Bunny
+Figure 14.4: Swiss roll with a sampling gap: t-SNE through Hessian LLE
 
-Stanford Bunny. Credit: Stanford University Computer Graphics Laboratory.
-Source and terms: https://graphics.stanford.edu/data/3Dscanrep/
-Archive: https://graphics.stanford.edu/pub/3Dscanrep/bunny.tar.gz
-Archive SHA-256:
-a5720bd96d158df403d153381b8411a727a1d73cff2f33dc9b212d6f75455b84
-Reconstruction: bunny/reconstruction/bun_zipper.ply
+Draw pairs (u,v) uniformly from the unit square using seed 20261022.
+Reject 0.35 < u < 0.65 and 0.30 < v < 0.70 simultaneously until
+600 observations have been accepted. The gap covers 12% of the area.
+The dashed rectangle is drawn only in the unrolled reference.
+Normalized arc length u is converted to the roll parameter t using
+20,000 grid points on [1.5*pi,3.5*pi]. Height is h = 30*v - 15.
+The input x is (t*cos(t),h,t*sin(t)) after an orthogonal rotation.
+Only x enters fitting. Colors encode t. Scores use straight-line
+distances in unrolled arc length and height, not detours around
+the gap and not distances in the normalized unit square.
 
-Stanford allows free redistribution and scholarly use with credit.
-Refer to the repository for its conditions, including restrictions on
-other commercial uses. This example does not relicense the mesh.
-
-The NPZ contains all 35,947 vertex coordinates and 69,451 triangles
-of the reconstructed mesh. There are 34,834 vertices in the connected
-surface. The 1,113 unused vertices have zero sampling mass. A weighted
-sample of 2,000 vertices is drawn without replacement with seed 20261022.
-Each vertex gets one third of the total area of incident triangles.
-The original indices, 3D input x and five raw 2D fits are included.
-
-Colors show Euclidean-length mesh-edge distances from the highest
-vertex (index 23637, zero-based), divided by the largest finite such
-distance. Neither colors nor mesh connectivity are inputs to fitting.
-The reference for all scores consists of shortest paths between
-sampled vertices along edges of the full mesh, including unsampled
-vertices. These approximate, but do not equal, continuous geodesics.
-
+The NPZ contains x, truth, t and five raw 600-by-2 coordinate arrays:
+t-SNE, UMAP, DM (diffusion maps), LTSA, HLLE (Hessian LLE).
 Barnes-Hut t-SNE uses perplexity 24, random initialization, automatic
-learning rate, early exaggeration 12, angle 0.5 and up to 1,000 steps.
+learning rate, early exaggeration 12, angle 0.5 and up to 1000 steps.
 UMAP uses 25 slots including self, PCA initialization, min_dist 0.1,
-spread 1 and 500 epochs. Both use seed zero. Diffusion maps (DM) uses
-the full Gaussian kernel with bandwidth the median 24th-neighbor
-distance divided by sqrt(2), diagonal ones, alpha 1 and time 1.
-LTSA and Hessian LLE (HLLE) use the same 25-point patches (center plus
-24 neighbors) with two tangent dimensions and two output coordinates.
+spread 1 and 500 epochs. Both stochastic methods use seed zero.
+Diffusion maps uses a full Gaussian kernel with diagonal ones, sigma
+equal to the median 24th-neighbor distance divided by sqrt(2), alpha 1
+and time 1. LTSA and Hessian LLE use the same 25-point patches (center
+plus 24 neighbors) and tangent dimension two.
 
-Scores in the JSON file: trustworthiness (T10), continuity (C10),
-mean overlap of ten nearest neighbors (Q10), and Spearman correlation
-of all unordered pairs of distances (rho_D). Rankings exclude the
-point itself, breaking ties by sample index. Coordinates are not
-aligned or rescaled to match the reference.
+The JSON reports trustworthiness (T10), continuity (C10), average
+neighbor overlap (Q10) and Spearman correlation of pairwise distances
+(rho_D) relative to truth. Neighbor ranks exclude self and break ties
+by observation index. All scores use all 600 points. Plot limits differ
+between panels, with equal units within each panel. No reference
+alignment or post-fit rescaling is used. No external data are needed.
