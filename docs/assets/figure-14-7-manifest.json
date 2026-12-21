@@ -1,0 +1,25 @@
+{
+  "figure": "14.7",
+  "samples_per_condition": 20,
+  "seed": 20261022,
+  "conditions": 15,
+  "q": 24,
+  "evaluation_neighbors": 10,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-14-7.png": "aa94da554831a897c7debbaa9c17f8380ea3e89a922519391e209f444bc1ba9a",
+    "assets/figure-14-7-uneven-1.png": "5c788523e929998521b664b4b603f0dbc1cc23bf96228b663762b5f7764b93d0",
+    "assets/figure-14-7-uneven-2.png": "16c420698e83b13c93d9a05914a59b3487b12fd2461a1cd2e5c829d8633cf9c5",
+    "examples/figure-14-7/figure_14_7.py": "7d91631fdbd2dabb7ddb2dea35618f5eaa236611d9fc2c41c546393b8f7f3a87",
+    "examples/figure-14-7/figure_14_7.ipynb": "6745b6de3c658c41c78d3aed410bdbd98a1962510a13db82c59e6b04f739e4b8",
+    "examples/figure-14-7/swiss_methods.py": "d4c6c47cc191d9ab17ba589257c703ba50ce4953fed481ef9876f32a774448fd",
+    "examples/figure-14-7/uneven.py": "ea2ae18eb35a0629a8832ca8dcbe374fde5ed4757255c8f6b6c82abefe5cd7f1",
+    "examples/figure-14-7/uneven.ipynb": "5bcc2c606c40aaca245033fc40ac17afebeaa01925d71408e3d2c00b9943b6f5",
+    "examples/figure-14-7/requirements.txt": "51810a0e4ecd3b8461b6b501bcf6a171e33d3e2825ea7b9dde807bf0404ec563",
+    "examples/figure-14-7/README.txt": "9c713cc7b956a2f0590b040fe91f2ac07feb121fc2eff47f676ecd079dd32823",
+    "examples/figure-14-7/DATA_SOURCE.txt": "9440a6b036547500fbb03568a139ddf0e391836a67b9cdbe40b82429b167ac7a",
+    "examples/figure-14-7/data/scores.csv": "e5b9bd66224b727d8af159207a8bbd52661309b4b27738852f5d4a9636ca73fe",
+    "examples/figure-14-7/data/summary.csv": "a6d5fc9c487d86441fa625b88a780d541ed92e3de674e2c887686d41662a7521",
+    "examples/figure-14-7/data/uneven.npz": "7a02e13992d354e583d50bf037e0c224ee7cacf01bc47085f52c186fbd6b0d38"
+  }
+}

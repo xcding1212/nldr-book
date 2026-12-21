@@ -964,6 +964,38 @@
       "recompute_heading": "Resample the Bunny and refit",
       "recompute_note": "The script draws the same sample with seed 20261022 and refits the five methods in Figure 14.6. Computing the mesh distances and new scores can take several minutes. The default command uses the reviewed coordinates.",
       "recompute_command_label": "Recompute all five embeddings"
+    },
+    {
+      "number": "14.7",
+      "slug": "figure-14-7",
+      "chapter": 14,
+      "chapter_title": "Comparative Study",
+      "title": "Swiss roll: sensitivity of neighborhood recovery",
+      "summary": "How do noise, sample size and ambient dimension affect the recovery of ten nearest neighbors? Two companion figures show uneven sampling.",
+      "tags": ["Swiss roll", "noise", "sample size", "dimension", "Q10", "uneven sampling", "density", "PCA", "MDS", "Isomap", "LLE", "Laplacian eigenmaps", "t-SNE", "UMAP", "diffusion maps", "LTSA", "Hessian LLE"],
+      "stem": "figure_14_7",
+      "image": "assets/figure-14-7.png",
+      "width": 1391,
+      "height": 1366,
+      "alt": "Nine plots compare mean ten-neighbor overlap. Most curves fall as noise increases. Changes with sample size and ambient dimension depend on the method. Hessian LLE has a wide band at larger sample sizes.",
+      "caption": "The columns vary noise standard deviation, sample size and ambient dimension, respectively, under uniform sampling. The dimension axis is logarithmic. Each marker averages 20 samples; bands extend one sample standard deviation on either side. PCA and classical MDS coincide in every run.",
+      "facts": ["10 methods", "20 samples per setting", "Uniform and uneven sampling"],
+      "notes": ["A score of 0.6 means that the map retains six of the ten closest neighbors on the unrolled sheet on average. The colors and symbols identify different methods in each row.", "At 600 points in three dimensions, mean overlap for t-SNE falls from 0.863 to 0.340 as the noise standard deviation increases from zero to two. This measures local recovery, not the geometry of the entire roll.", "The two supplements below use the same 600 noiseless observations. Color indicates position along the roll. Only the sampling density changes from the uniform design of Figures 14.1 and 14.2. The surface has no missing region."],
+      "data_note": "The download includes all 300 sets of scores, summary statistics, and the first uneven sample with its ten embeddings. The simulation uses seeds 20261022 through 20261041, paired across settings. All fits use the central setting q = 24 and a fixed optimizer seed. No external dataset is required.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Uneven sampling: PCA through Laplacian eigenmaps", "path": "assets/figure-14-7-uneven-1.png"},
+        {"label": "Uneven sampling: t-SNE through Hessian LLE", "path": "assets/figure-14-7-uneven-2.png"},
+        {"label": "Uneven sampling notebook (.ipynb)", "path": "examples/figure-14-7/uneven.ipynb"},
+        {"label": "Uneven sampling script (.py)", "path": "examples/figure-14-7/uneven.py"},
+        {"label": "Summary statistics (.csv)", "path": "examples/figure-14-7/data/summary.csv"},
+        {"label": "Individual scores (.csv)", "path": "examples/figure-14-7/data/scores.csv"},
+        {"label": "Simulation details", "path": "examples/figure-14-7/DATA_SOURCE.txt"}
+      ],
+      "recompute": true,
+      "recompute_heading": "Run the simulation study",
+      "recompute_note": "The default command draws the curves from stored scores. Run python uneven.py --rgb to draw both supplementary figures. Adding --recompute to uneven.py refits just that sample. The command below runs 3,000 fits and can take a long time.",
+      "recompute_command_label": "Refit all 15 settings"
     }
   ]
 }

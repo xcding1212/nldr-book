@@ -1,0 +1,25 @@
+Source: simulations for Chapter 14 of Xiucai Ding's book on nonlinear
+dimension reduction. No external dataset or human observations are used.
+
+The noiseless roll is (t cos(t), h, t sin(t)), 1.5 pi <= t <= 3.5 pi.
+The reference consists of arc length from the lower endpoint and height h.
+Uniform samples are uniform in arc length and in height (-15 to 15).
+Uneven samples change only normalized arc length: 35% uniform and 65%
+Beta(2,5) in distribution. The embedding in p dimensions uses orthonormal
+columns drawn by QR, followed by independent N(0,tau^2) noise per coordinate.
+Simulation seeds 20261022 through 20261041 are shared across conditions.
+Add 100000 for the rotation and 200000 for the noise. Fitting uses q=24,
+output dimension two and optimizer seed zero, as in Figures 14.1 and 14.2.
+
+data/scores.csv: one row per setting and replicate, with the mean fraction
+of the ten closest reference neighbors retained in each map. Self is excluded;
+ties are resolved by index. PCA and classical MDS (CMDS) have equal scores
+on every sample. LE = Laplacian eigenmaps, DM = diffusion maps, HLLE =
+Hessian LLE. There are 300 rows. The condition n300 is an additional clean
+control, not the p=20 noisy n300p20 point of the sample-size curve.
+data/summary.csv: mean and sample SD (denominator 19) of those 20 scores
+for each setting and method. Shading is not a confidence interval.
+data/uneven.npz: first uneven sample (seed 20261022), observations x, true
+unrolled coordinates truth, color t, and ten maps keyed by method. The
+reference and colors are not inputs to the fits. All points are shown.
+The maps use individual ranges and equal physical units within each panel.
