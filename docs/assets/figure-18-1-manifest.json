@@ -1,0 +1,98 @@
+{
+  "runs": [
+    {
+      "n": 12,
+      "spacing": 0.5235987755982988,
+      "eigenvalues": [
+        1.0230489806916416,
+        1.0230489806916447
+      ],
+      "eigenvalue_error": 0.023048980691644738,
+      "eigenvalue_formula_error": 2.220446049250313e-15,
+      "projector_hs": 0.021105324389050297,
+      "aligned_l2_f": 0.014923925740451656,
+      "solver_absolute_f": 8.349408050631825e-15,
+      "solver_relative_f": 1.3488283549243298e-16,
+      "lifted_orthogonality_error": 8.881784197001252e-16
+    },
+    {
+      "n": 24,
+      "spacing": 0.2617993877991494,
+      "eigenvalues": [
+        1.005724533753023,
+        1.0057245337530405
+      ],
+      "eigenvalue_error": 0.005724533753040495,
+      "eigenvalue_formula_error": 1.3100631690576847e-14,
+      "projector_hs": 0.005150335667386228,
+      "aligned_l2_f": 0.0036418402946551565,
+      "solver_absolute_f": 7.066191448583811e-14,
+      "solver_relative_f": 2.8538188963145796e-16,
+      "lifted_orthogonality_error": 6.661338147750939e-16
+    },
+    {
+      "n": 48,
+      "spacing": 0.1308996938995747,
+      "eigenvalues": [
+        1.0014287082892699,
+        1.0014287082892883
+      ],
+      "eigenvalue_error": 0.0014287082892883163,
+      "eigenvalue_formula_error": 1.2079226507921703e-13,
+      "projector_hs": 0.0012797535341734444,
+      "aligned_l2_f": 0.000904922448575684,
+      "solver_absolute_f": 4.397180332746211e-13,
+      "solver_relative_f": 4.4397170722741176e-16,
+      "lifted_orthogonality_error": 8.881784197001252e-16
+    },
+    {
+      "n": 96,
+      "spacing": 0.06544984694978735,
+      "eigenvalues": [
+        1.0003570244887883,
+        1.0003570244889997
+      ],
+      "eigenvalue_error": 0.00035702448899965766,
+      "eigenvalue_formula_error": 2.4424906541753444e-13,
+      "projector_hs": 0.00031944967924405,
+      "aligned_l2_f": 0.00022588503516168319,
+      "solver_absolute_f": 2.5417400510042228e-12,
+      "solver_relative_f": 6.415819823040241e-16,
+      "lifted_orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "n": 192,
+      "spacing": 0.032724923474893676,
+      "eigenvalues": [
+        1.0000892465696865,
+        1.000089246570194
+      ],
+      "eigenvalue_error": 8.924657019404592e-05,
+      "eigenvalue_formula_error": 3.4927616354707425e-13,
+      "projector_hs": 7.983188665035307e-05,
+      "aligned_l2_f": 5.644966841662312e-05,
+      "solver_absolute_f": 1.0997799070900386e-11,
+      "solver_relative_f": 6.940117387399486e-16,
+      "lifted_orthogonality_error": 6.661338147750939e-16
+    }
+  ],
+  "quadrature_points_per_cell": 12,
+  "measure": "dtheta/(2*pi)",
+  "basis_rotation_mesh": 24,
+  "maximum_solver_relative_f": 6.940117387399486e-16,
+  "rotation_aligned_error_spread": 2.6454533008646308e-17,
+  "unaligned_error_at_90": 2.0000000000000004,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-18-1.png": "eb21b3967133fc8637622d5c5d0003bc887633d74e033ce94bf85532a938d71b",
+    "examples/figure-18-1/figure_18_1.py": "da95b9211a2ad412fe9ade51d7ad1f9e8c866dd10d721c2a0964ee918df8243c",
+    "examples/figure-18-1/figure_18_1.ipynb": "0511de930c395155c5385fcbd75cd83f9d98b59665c1ea250e9f7c2a45e966bb",
+    "examples/figure-18-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-18-1/README.txt": "d619d0a411ca0b894775100ccd28b40f4ee105d50e090b3726a89d64ac6e89d7",
+    "examples/figure-18-1/DATA_SOURCE.txt": "9bcaab2b32eee012054e8626ba8b52dbb884e5f811a7d4446940e5c87865091a",
+    "examples/figure-18-1/data/circle.npz": "7473c8ba97a4c30ceaa6c794eabf0967aefaab76d0248123b3a6c8de1084ff65",
+    "examples/figure-18-1/data/circle.json": "23747ea0c79eefc3ba90297ef467965d885e58410b93c822a3a92c51c6a4cf4f",
+    "examples/figure-18-1/data/mesh_errors.csv": "93eedbd42fa5ebf81504f3e4fdbb4079634bbf9803d6adc772b860c3abdf16dd",
+    "examples/figure-18-1/data/basis_rotation.csv": "adce071cf322be272e1c5012ef8f97aa0ed4e2caded029cd67a9f4a528a85f93"
+  }
+}

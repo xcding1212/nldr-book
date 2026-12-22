@@ -1367,6 +1367,37 @@
         {"label": "Cylinder coordinates and Hessian arrays (.npz)", "path": "examples/figure-17-2/data/cylinder.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "18.1",
+      "slug": "figure-18-1",
+      "chapter": 18,
+      "chapter_title": "Spectral Approximation and Perturbation",
+      "title": "Spectral approximation and basis rotation on the circle",
+      "summary": "Refine a periodic mesh, then hold the mesh fixed and rotate a basis. Which errors come from discretization, and which depend on the choice of coordinates?",
+      "tags": ["spectral approximation", "eigenvalue", "eigenspace", "basis rotation", "orthogonal alignment", "projector", "periodic mesh", "finite elements", "Hilbert-Schmidt", "Fourier", "Procrustes"],
+      "stem": "figure_18_1",
+      "image": "assets/figure-18-1.png",
+      "width": 1391,
+      "height": 1295,
+      "alt": "A circle with twelve nodes has one arc highlighted. On logarithmic axes both mesh errors fall with slope close to minus two. A pair of orthonormal arrows rotates within a plane. At 24 nodes the raw basis error rises to 2 while the aligned error stays near 0.00364.",
+      "caption": "In (a), h is the arc length between adjacent nodes. In (b), doubling the number of nodes reduces both errors by about a factor of four. In (c), the two bases span the same plane. In (d), the mesh stays fixed while the basis rotates. Orthogonal alignment removes the effect of rotation but leaves the discretization error.",
+      "facts": ["5 mesh sizes", "2 retained modes", "81 rotation angles"],
+      "notes": [
+        "The first nonconstant eigenvalue on the unit circle is 1, with sine and cosine modes. To compare the discrete and exact eigenspaces, interpolate the nodal values into functions on the same circle. The two projectors can then be compared in the same function space.",
+        "The slope triangle in (b) shows a reference slope of minus two on logarithmic axes. The errors are deterministic mesh errors, not estimates from random samples.",
+        "At 24 nodes, first align the lifted basis with the normalized Fourier basis. After a 90-degree rotation, the error measured without realignment is 2. Aligning again gives the same error of about 0.00364 as at zero degrees. The numerical eigenspace itself never changed."
+      ],
+      "data_note": "The script uses periodic piecewise linear elements, a consistent mass matrix and 12-point Gauss quadrature per mesh cell. The notebook checks that the rotation shown in (c) preserves the projector. All inputs are generated locally.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Errors on the five meshes (.csv)", "path": "examples/figure-18-1/data/mesh_errors.csv"},
+        {"label": "Basis errors at 81 rotation angles (.csv)", "path": "examples/figure-18-1/data/basis_rotation.csv"},
+        {"label": "Experiment notes", "path": "examples/figure-18-1/DATA_SOURCE.txt"},
+        {"label": "Error and solver diagnostics (.json)", "path": "examples/figure-18-1/data/circle.json"},
+        {"label": "Matrices, quadrature and lifted bases (.npz)", "path": "examples/figure-18-1/data/circle.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

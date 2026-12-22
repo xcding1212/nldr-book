@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, and 17.1-17.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, and 18.1.
 
 ## Website
 
@@ -532,6 +532,15 @@ the cylinder, paired coordinate axes, and four angular curves in
 `outputs/data/angular_curves.csv` and check the Hessian components.
 To package the reviewed result, run
 `python tools/prepare_figure_17_2.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figure 18.1
+
+Install the requirements in `docs/examples/figure-18-1/` and run
+`python figure_18_1.py --rgb` there. The script and notebook regenerate
+the circle experiment, including `outputs/data/mesh_errors.csv` and
+`outputs/data/basis_rotation.csv`.
+To package the reviewed result, run
+`python tools/prepare_figure_18_1.py --figure-dir PATH --preview PNG`.
 
 ## Updates
 

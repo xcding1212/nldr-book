@@ -1,0 +1,85 @@
+{
+  "runs": [
+    {
+      "n": 12,
+      "spacing": 0.5235987755982988,
+      "eigenvalues": [
+        1.0230489806916416,
+        1.0230489806916447
+      ],
+      "eigenvalue_error": 0.023048980691644738,
+      "eigenvalue_formula_error": 2.220446049250313e-15,
+      "projector_hs": 0.021105324389050297,
+      "aligned_l2_f": 0.014923925740451656,
+      "solver_absolute_f": 8.349408050631825e-15,
+      "solver_relative_f": 1.3488283549243298e-16,
+      "lifted_orthogonality_error": 8.881784197001252e-16
+    },
+    {
+      "n": 24,
+      "spacing": 0.2617993877991494,
+      "eigenvalues": [
+        1.005724533753023,
+        1.0057245337530405
+      ],
+      "eigenvalue_error": 0.005724533753040495,
+      "eigenvalue_formula_error": 1.3100631690576847e-14,
+      "projector_hs": 0.005150335667386228,
+      "aligned_l2_f": 0.0036418402946551565,
+      "solver_absolute_f": 7.066191448583811e-14,
+      "solver_relative_f": 2.8538188963145796e-16,
+      "lifted_orthogonality_error": 6.661338147750939e-16
+    },
+    {
+      "n": 48,
+      "spacing": 0.1308996938995747,
+      "eigenvalues": [
+        1.0014287082892699,
+        1.0014287082892883
+      ],
+      "eigenvalue_error": 0.0014287082892883163,
+      "eigenvalue_formula_error": 1.2079226507921703e-13,
+      "projector_hs": 0.0012797535341734444,
+      "aligned_l2_f": 0.000904922448575684,
+      "solver_absolute_f": 4.397180332746211e-13,
+      "solver_relative_f": 4.4397170722741176e-16,
+      "lifted_orthogonality_error": 8.881784197001252e-16
+    },
+    {
+      "n": 96,
+      "spacing": 0.06544984694978735,
+      "eigenvalues": [
+        1.0003570244887883,
+        1.0003570244889997
+      ],
+      "eigenvalue_error": 0.00035702448899965766,
+      "eigenvalue_formula_error": 2.4424906541753444e-13,
+      "projector_hs": 0.00031944967924405,
+      "aligned_l2_f": 0.00022588503516168319,
+      "solver_absolute_f": 2.5417400510042228e-12,
+      "solver_relative_f": 6.415819823040241e-16,
+      "lifted_orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "n": 192,
+      "spacing": 0.032724923474893676,
+      "eigenvalues": [
+        1.0000892465696865,
+        1.000089246570194
+      ],
+      "eigenvalue_error": 8.924657019404592e-05,
+      "eigenvalue_formula_error": 3.4927616354707425e-13,
+      "projector_hs": 7.983188665035307e-05,
+      "aligned_l2_f": 5.644966841662312e-05,
+      "solver_absolute_f": 1.0997799070900386e-11,
+      "solver_relative_f": 6.940117387399486e-16,
+      "lifted_orthogonality_error": 6.661338147750939e-16
+    }
+  ],
+  "quadrature_points_per_cell": 12,
+  "measure": "dtheta/(2*pi)",
+  "basis_rotation_mesh": 24,
+  "maximum_solver_relative_f": 6.940117387399486e-16,
+  "rotation_aligned_error_spread": 2.6454533008646308e-17,
+  "unaligned_error_at_90": 2.0000000000000004
+}

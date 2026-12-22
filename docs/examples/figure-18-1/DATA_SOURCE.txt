@@ -1,0 +1,29 @@
+Figure 18.1 | Deterministic finite-element experiment on the unit circle
+
+Approximate the periodic operator -d^2/dtheta^2 with measure dtheta/(2*pi).
+For N = 12, 24, 48, 96, 192 equally spaced nodes, h = 2*pi/N is the arc
+length of a mesh cell. The first nonconstant eigenvalue is 1, with basis
+sqrt(2)*cos(theta), sqrt(2)*sin(theta). Use piecewise linear elements with
+the consistent mass matrix. Lift both discrete eigenvectors by periodic
+linear interpolation, using 12-point Gauss quadrature on each cell.
+
+mesh_errors.csv: N, h, the maximum absolute error of the first two
+nonconstant eigenvalues, the Hilbert-Schmidt distance between the two
+rank-two orthogonal projectors, and the optimally aligned basis error.
+The latter is the square root of the sum of the two squared L2 errors.
+Both comparisons use the continuum inner product evaluated by quadrature.
+
+basis_rotation.csv: at N = 24, align the lifted basis to the Fourier basis,
+then rotate the aligned basis over 81 equally spaced angles from zero to
+90 degrees. raw_l2 compares the rotated functions directly to the reference;
+aligned_l2 minimizes the same error over all orthogonal two-by-two matrices.
+The remaining error is due to the mesh, not a change of the retained space.
+The schematic in (c) shows 36 degrees. The diagram in (a) uses N = 12.
+
+circle.npz: each circle_N_ prefix has theta, weights, reference, functions,
+aligned, nodal_aligned, stiffness and mass. The first two arrays are
+quadrature points and probability weights. Basis arrays have two columns.
+circle_rotations is in radians, with corresponding circle_unaligned_errors
+and circle_aligned_errors. circle.json reports the exact eigenvalue formula
+check, residuals and other diagnostics. A numerical solver may return a
+different basis of the same space. This experiment involves no sampling.
