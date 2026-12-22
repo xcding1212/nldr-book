@@ -1,0 +1,65 @@
+{
+  "figure": "16.2",
+  "table": "16.1",
+  "group_size": 20,
+  "clock": 1.0,
+  "bridges": {
+    "1.0": {
+      "gap": 0.004794113939902589,
+      "cut_bound": 0.005249343832020997,
+      "half_excess_mass_time": 144.4960681424206,
+      "left_stationary_mass": 0.5,
+      "heat_audit": {
+        "row_sum_error": 3.1530333899354446e-14,
+        "stationary_error": 7.840950111415168e-16,
+        "minimum_entry": 0.0003707676130047344,
+        "mass_density_error": 6.938893903907228e-18,
+        "expm_error": 1.9567680809018384e-15
+      },
+      "relative_excess_pct": 9.495600184414021,
+      "gap_times_half": 0.692730614542693
+    },
+    "0.1": {
+      "gap": 0.0005212258175256267,
+      "cut_bound": 0.0005261773217574323,
+      "half_excess_mass_time": 1329.831470294705,
+      "left_stationary_mass": 0.5,
+      "heat_audit": {
+        "row_sum_error": 1.27675647831893e-14,
+        "stationary_error": 3.157196726277789e-16,
+        "minimum_entry": 4.080548495892113e-05,
+        "mass_density_error": 1.3877787807814457e-17,
+        "expm_error": 7.840950111415168e-16
+      },
+      "relative_excess_pct": 0.9499729417302261,
+      "gap_times_half": 0.6931424952756637
+    },
+    "0.01": {
+      "gap": 5.258024284499285e-05,
+      "cut_bound": 5.263019394226468e-05,
+      "half_excess_mass_time": 13182.653704949453,
+      "left_stationary_mass": 0.49999999999999994,
+      "heat_audit": {
+        "row_sum_error": 4.218847493575595e-15,
+        "stationary_error": 1.0408340855860843e-16,
+        "minimum_entry": 4.121385550188839e-06,
+        "mass_density_error": 6.938893903907228e-18,
+        "expm_error": 5.967448757360216e-16
+      },
+      "relative_excess_pct": 0.09499974623374818,
+      "gap_times_half": 0.693147133147687
+    }
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-16-2.png": "daa3448536209225ef5bdf6f01ac99525cf4f0bd8e2eb9336846aab27c5b3be3",
+    "examples/figure-16-2/figure_16_2.py": "a91025faf709280ec184463dd2bb7bc8b7f99a5c614739db0dfdc2740841856d",
+    "examples/figure-16-2/figure_16_2.ipynb": "e42646e667c88e59f81f1122b66c562d85c48d8d1806df10bfbf84a01079f0d9",
+    "examples/figure-16-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-16-2/README.txt": "a02813decc5dfa8d0115641a4e2122ec173aac82067d0e6aeb2e27b6ee988224",
+    "examples/figure-16-2/DATA_SOURCE.txt": "3198a5ea8e7d4a160571cfdcaa7c2b815e2c047892c225533d91b683bef42473",
+    "examples/figure-16-2/data/bottleneck.npz": "96f530d4ed7797e4bac4cd1ed4ac8f7ff049bd0b035a8cea05776535f8edfe6a",
+    "examples/figure-16-2/data/bottleneck.json": "70ede51252082ec7c56f38061bd400f660defbb2c410df87600606c81b1ceb6e",
+    "examples/figure-16-2/data/table_16_1.csv": "5ecf0563c0bb45cefc56db074c737df562857fabcd3bf269f7295573e852bb75"
+  }
+}

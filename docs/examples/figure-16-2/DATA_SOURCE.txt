@@ -1,0 +1,29 @@
+Deterministic finite-graph experiment for Figure 16.2 and Table 16.1.
+
+Two complete graphs of 20 vertices have unit internal edge weights and no
+self-loops. Vertices 0 and 20 share an edge of weight beta = 1, 0.1 or
+0.01. Node positions in the diagram do not determine weights. For degree
+matrix D, use P = D^(-1) W, H(t) = exp(-t (I-P)), and pi proportional
+to vertex degrees. The clock is one for every graph.
+
+Signal experiment: on the left use f(j) = 1 + 0.6 cos(2 pi j/20) for
+j = 0,...,19, and on the right its negative. Subtract the stationary
+mean. Within-group variation is the stationary weighted RMS deviation
+from the corresponding group means. Contrast is half the difference
+of the two means. Panel (b) divides each by its own initial value.
+
+Probability experiment: the initial density relative to pi is 2 on
+the left and 0 on the right. Multiply the evolved density by pi and sum
+over the left vertices to obtain M_L(t). The stationary mass is 1/2.
+Solve M_L(t) = 0.75 directly, not by interpolation on the plotting grid.
+
+data/table_16_1.csv: beta, spectral gap, cut bound 4 beta / sum(D),
+half-excess time, and the product of gap and time before rounding.
+data/bottleneck.json: unrounded diagnostics, relative excess (%) and
+checks against a matrix exponential at t = 5. A two-dimensional reduction
+on antisymmetric signals independently checks the gap and the left mass.
+data/bottleneck.npz: bottleneck_times (zero plus 241 log-spaced times from
+0.01 through 1e6) and per-bridge arrays. Prefixes bridge_1, bridge_0p1
+and bridge_0p01 have suffixes _weights (40 x 40), _pi (40), _profiles
+(signal, times x 40), _within, _contrast and _left_mass (one per time).
+Within and contrast are stored before division by their initial values.

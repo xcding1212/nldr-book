@@ -1276,6 +1276,37 @@
         {"label": "Cycle weights, heat profiles and reference solutions (.npz)", "path": "examples/figure-16-1/data/circle.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "16.2",
+      "slug": "figure-16-2",
+      "chapter": 16,
+      "chapter_title": "Graph Operators and Diffusion Geometry",
+      "title": "Two relaxation scales on a graph with a bottleneck",
+      "summary": "Compare rapid smoothing within each group with slow exchange across a single bridge, then see how the spectral gap predicts the time scale of that exchange.",
+      "tags": ["bottleneck", "heat flow", "graph Laplacian", "diffusion", "spectral gap", "Rayleigh bound", "bridge weight", "half-excess time", "Table 16.1"],
+      "stem": "figure_16_2",
+      "image": "assets/figure-16-2.png",
+      "width": 1391,
+      "height": 1195,
+      "alt": "One bridge joins two complete graphs. Within-group variation fades well before the group contrast. As the bridge weight falls from 1 to 0.01, the time for left-group mass to fall from 1 to 0.75 increases from 144.5 to 13,182.7. The cut bound becomes more accurate.",
+      "caption": "Each group in (a) has 20 vertices. In (b), the bridge weight is 0.1 and each curve is divided by its own initial value. In (c), the markers show when the excess mass on the left has halved. In (d), the percentage measures how much the cut bound exceeds the spectral gap, relative to the gap.",
+      "facts": ["40 vertices", "3 bridge weights", "Table 16.1 included"],
+      "notes": [
+        "Panel (b) starts with an oscillating signal of opposite signs in the two groups. Smoothing within each group is fast. The difference between the group means persists much longer because the two groups share just one edge.",
+        "Panel (c) starts a separate experiment with all probability mass on the left. The stationary mass there is 0.5. The markers are at 0.75, halfway from the initial mass to stationarity.",
+        "For these three graphs the upper bound exceeds the gap by 9.496%, 0.950% and 0.095%, respectively. Plotting this difference in (d) reveals the improvement that is hard to see when the bound and the gap are superimposed.",
+        "Table 16.1 uses the unrounded spectral gap and half-excess time to compute their product. Here it is close to log(2) because a single slow mode accounts for almost all the initial excess. This is not a general identity for diffusion on a graph."
+      ],
+      "data_note": "Both complete graphs have unit internal weights and no self-loops. Only the bridge weight changes. The normalized generator is I minus the transition matrix, with clock fixed at one. The notebook verifies the left-group mass and the spectral gap using a separate calculation based on symmetry. No external data are required.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Table 16.1: spectral gap and half-excess time (.csv)", "path": "examples/figure-16-2/data/table_16_1.csv"},
+        {"label": "Experiment notes", "path": "examples/figure-16-2/DATA_SOURCE.txt"},
+        {"label": "Unrounded results and numerical checks (.json)", "path": "examples/figure-16-2/data/bottleneck.json"},
+        {"label": "Graph weights, heat profiles and mass curves (.npz)", "path": "examples/figure-16-2/data/bottleneck.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, and 16.1.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, and 16.1-16.2.
 
 ## Website
 
@@ -506,6 +506,14 @@ the heat profiles on the 128-vertex cycle, the analytic circle reference
 and the 201 time points in `outputs/data/heat_flow.csv`.
 To package the reviewed result, run
 `python tools/prepare_figure_16_1.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figure 16.2 and Table 16.1
+
+Install the requirements in `docs/examples/figure-16-2/` and run
+`python figure_16_2.py --rgb` there. The script and notebook regenerate
+the graph diagnostics and the table in `outputs/data/table_16_1.csv`.
+To package the reviewed result, run
+`python tools/prepare_figure_16_2.py --figure-dir PATH --preview PNG`.
 
 ## Updates
 
