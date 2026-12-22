@@ -1,0 +1,45 @@
+Figure 14.12: fitting scale and ten-neighbor recovery
+
+The synthetic Swiss roll uses 600 noiseless samples uniform in arc length
+and height (seed 20261022). Its reference is the unrolled rectangle.
+For digits and PBMCs, the reference is the 30-dimensional input, not
+the original pixels, gene counts, class labels, or marker expression.
+
+Handwritten digits: Optical Recognition of Handwritten Digits, E. Alpaydin
+and C. Kaynak, UCI Machine Learning Repository (1998).
+https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
+Images come from sklearn.datasets.load_digits (1,797 images, 8 x 8 pixels).
+The 1,200 images are drawn without replacement with NumPy seed 20261022.
+Sort the selected indices, divide the pixels by 16, and use centered
+unwhitened PCA with 30 components (full SVD).
+
+Source: 10x Genomics, "3k PBMCs from a Healthy Donor", Cell Ranger 1.1.0,
+published May 26, 2016; 2,700 detected cells.
+https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0
+
+Original filtered matrix:
+https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz
+
+The source dataset is provided by 10x Genomics under Creative Commons
+Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Associated technology paper:
+Zheng, G. X. Y., et al. (2017). Massively parallel digital transcriptional
+profiling of single cells. Nature Communications 8, 14049.
+https://doi.org/10.1038/ncomms14049
+
+Derived data: 1,200 nonempty cells sampled without replacement with
+NumPy seed 20261022, sorted by the original column index. Divide counts
+by each cell's library total, multiply by 10,000 and apply log1p. Retain
+the 2,000 genes of largest log-expression variance, then compute 30
+centered, unwhitened principal components without gene-wise scaling.
+
+Only derived reference coordinates and two-dimensional fits are supplied.
+No raw images, gene counts, cell barcodes, or labels are included.
+The archived Chapter 14 benchmark used one thread, NumPy 2.2.6, SciPy
+1.17.1, scikit-learn 1.8.0 and umap-learn 0.5.8. The scale index q is a
+neighbor count for Isomap, LLE, LE, LTSA and Hessian LLE (HLLE), the
+number of nonself neighbors for UMAP and perplexity for t-SNE. For
+diffusion maps (DM) q determines the Gaussian bandwidth through the
+median distance to the q-th neighbor, divided by sqrt(2).

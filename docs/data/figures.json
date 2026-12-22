@@ -1092,6 +1092,40 @@
       "recompute_heading": "Refit from the shared input",
       "recompute_note": "The default uses the archived coordinates. This command repeats the fits from the included 30 principal components. To start from the filtered count matrix instead, follow the --counts-dir instructions in the reproduction notes.",
       "recompute_command_label": "Recompute all five embeddings"
+    },
+    {
+      "number": "14.12",
+      "slug": "figure-14-12",
+      "chapter": 14,
+      "chapter_title": "Comparative Study",
+      "title": "Which neighborhoods survive a change of scale?",
+      "summary": "Compare eight methods at three fitting scales on the Swiss roll, handwritten digits and PBMCs.",
+      "tags": ["scale sensitivity", "tuning", "stability", "perplexity", "Q10", "ten neighbors", "Swiss roll", "digits", "PBMC", "Isomap", "LLE", "Laplacian eigenmaps", "t-SNE", "UMAP", "diffusion maps", "LTSA", "Hessian LLE", "timings"],
+      "stem": "figure_14_12",
+      "image": "assets/figure-14-12.png",
+      "width": 1391,
+      "height": 1000,
+      "alt": "Three aligned dot plots compare the fraction of ten neighbors retained at fitting scales 12, 24 and 48. Swiss-roll Isomap and Hessian LLE lose many neighbors as scale increases. The t-SNE scores on digits and PBMCs change little.",
+      "caption": "Read each row from top to bottom: a circle for q = 12, a square for q = 24 and a diamond for q = 48. Only horizontal position measures overlap. The reference is the unrolled sheet for the 600 Swiss-roll points and the 30 input PCs for each of the two samples of 1,200 observations.",
+      "facts": ["8 methods", "3 fitting scales", "10 neighbors per observation"],
+      "notes": [
+        "Keep the evaluation neighborhood fixed at ten. The fitting scale q has a different meaning across methods: it sets perplexity for t-SNE and controls the Gaussian bandwidth for diffusion maps. PCA and classical MDS have no corresponding scale.",
+        "On digits, t-SNE retains 61.1% and 61.3% of the input neighbors at q = 12 and 48. Compare the two fitted maps directly and 72.2% of their neighbors agree. For PBMCs the reference scores are 35.5% and 34.6%, but the two maps share just 47.0% of their neighbors.",
+        "The script and notebook recompute the overlaps from archived coordinates. The score file includes all three pairwise scale comparisons. The JSON also records agreement across seeds 0, 1 and 2 for t-SNE and UMAP at q = 24.",
+        "The separate timing file reports the original single-threaded fits for all ten methods, including PCA and classical MDS. Times exclude shared preprocessing, scoring, plotting, cache access and first-call compilation. They describe these implementations and sample sizes."
+      ],
+      "data_note": "The archive contains derived reference coordinates and fitted maps for the synthetic Swiss roll, UCI handwritten digits and 10x Genomics PBMC 3k. It contains no raw images or count matrix. See the data notes for the sampling and transformations.",
+      "data_links": [
+        {"label": "UCI handwritten digits", "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"},
+        {"label": "10x Genomics PBMC 3k", "url": "https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0"},
+        {"label": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}
+      ],
+      "resource_links": [
+        {"label": "Scale comparisons (.csv)", "path": "examples/figure-14-12/data/scale_scores.csv"},
+        {"label": "Fit times for all ten methods (.csv)", "path": "examples/figure-14-12/data/fit_times.csv"},
+        {"label": "Scores and seed comparisons (.json)", "path": "examples/figure-14-12/data/scale_comparison_12.json"}
+      ],
+      "recompute": false
     }
   ]
 }

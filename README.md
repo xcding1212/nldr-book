@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.11.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.12.
 
 ## Website
 
@@ -455,6 +455,15 @@ with the filtered hg19 files to repeat the preprocessing. No raw count
 matrix is included. See DATA_SOURCE.txt in each package for attribution.
 Package both with
 `python tools/prepare_swiss_comparison.py --dataset pbmc --numerical-dir PATH --figure-dir PATH`.
+
+## Reproduce Figure 14.12
+
+Install the requirements in `docs/examples/figure-14-12/` and run
+`python figure_14_12.py --rgb` there. The example uses archived coordinates
+to recompute overlaps for 72 fits and the additional seed comparisons.
+The two CSV files provide scale scores and recorded single-thread fit times.
+Build the download with
+`python tools/prepare_swiss_comparison.py --dataset scale --numerical-dir PATH --figure-dir PATH`.
 
 ## Updates
 

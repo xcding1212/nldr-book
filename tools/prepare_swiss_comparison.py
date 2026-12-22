@@ -1,4 +1,4 @@
-"""Package a reviewed Chapter 14 comparison pair, without book PDFs."""
+"""Package a reviewed Chapter 14 comparison, without book PDFs."""
 
 import argparse
 from base64 import b64decode
@@ -12,20 +12,25 @@ import nbformat
 
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-PAIRS = {"swiss": ((1, 2), 600), "hole": ((3, 4), 600),
-         "bunny": ((5, 6), 2000), "digits": ((8, 9), 1200),
-         "pbmc": ((10, 11), 1200)}
+GROUPS = {
+    "swiss": ((1, 2), 600), "hole": ((3, 4), 600),
+    "bunny": ((5, 6), 2000), "digits": ((8, 9), 1200),
+    "pbmc": ((10, 11), 1200),
+    "scale": ((12,), {"swiss": 600, "digits": 1200, "pbmc": 1200}),
+}
 
 
 def prepare(source, preview, number, dataset):
     slug = f"figure-14-{number}"
     stem = f"figure_14_{number}"
-    numbers, count = PAIRS[dataset]
+    numbers, count = GROUPS[dataset]
     if number not in numbers:
         raise ValueError(f"Unexpected figure 14.{number} for {dataset}")
     base = f"data/{dataset}_comparison_{number}"
     files = (f"{stem}.py", f"{stem}.ipynb", "requirements.txt", "README.txt",
              "DATA_SOURCE.txt", f"{base}.npz", f"{base}.json")
+    if dataset == "scale":
+        files += ("data/scale_scores.csv", "data/fit_times.csv")
     destination = DOCS / "examples" / slug
     notebook = nbformat.read(source / f"{stem}.ipynb", as_version=4)
     nbformat.validate(notebook)
@@ -67,9 +72,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--numerical-dir", type=Path, required=True)
     parser.add_argument("--figure-dir", type=Path, required=True)
-    parser.add_argument("--dataset", choices=tuple(PAIRS), default="swiss")
+    parser.add_argument("--dataset", choices=tuple(GROUPS), default="swiss")
     args = parser.parse_args()
-    numbers, _ = PAIRS[args.dataset]
+    numbers, _ = GROUPS[args.dataset]
     for panel, n in enumerate(numbers, start=1):
+        image = ("comparison_scale_sensitivity.png" if args.dataset == "scale" else
+                 f"comparison_{args.dataset}_embeddings_{panel}.png")
         prepare(args.numerical_dir / f"figure 14.{n}",
-                args.figure_dir / f"comparison_{args.dataset}_embeddings_{panel}.png", n, args.dataset)
+                args.figure_dir / image, n, args.dataset)
