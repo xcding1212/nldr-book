@@ -1337,6 +1337,36 @@
         {"label": "Patch coordinates, operators and 31-scale results (.npz)", "path": "examples/figure-17-1/data/flat_patch.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "17.2",
+      "slug": "figure-17-2",
+      "chapter": 17,
+      "chapter_title": "Local Geometry and Reconstruction Operators",
+      "title": "One cylinder patch, two coordinate descriptions",
+      "summary": "Follow the same five points through a change of coordinates and see why rescaling the second derivative alone does not recover the intrinsic Hessian.",
+      "tags": ["cylinder", "coordinate change", "charts", "intrinsic Hessian", "angular component", "connection", "Christoffel symbol", "finite differences", "metric", "orthonormal frame"],
+      "stem": "figure_17_2",
+      "image": "assets/figure-17-2.png",
+      "width": 1391,
+      "height": 1187,
+      "alt": "Five colored markers on the middle arc of a cylinder match five positions on each of two coordinate axes. The uncorrected curves vary with u, but the corrected angular Hessian components stay at zero for the angle and two for its square.",
+      "caption": "Panels (a) and (b) use matching colors for the same five points at z = 0. Equal steps in u give unequal steps in the angle θ. In (c) and (d), dashed orange curves omit the connection term. Solid blue curves include it and recover the angular Hessian component in a common orthonormal frame.",
+      "facts": ["81 × 29 grid", "5 marked points", "77 × 25 interior sites"],
+      "notes": [
+        "The change of coordinates is θ = u + u³/4. The step from u = 0 to 0.5 covers 0.53125 radians. The next step, from 0.5 to 1, covers 0.71875 radians. Only the coordinate labels change, not the positions on the cylinder.",
+        "For f = θ, the ordinary second derivative in u is nonzero away from the center. The connection term cancels this contribution. For f = θ² the same correction gives 2 throughout the patch.",
+        "The notebook checks the angular curves against their analytic formulas. It also tests the mixed and vertical components using θz and z². The metric is known, so the experiment isolates the coordinate correction from errors in estimating the surface."
+      ],
+      "data_note": "The grid is uniform in u and z. Fourth-order centered differences exclude two boundary layers on each side. The CSV gives the four curves at z = 0 for the 77 remaining u values. The NumPy archive includes the full grid and the interior results for all four functions. No external data are needed.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Four angular curves at z = 0 (.csv)", "path": "examples/figure-17-2/data/angular_curves.csv"},
+        {"label": "Experiment notes", "path": "examples/figure-17-2/DATA_SOURCE.txt"},
+        {"label": "Grid and numerical checks (.json)", "path": "examples/figure-17-2/data/cylinder.json"},
+        {"label": "Cylinder coordinates and Hessian arrays (.npz)", "path": "examples/figure-17-2/data/cylinder.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

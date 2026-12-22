@@ -1,0 +1,41 @@
+{
+  "grid_shape": [
+    81,
+    29
+  ],
+  "interior_shape": [
+    77,
+    25
+  ],
+  "alpha": 0.25,
+  "chart_derivative_min": 1.0,
+  "boundary_layers_removed": 2,
+  "identical_point_error": 0.0,
+  "analytic_transformation_error": 6.661338147750939e-16,
+  "numerical_component_errors": {
+    "angle": 6.461844948013605e-13,
+    "angle_squared": 1.9531249839666032e-07,
+    "mixed": 5.562767659697868e-13,
+    "height_squared": 1.6653345369377318e-13
+  },
+  "numerical_hessian_norm_errors": {
+    "angle": 6.467274831682142e-13,
+    "angle_squared": 1.9531249839666032e-07,
+    "mixed": 8.748557434046234e-14,
+    "height_squared": 1.2656542480726785e-13
+  },
+  "uncorrected_angle_component_max": 0.562434631316255,
+  "uncorrected_quadratic_component_error": 1.180115924327834,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-17-2.png": "1531dc73a9632656f439120325890afdada1b40d083d1efb4c1acfb85bffc0d8",
+    "examples/figure-17-2/figure_17_2.py": "3e8502720c462764037468cdbb27da878d8684013c4ec687648bbe01d101953a",
+    "examples/figure-17-2/figure_17_2.ipynb": "0c51d27bcff3e617b0ef79b64cd750d40aa10fc49a72010ca947cbabf2f0c79d",
+    "examples/figure-17-2/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-17-2/README.txt": "792d79595826de1053498e322345d96092508ae62785c5158b17e3b17e0f3df4",
+    "examples/figure-17-2/DATA_SOURCE.txt": "e3eddb33309fe51f1993e206b5e1c6fc8ec64b8e80ad15b243b05c89dd257f05",
+    "examples/figure-17-2/data/cylinder.npz": "9fc49aaa7d8bd42445f17cb389ac7661c93b806040854d6653c4c6fb4860877a",
+    "examples/figure-17-2/data/cylinder.json": "2a841a42309328b3f00ff403d7439f88c65415534d1511e4c3c3e2c8932f37b8",
+    "examples/figure-17-2/data/angular_curves.csv": "b85aeab39f9bb58dedb98a33d9b6aeb7f8e65a359885509ace091681b69bd433"
+  }
+}

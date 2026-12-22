@@ -1,0 +1,29 @@
+Figure 17.2 | Deterministic unit cylinder experiment
+
+At each site of an 81 x 29 uniform grid in (u,z) on [-1,1] x [-0.7,0.7],
+set theta = u + u^3/4 and X = (cos(theta), sin(theta), z). The two charts
+describe identical physical points. The colored markers in (a) and (b)
+use u = -1, -0.5, 0, 0.5, 1 at z = 0. The surface grid is illustrative.
+
+For q = 1 + 3u^2/4 and q' = 3u/2, the uncorrected expression is f_uu/q^2.
+The orthonormal angular component is (f_uu - (q'/q)f_u)/q^2. For f = theta
+and theta^2 the exact components are 0 and 2. Computations use fourth-order
+centered five-point differences with two boundary layers excluded in both
+directions, leaving 77 x 25 sites. Mixed derivatives use a tensor product
+of first-derivative formulas. Metric and connection terms are analytic.
+
+angular_curves.csv: 77 interior samples at z = 0 for panels (c) and (d).
+Columns are u, theta, then uncorrected and corrected angular components
+for theta followed by uncorrected and corrected components for theta^2.
+The endpoints u = -1 and 1 in the schematic are not used as evaluation
+sites for the centered derivatives.
+
+cylinder.npz: cylinder_u, cylinder_z, cylinder_points, cylinder_theta,
+cylinder_q and cylinder_qp describe the full grid. For each of angle,
+angle_squared, mixed and height_squared (theta, theta^2, theta*z and z^2),
+cylinder_<name>_uncorrected is a 77 x 25 array of uncorrected values and
+cylinder_<name>_hessian has shape (4,77,25). The first index selects the
+angular, mixed or height component, then the intrinsic Frobenius norm.
+
+cylinder.json: maximum errors for the full interior, including the two
+additional test functions not displayed. No embedding algorithm is fitted.

@@ -1,0 +1,29 @@
+{
+  "grid_shape": [
+    81,
+    29
+  ],
+  "interior_shape": [
+    77,
+    25
+  ],
+  "alpha": 0.25,
+  "chart_derivative_min": 1.0,
+  "boundary_layers_removed": 2,
+  "identical_point_error": 0.0,
+  "analytic_transformation_error": 6.661338147750939e-16,
+  "numerical_component_errors": {
+    "angle": 6.461844948013605e-13,
+    "angle_squared": 1.9531249839666032e-07,
+    "mixed": 5.562767659697868e-13,
+    "height_squared": 1.6653345369377318e-13
+  },
+  "numerical_hessian_norm_errors": {
+    "angle": 6.467274831682142e-13,
+    "angle_squared": 1.9531249839666032e-07,
+    "mixed": 8.748557434046234e-14,
+    "height_squared": 1.2656542480726785e-13
+  },
+  "uncorrected_angle_component_max": 0.562434631316255,
+  "uncorrected_quadratic_component_error": 1.180115924327834
+}
