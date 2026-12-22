@@ -1184,6 +1184,36 @@
         {"label": "Coordinates, edges, paths and angles (.npz)", "path": "examples/figure-15-2/data/folded.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "15.3",
+      "slug": "figure-15-3",
+      "chapter": 15,
+      "chapter_title": "Graphs, Kernels, and Geometric Structure",
+      "title": "Uneven sampling and graph degrees on a cylinder",
+      "summary": "See how far two points must reach to find 12 neighbors, then compare graph degrees before and after local scaling.",
+      "tags": ["cylinder", "uneven sampling", "sampling density", "radius graph", "12-NN", "nearest neighbors", "weighted degree", "Gaussian kernel", "local scaling", "bandwidth", "interquartile range"],
+      "stem": "figure_15_3",
+      "image": "assets/figure-15-3.png",
+      "width": 1391,
+      "height": 1275,
+      "alt": "On an unrolled cylinder, the twelfth neighbor lies at radius 0.359 in the dense region and 1.201 in the sparse region. Fixed-radius degrees fall as sampling thins. With the same union graph, local Gaussian weighting gives less variable degrees than global weighting.",
+      "caption": "The diamonds identify the same two observations in (a) and (b). Each outline encloses the 12 nearest other points, counting the point on its boundary. In (c) and (d), lines connect the medians in 12 equal-width arc-length bins. Shaded bands show the interquartile ranges; faint points show individual observations.",
+      "facts": ["600 points", "12 nearest neighbors", "2 Gaussian weightings"],
+      "notes": [
+        "At radius 0.7, the teal point has 43 neighbors and the orange point has only 5. To reach its twelfth neighbor, the orange point needs more than three times the radius of the teal point.",
+        "The fixed-radius graph has five connected components. The union graph connects two observations if either lists the other among its 12 nearest neighbors. Here it is connected, with degrees from 12 to 20.",
+        "Panel (d) keeps those edges fixed. The global Gaussian uses one bandwidth, the median twelfth-neighbor radius. The local Gaussian uses a separate radius at each endpoint. Each degree is divided by the mean for its own graph.",
+        "The coefficient of variation (CV) of the 600 weighted degrees falls from 0.281 to 0.127 with local scaling. The bands describe the spread of observations within bins, not uncertainty in the median."
+      ],
+      "data_note": "The script draws 150 uniform and 450 beta-distributed arc-length positions, with independent uniform heights (seed 20261022). All graph calculations use distances in three-dimensional space. The first panel shows the intersections of two ambient balls with the cylinder in unrolled coordinates.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Experiment notes", "path": "examples/figure-15-3/DATA_SOURCE.txt"},
+        {"label": "Neighborhood and degree summaries (.json)", "path": "examples/figure-15-3/data/density.json"},
+        {"label": "Coordinates, neighbors, edges and degrees (.npz)", "path": "examples/figure-15-3/data/density.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

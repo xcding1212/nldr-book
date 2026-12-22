@@ -1,0 +1,67 @@
+{
+  "figure": "15.3",
+  "seed": 20261022,
+  "sample_size": 600,
+  "k": 12,
+  "epsilon": 0.7,
+  "bandwidth": 0.47218467184190294,
+  "bin_counts": [
+    53,
+    101,
+    110,
+    94,
+    77,
+    55,
+    32,
+    32,
+    17,
+    9,
+    8,
+    12
+  ],
+  "centers": [
+    {
+      "index": 98,
+      "rho": 0.35928179842723235,
+      "radius_degree": 43,
+      "union_degree": 13
+    },
+    {
+      "index": 361,
+      "rho": 1.2012548286367801,
+      "radius_degree": 5,
+      "union_degree": 17
+    }
+  ],
+  "radius": {
+    "edge_count": 7201,
+    "components": 5,
+    "min_degree": 0,
+    "max_degree": 53
+  },
+  "union": {
+    "edge_count": 4171,
+    "components": 1,
+    "min_degree": 12,
+    "max_degree": 20
+  },
+  "global": {
+    "mean_degree": 9.531041219318398,
+    "cv": 0.28146614349747395
+  },
+  "local": {
+    "mean_degree": 7.833180606066096,
+    "cv": 0.12730688957093333
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-15-3.png": "c0cfc2a32d8e488d27ed47afabed75c0e79d12d8acd7e27471b9ecab2cbc3341",
+    "examples/figure-15-3/figure_15_3.py": "a44076e9e08866b2edcf7a410f7fef20fe9a3f6afc49877bd7b1c3b16d4e9cd5",
+    "examples/figure-15-3/figure_15_3.ipynb": "0984e09b0250eb71caf8e56480bfc55cdd1c073f49c60926c33f2e174a02ae1b",
+    "examples/figure-15-3/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-15-3/README.txt": "bd47e6aef7d106326e81537d8d131d7de7de0d0f5d6f2563f11933ad3fd7dbef",
+    "examples/figure-15-3/DATA_SOURCE.txt": "9d23fc60198896d2d5e68d30172f83773c02d3df8e3b82cc69db5487972ce05e",
+    "examples/figure-15-3/data/density.npz": "309a3157596c6930baadaecdc32973cdab6de309f008fdeb6696283a8c00eefb",
+    "examples/figure-15-3/data/density.json": "0f078cb8aaa483eaf6c1211e4115e096470ccc460fc8bfbce6dbff94e76ad47e"
+  }
+}

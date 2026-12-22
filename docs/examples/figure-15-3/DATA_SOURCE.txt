@@ -1,0 +1,33 @@
+Synthetic sample for Figure 15.3. No external data source.
+
+NumPy default_rng(20261022) generates 150 uniform draws on [0,1] and
+450 Beta(2,5) draws. Shuffle these 600 values u, set s=9(u-0.5), and draw
+independent heights h uniformly on [0,6]. Points in space are
+(3 sin(s/3), h, 3 cos(s/3)). All graph calculations use Euclidean
+distances r_ij in this ambient space, with no self-edges.
+
+The two diamonds are the observations closest to (-2.5,3) and (2.5,3)
+in the displayed (s,h) plane. Each colored set consists of the 12
+nearest other observations in space, before symmetrization. The outlines
+satisfy 36 sin^2((s-s_i)/6) + (h-h_i)^2 = rho_i^2, where rho_i is the
+twelfth-neighbor radius. These contours lie entirely inside the patch.
+
+The radius graph uses r_ij <= 0.7. The union graph uses an edge if either
+endpoint lists the other among its 12 nearest neighbors. On the same
+union graph, global Gaussian weights are exp(-r_ij^2/(2 sigma^2)) with
+sigma=median(rho), and local weights are exp(-r_ij^2/(rho_i rho_j)).
+Each weighted degree is divided by its graph-wide mean for plotting.
+CV is the population standard deviation divided by the mean across
+all 600 observations. The lower panels show data and, in 12 equal-width
+bins of s, medians at bin midpoints and the interquartile range.
+
+data/density.npz contains:
+  points, unrolled: ambient and (s,h) coordinates in matching row order.
+  centers, nearest, rho: two center indices, their ordered 12-neighbor
+    lists and the twelfth-neighbor radii for all observations.
+  radius_edges, union_edges: undirected endpoint pairs, stored once.
+  radius_degree, union_degree: corresponding unweighted degrees.
+  global_degree, local_degree: raw weighted degrees before normalization.
+  bin_edges: common boundaries for summaries in panels (c) and (d).
+All indices are zero-based. data/density.json provides the simulation
+settings, bin counts, selected points, graph summaries and both CVs.

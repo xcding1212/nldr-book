@@ -1,0 +1,56 @@
+{
+  "figure": "15.3",
+  "seed": 20261022,
+  "sample_size": 600,
+  "k": 12,
+  "epsilon": 0.7,
+  "bandwidth": 0.47218467184190294,
+  "bin_counts": [
+    53,
+    101,
+    110,
+    94,
+    77,
+    55,
+    32,
+    32,
+    17,
+    9,
+    8,
+    12
+  ],
+  "centers": [
+    {
+      "index": 98,
+      "rho": 0.35928179842723235,
+      "radius_degree": 43,
+      "union_degree": 13
+    },
+    {
+      "index": 361,
+      "rho": 1.2012548286367801,
+      "radius_degree": 5,
+      "union_degree": 17
+    }
+  ],
+  "radius": {
+    "edge_count": 7201,
+    "components": 5,
+    "min_degree": 0,
+    "max_degree": 53
+  },
+  "union": {
+    "edge_count": 4171,
+    "components": 1,
+    "min_degree": 12,
+    "max_degree": 20
+  },
+  "global": {
+    "mean_degree": 9.531041219318398,
+    "cv": 0.28146614349747395
+  },
+  "local": {
+    "mean_degree": 7.833180606066096,
+    "cv": 0.12730688957093333
+  }
+}
