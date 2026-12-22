@@ -1,0 +1,27 @@
+{
+  "n": 128,
+  "spacing": 0.04908738521234052,
+  "clock": 830.023136398031,
+  "rates": {
+    "1": 0.9997992185115868,
+    "8": 63.18174916906614
+  },
+  "maximum_reference_error": 0.0017561211853018691,
+  "graph_formula_error": 2.0844437287337314e-13,
+  "variance_formula_error": 8.085199176832703e-14,
+  "energy_formula_error": 8.526512829121202e-14,
+  "mean_error": 5.891251028677935e-14,
+  "heat_audit": {
+    "row_sum_error": 6.195044477408373e-14,
+    "stationary_error": 4.85722573273506e-16,
+    "minimum_entry": -5.2179737511765994e-15,
+    "mass_density_error": 8.673617379884035e-18,
+    "expm_error": 5.312350397240207e-15
+  },
+  "figure": "16.1",
+  "time_count": 201,
+  "peak_time": 0.015,
+  "marked_time": 0.05,
+  "variance_remaining": 0.7802966402819113,
+  "energy_remaining": 0.0830779516186643
+}

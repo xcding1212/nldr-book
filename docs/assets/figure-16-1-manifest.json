@@ -1,0 +1,39 @@
+{
+  "n": 128,
+  "spacing": 0.04908738521234052,
+  "clock": 830.023136398031,
+  "rates": {
+    "1": 0.9997992185115868,
+    "8": 63.18174916906614
+  },
+  "maximum_reference_error": 0.0017561211853018691,
+  "graph_formula_error": 2.0844437287337314e-13,
+  "variance_formula_error": 8.085199176832703e-14,
+  "energy_formula_error": 8.526512829121202e-14,
+  "mean_error": 5.891251028677935e-14,
+  "heat_audit": {
+    "row_sum_error": 6.195044477408373e-14,
+    "stationary_error": 4.85722573273506e-16,
+    "minimum_entry": -5.2179737511765994e-15,
+    "mass_density_error": 8.673617379884035e-18,
+    "expm_error": 5.312350397240207e-15
+  },
+  "figure": "16.1",
+  "time_count": 201,
+  "peak_time": 0.015,
+  "marked_time": 0.05,
+  "variance_remaining": 0.7802966402819113,
+  "energy_remaining": 0.0830779516186643,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-16-1.png": "79f453edfdaa969c5e540db6c91642172f096b05a0902d569c7fca980e6bb4f0",
+    "examples/figure-16-1/figure_16_1.py": "9b1f7a3384218987113d7fd92693f1a85e91ad3f24544b80a8ec202016a5c720",
+    "examples/figure-16-1/figure_16_1.ipynb": "12655f87e6d4aa431b10b3555a15ef6f127674246bb789e16e4ab5888bbbbc30",
+    "examples/figure-16-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-16-1/README.txt": "336fefaefcab69f34ec170891e8b82e83a53f060e69f092cec2bce41b7ce8b58",
+    "examples/figure-16-1/DATA_SOURCE.txt": "4580768fd7ad7ef364151b321efb642cb41d5047247243d140bb3e9d8c8ae9f0",
+    "examples/figure-16-1/data/circle.npz": "dc3e54f2bc31858daa3ca376f39ea319663c37df92186898b289d015f12f223e",
+    "examples/figure-16-1/data/circle.json": "b1e4fa59e3640dc63ec2c487f6ca11b791a472d7f20bac10cf55274a9768af1d",
+    "examples/figure-16-1/data/heat_flow.csv": "1f2d74485597e4682950bd391a80da7f79cb50daba82a6e70d09f430896d0c06"
+  }
+}

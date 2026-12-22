@@ -1,0 +1,31 @@
+Figure 16.1. Deterministic heat-flow example; no external data.
+
+A cycle with n=128 vertices has unit weights between consecutive vertices
+(including the closing edge). Each vertex represents angle theta_i = i*a,
+a = 2*pi/n, i = 0,...,n-1. Let P be the transition matrix and pi the
+uniform stationary probability. The graph heat operator is the matrix
+exponential of -t*(2/a^2)*(I-P). Time t runs from 0 to 1 in steps of
+0.005; there is no time stepping in the eigensolver.
+
+The initial signal is cos(theta) + 0.4*cos(8*theta). Its two components
+decay at rates 2*(1-cos(k*a))/a^2 on the cycle and k^2 on the circle.
+The numerical graph calculation uses the eigensystem of I-P and is
+checked independently against the two-mode solution. Graph vs circle
+error is the RMS difference of profiles divided by the initial RMS.
+This measures spatial discretization at fixed n, not a convergence rate.
+
+Panel (a) repeats the value at vertex zero to close the plot at 2*pi.
+Panel (b) shows analytic circle curves and graph values at every fourth
+recorded time through 0.2. Panel (c) divides variance and clock-scaled
+Dirichlet energy by their respective initial values, in percent.
+Panel (d) displays 1000 times the relative error through 0.1 and the
+full interval in the inset. The peak refers to the recorded grid.
+
+data/circle.npz contains theta, times, weights, pi, profiles (numerical
+cycle), exact_graph (analytic cycle), circle_reference (analytic circle),
+amplitudes (graph cosine coefficients for k=1,8), variance, energy and
+relative_error. Profile arrays have shape (201,128), time first.
+data/circle.json contains the rates, times, annotated fractions and
+numerical verification errors. data/heat_flow.csv gives amplitudes,
+percentages and unscaled relative RMS discrepancy for all 201 times.
+Tiny graph coefficients at late times are limited by roundoff.

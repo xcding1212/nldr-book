@@ -1245,6 +1245,37 @@
         {"label": "Coordinates, edges and patch diagnostics (.npz)", "path": "examples/figure-15-4/data/patches.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "16.1",
+      "slug": "figure-16-1",
+      "chapter": 16,
+      "chapter_title": "Graph Operators and Diffusion Geometry",
+      "title": "Heat flow on a cycle and a circle",
+      "summary": "Watch a rapidly oscillating signal fade and compare diffusion on a 128-vertex cycle with the exact solution on the unit circle.",
+      "tags": ["heat flow", "cycle graph", "unit circle", "Fourier modes", "graph Laplacian", "spectral decay", "Dirichlet energy", "variance", "RMS error", "discretization", "signal smoothing"],
+      "stem": "figure_16_1",
+      "image": "assets/figure-16-1.png",
+      "width": 1391,
+      "height": 1283,
+      "alt": "Heat flow removes rapid oscillations from a signal around a circle. At time 0.05, 78.0% of the variance but only 8.3% of the energy remains. The largest recorded relative error between the cycle and circle is 0.001756 at time 0.015.",
+      "caption": "The cycle graph starts with the same two cosine modes as the circle. In (a), the small ripples disappear before the broad wave. In (b), solid lines give the exact circle amplitudes and open markers show the cycle graph. In (c), each quantity is a percentage of its initial value. Panel (d) enlarges the first tenth of the time interval; the inset shows the entire interval.",
+      "facts": ["128 vertices", "2 Fourier modes", "201 time points"],
+      "notes": [
+        "The initial signal is cos(theta) + 0.4 cos(8 theta). On the circle the decay rates are 1 and 64. On the calibrated cycle they are about 0.999799 and 63.181749. The higher frequency fades much faster in both cases.",
+        "At time 0.05, most of the broad wave remains, but the rapid oscillations have nearly vanished. Dirichlet energy gives these rapid changes much more weight than variance does. This explains why energy falls to 8.3% while variance is still at 78.0%.",
+        "The error in (d) is the root mean square difference between the two profiles divided by the initial root mean square signal. Its largest recorded value is 0.001756 at time 0.015. This is a spatial discretization discrepancy, not the error of the numerical eigensolver.",
+        "The notebook checks the solver against the exact finite-cycle solution. It also recomputes the energy directly from differences between adjacent vertices."
+      ],
+      "data_note": "This deterministic calculation uses equally spaced angles and unit weights on the cycle edges. The graph clock is twice the inverse squared arc-length spacing. All 201 profiles are evaluated directly at times from 0 to 1, with spacing 0.005. No random seed or external dataset is needed.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "All 201 time points (.csv)", "path": "examples/figure-16-1/data/heat_flow.csv"},
+        {"label": "Experiment notes", "path": "examples/figure-16-1/DATA_SOURCE.txt"},
+        {"label": "Decay rates and numerical checks (.json)", "path": "examples/figure-16-1/data/circle.json"},
+        {"label": "Cycle weights, heat profiles and reference solutions (.npz)", "path": "examples/figure-16-1/data/circle.npz"}
+      ],
+      "recompute": false
     }
   ]
 }
