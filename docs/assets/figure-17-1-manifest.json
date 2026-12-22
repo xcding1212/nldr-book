@@ -1,0 +1,73 @@
+{
+  "figure": "17.1",
+  "h": 1.0,
+  "display_threshold": 1e-11,
+  "functions": [
+    "1",
+    "u",
+    "v",
+    "u^2",
+    "uv",
+    "u^2-v^2",
+    "u^2v"
+  ],
+  "methods": [
+    "Reconstruction",
+    "LTSA RMS",
+    "HLLE RMS"
+  ],
+  "scales_tested": 31,
+  "points": 9,
+  "patch_design_rank": 6,
+  "responses": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0902874667348105e-16,
+      4.334448823956454e-16,
+      2.2134479407262065e-16,
+      0.4714045207910316,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.3849001794597506
+    ],
+    [
+      2.407261766083022e-16,
+      1.2168919980909323e-16,
+      2.0542459688091096e-16,
+      0.47140452079103173,
+      0.6666666666666669,
+      0.6666666666666666,
+      1.8341094940587304e-16
+    ]
+  ],
+  "constant_affine_max_residual": 4.334448823956454e-16,
+  "quadratic_scaling_error": 1.6653345369377348e-16,
+  "calibrated_hessian_error": 3.6637359812630166e-15,
+  "reconstruction_harmonic_residual": 0.0,
+  "ltsa_harmonic_rms": 0.6666666666666666,
+  "hlle_cubic_rms": 1.8341094940587304e-16,
+  "ltsa_cubic_rms": 0.3849001794597506,
+  "one_sided_signed_first_moment": 0.0,
+  "one_sided_convex_first_moment": 1.5,
+  "one_sided_signed_l1": 3.0,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-17-1.png": "f8e9b30dbeac4b0f8317deaf934a3bd8b01deb68c9e6591a42ad7474d1416715",
+    "examples/figure-17-1/figure_17_1.py": "5358b75ccfbfbbdbcb19731be2581d0325cf25f8415dc328f745ae2e1da1e71e",
+    "examples/figure-17-1/figure_17_1.ipynb": "fa887476195cf7d04dd4c61c75b1abb5808c6255b17cc019289dc176e5b08e63",
+    "examples/figure-17-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-17-1/README.txt": "ef9968fc53592324091e938bd5d9676f54be1a377a6cf4ee2eda57116c50726d",
+    "examples/figure-17-1/DATA_SOURCE.txt": "6491032c0dd67f4befee548d72c14b60076bf8072c7bd03a76902993fe8c220b",
+    "examples/figure-17-1/data/flat_patch.npz": "7a8366a87dd3e7f5206db4ab0834dd871f46fe82fec0295de2adacafa5d67a9e",
+    "examples/figure-17-1/data/flat_patch.json": "cc451f7e91b814638bc7b38156324601a08f976e16b05b8ed683246b94a700ab",
+    "examples/figure-17-1/data/residuals.csv": "a1e87ef7a54fa13a255432359d8483b9e8f115ddb5899b2653f9e33ad03e5ebf"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "figure": "17.1",
+  "h": 1.0,
+  "display_threshold": 1e-11,
+  "functions": [
+    "1",
+    "u",
+    "v",
+    "u^2",
+    "uv",
+    "u^2-v^2",
+    "u^2v"
+  ],
+  "methods": [
+    "Reconstruction",
+    "LTSA RMS",
+    "HLLE RMS"
+  ],
+  "scales_tested": 31,
+  "points": 9,
+  "patch_design_rank": 6,
+  "responses": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0902874667348105e-16,
+      4.334448823956454e-16,
+      2.2134479407262065e-16,
+      0.4714045207910316,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.3849001794597506
+    ],
+    [
+      2.407261766083022e-16,
+      1.2168919980909323e-16,
+      2.0542459688091096e-16,
+      0.47140452079103173,
+      0.6666666666666669,
+      0.6666666666666666,
+      1.8341094940587304e-16
+    ]
+  ],
+  "constant_affine_max_residual": 4.334448823956454e-16,
+  "quadratic_scaling_error": 1.6653345369377348e-16,
+  "calibrated_hessian_error": 3.6637359812630166e-15,
+  "reconstruction_harmonic_residual": 0.0,
+  "ltsa_harmonic_rms": 0.6666666666666666,
+  "hlle_cubic_rms": 1.8341094940587304e-16,
+  "ltsa_cubic_rms": 0.3849001794597506,
+  "one_sided_signed_first_moment": 0.0,
+  "one_sided_convex_first_moment": 1.5,
+  "one_sided_signed_l1": 3.0
+}

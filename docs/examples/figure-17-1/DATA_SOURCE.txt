@@ -1,0 +1,25 @@
+Figure 17.1 | Deterministic calculation; no external data or training.
+
+The points are (-h, 0, h) x (-h, 0, h), with v varying fastest. For
+h = 1 the center is index 4 and the four axial neighbors are 1, 3, 5, 7
+(zero-based). Their reconstruction weights are all 1/4. The signed center
+residual is the central value minus the average of the four axial values.
+
+At h = 1 the columns are 1, u, v, u^2, uv, u^2-v^2, u^2 v.
+The first row is the absolute center residual. The second is ||P f||/3,
+where P removes the least-squares affine fit on all nine points. The third
+is ||B f||/3, where B has orthonormal rows spanning the residualized
+quadratics P[u^2, uv, v^2]. Both norms are Euclidean. For the CSV and
+figure only, values no larger than 1e-11 are displayed as zero. The
+figure rounds nonzero entries to three decimal places.
+
+flat_patch.npz includes flat_points, flat_responses, flat_reconstruction
+(the signed residual row), flat_projector and flat_contrasts at h = 1.
+For 31 geometrically spaced half-widths flat_scales from 0.04 to 1,
+flat_scores contains the three scores for u^2 and flat_hessians contains
+the Hessian from the fitted quadratic in the original coordinates.
+
+flat_patch.json records unrounded scores, numerical checks, and a separate
+one-sided sanity check for the boundary example in the text: signed
+weights (2,-1) on (1,2) reproduce the origin whereas weights (1/2,1/2)
+do not. Neither pair is used for the drawing.

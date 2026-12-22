@@ -1307,6 +1307,36 @@
         {"label": "Graph weights, heat profiles and mass curves (.npz)", "path": "examples/figure-16-2/data/bottleneck.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "17.1",
+      "slug": "figure-17-1",
+      "chapter": 17,
+      "chapter_title": "Local Geometry and Reconstruction Operators",
+      "title": "Polynomial reproduction on a nine-point patch",
+      "summary": "Compare a four-neighbor reconstruction with LTSA and Hessian LLE. Which polynomials give zero residuals on the same flat grid?",
+      "tags": ["polynomial reproduction", "local reconstruction", "affine functions", "LTSA", "Hessian LLE", "HLLE", "quadratic contrasts", "residuals", "nine-point patch", "stencil", "Hessian"],
+      "stem": "figure_17_1",
+      "image": "assets/figure-17-1.png",
+      "width": 1391,
+      "height": 1125,
+      "alt": "A three-by-three grid shows the center, four axial neighbors of weight one quarter each, and four corner points. In the matrix all three residuals vanish on affine functions. Only LTSA gives a nonzero residual for the sampled cubic u²v.",
+      "caption": "In (a), the center is reconstructed from the four axial neighbors. LTSA and Hessian LLE use all nine points. In (b), shading marks nonzero residuals at unit half-width. Values no larger than 10⁻¹¹ are shown as zero. Compare which functions each operator detects, rather than ranking the magnitudes.",
+      "facts": ["9 grid points", "7 test functions", "3 residuals"],
+      "notes": [
+        "The three affine columns are zero throughout. For a quadratic, the center residual depends on the sum of the two pure second derivatives. This sum vanishes for uv and for the difference of the two squares, even though their Hessians are nonzero.",
+        "On this symmetric grid the sampled cubic u²v has a non-affine component orthogonal to the quadratic contrasts. LTSA detects it, but the Hessian LLE score is zero. This cancellation depends on the patch.",
+        "In a separate check, the notebook varies the half-width h from 0.04 to 1. For u², all three scores scale as h², while the Hessian in the original coordinates stays fixed."
+      ],
+      "data_note": "The script constructs a square grid and checks all 21 entries against exact values. The CSV uses the display threshold. The JSON and NumPy files retain unrounded results, including the separate check at 31 half-widths. No external data or random sampling are needed.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Residual matrix at unit half-width (.csv)", "path": "examples/figure-17-1/data/residuals.csv"},
+        {"label": "Experiment notes", "path": "examples/figure-17-1/DATA_SOURCE.txt"},
+        {"label": "Unrounded scores and numerical checks (.json)", "path": "examples/figure-17-1/data/flat_patch.json"},
+        {"label": "Patch coordinates, operators and 31-scale results (.npz)", "path": "examples/figure-17-1/data/flat_patch.npz"}
+      ],
+      "recompute": false
     }
   ]
 }
