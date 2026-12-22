@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, and 15.1.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, and 15.1-15.2.
 
 ## Website
 
@@ -472,6 +472,14 @@ Install the requirements in `docs/examples/figure-15-1/` and run
 affine tangent planes in three dimensions before projection. No
 external data are required. To package an executed example, run
 `python tools/prepare_figure_15_1.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figure 15.2
+
+Install the requirements in `docs/examples/figure-15-2/` and run
+`python figure_15_2.py --rgb` there. The Python script and notebook
+reconstruct the radius graphs, shortest paths and tangent estimates
+without external data. To package an executed example, run
+`python tools/prepare_figure_15_2.py --figure-dir PATH --preview PNG`.
 
 ## Updates
 

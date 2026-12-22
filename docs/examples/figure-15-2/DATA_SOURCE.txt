@@ -1,0 +1,26 @@
+Synthetic data for Figure 15.2. No external dataset.
+
+F(t,h) = (t cos(t), h, t sin(t)), with 60 equally spaced arc-length
+positions on [3 pi/2, 7 pi/2] in the roll parameter and 9 heights
+from 0 to 12. Euclidean distances on the unrolled rectangle give the
+reference distances. Edge lengths are ambient Euclidean distances.
+
+The radii are 2.4 (small) and 7.0 (large). An edge is flagged for this
+example if the endpoints differ in t by more than pi. Only the display
+is thinned: up to 900 unflagged and 120 flagged edges per graph, plus
+the highlighted shortest path. Calculations use the complete graphs.
+The two endpoints lie at height 6 on opposite ends of the strip.
+
+Panel (c) uses the same 1,800 unordered pairs for both graphs, drawn
+without replacement by NumPy default_rng(20261022). The large markers
+show the highlighted pair separately. Median distance ratios use all
+145,530 unordered pairs. For panel (d), include the center and all its
+neighbors, center each patch, and use the two leading local principal
+directions. The error is the acute angle between estimated and true
+normal lines in degrees. The horizontal axis is logarithmic.
+
+data/folded.npz: points, unrolled coordinates, parameter t, true_normals,
+endpoints, sampled pairs, and their intrinsic_distances. The small_ and
+large_ fields give undirected edges, the highlighted route, the 540
+angles and the 1,800 graph distances, respectively. All indices are
+zero-based. data/folded.json contains diagnostic summaries for each radius.

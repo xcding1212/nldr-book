@@ -1154,6 +1154,36 @@
         {"label": "Coordinates (.npz)", "path": "examples/figure-15-1/data/geometry.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "15.2",
+      "slug": "figure-15-2",
+      "chapter": 15,
+      "chapter_title": "Graphs, Kernels, and Geometric Structure",
+      "title": "Shortcuts and tangent-plane errors on a folded surface",
+      "summary": "Follow the same two points as the neighborhood radius increases, then compare path lengths and local tangent estimates.",
+      "tags": ["folded surface", "Swiss roll", "shortest paths", "neighborhood graph", "cross-fold edges", "radius graph", "tangent plane", "principal angle", "local PCA", "ECDF", "geodesic"],
+      "stem": "figure_15_2",
+      "image": "assets/figure-15-2.png",
+      "width": 1391,
+      "height": 1475,
+      "alt": "Shortest paths on two graphs of the same rolled sheet. At radius 2.4 the path follows the sheet for 49.67 units. At radius 7.0 one edge crosses the fold in 6.28 units. The lower panels show distance distortion and the increase in median tangent-plane error from 0.04 to 4.94 degrees.",
+      "caption": "The endpoint pair is 49.77 units apart on the unrolled sheet. Both graphs are connected. Only the larger radius produces cross-fold edges, shown in red. Large markers in the distance plot identify the two highlighted paths. The cumulative curves include all 540 tangent-plane errors on a logarithmic angle axis.",
+      "facts": ["540 points", "2 connected graphs", "1,800 sampled pairs"],
+      "notes": [
+        "At height 6, the two ends of the strip differ by one full turn. The ambient distance is 2 pi, so the radius-7 graph connects them directly. At radius 2.4 the shortest path uses 30 edges.",
+        "A cross-fold edge here means an edge whose roll parameters differ by more than pi. This diagnostic flags 0 edges at radius 2.4 and 486 at radius 7.0. The drawing displays a subset; the calculations use the complete graphs.",
+        "The median graph-to-intrinsic distance ratio changes from 1.036 to 0.983 across all 145,530 unordered pairs. A median near one can conceal severe errors for individual pairs.",
+        "Read the cumulative curves at height 0.5 to find the median largest principal angle. The 90th percentile also rises, from 0.15 to 23.59 degrees. The code estimates each plane by local PCA and compares its normal with the known surface normal."
+      ],
+      "data_note": "A deterministic grid of 60 arc-length positions and nine heights defines the surface sample. Only the selection of pairs for the scatterplot uses a random seed. The script reconstructs both graphs and the local PCA estimates from scratch.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Experiment notes", "path": "examples/figure-15-2/DATA_SOURCE.txt"},
+        {"label": "Graph and error summaries (.json)", "path": "examples/figure-15-2/data/folded.json"},
+        {"label": "Coordinates, edges, paths and angles (.npz)", "path": "examples/figure-15-2/data/folded.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "figure": "15.2",
+  "n": 540,
+  "pair_sampling_seed": 20261022,
+  "plotted_pairs": 1800,
+  "all_pairs": 145530,
+  "endpoints": [
+    4,
+    535
+  ],
+  "selected_pair_in_sample": false,
+  "intrinsic_distance": 49.769403442174564,
+  "radii": {
+    "2.4": {
+      "components": 1,
+      "edges": 3405,
+      "cross_fold_edges": 0,
+      "connected_pair_fraction": 1.0,
+      "median_path_ratio": 1.0355704284949754,
+      "median_angle": 0.04130403845695013,
+      "p90_angle": 0.1512913629029324,
+      "invalid_patches": 0,
+      "median_coverage": 0.9343853413432947,
+      "hops": 30,
+      "highlighted_distance": 49.66648169713244
+    },
+    "7.0": {
+      "components": 1,
+      "edges": 25039,
+      "cross_fold_edges": 486,
+      "connected_pair_fraction": 1.0,
+      "median_path_ratio": 0.9828355031725804,
+      "median_angle": 4.940091281094199,
+      "p90_angle": 23.591116103249433,
+      "invalid_patches": 0,
+      "median_coverage": 0.8280762878930626,
+      "hops": 1,
+      "highlighted_distance": 6.283185307179586
+    }
+  }
+}
