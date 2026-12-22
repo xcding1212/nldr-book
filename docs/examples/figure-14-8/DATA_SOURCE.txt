@@ -1,0 +1,20 @@
+Handwritten digits: Optical Recognition of Handwritten Digits, E. Alpaydin
+and C. Kaynak, UCI Machine Learning Repository (1998).
+https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
+Images come from sklearn.datasets.load_digits (1,797 images, 8 x 8 pixels).
+This example includes derived coordinates and sample indices, not a raw
+copy of the image dataset. See the source for license and citation details.
+
+The 1,200 images are drawn without replacement with NumPy seed 20261022.
+Sort the selected indices, divide the pixels by 16, and use centered
+unwhitened PCA with 30 components (full SVD). The methods see only those
+scores. q=24 where applicable, random state 0 for stochastic optimization.
+Each full panel shows all observations with equal units and its own limits.
+No map is aligned to another. Colors use labels only after fitting.
+
+data/digits_comparison_8.npz stores indices, x (30 scores), and five raw 2D maps.
+data/digits_comparison_8.json stores scores for exact Euclidean ten-neighbor sets,
+excluding self and breaking ties by sample index. A10 is label agreement,
+Q10 the fraction of input neighbor identities preserved, and new_same_label_pairs
+counts directed pairs sharing a digit but not previously neighbors.
+Examples show the first sampled image of each digit, not fitted templates.

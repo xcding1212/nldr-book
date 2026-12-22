@@ -1,0 +1,52 @@
+{
+  "figure": "14.8",
+  "n": 1200,
+  "seed": 20261022,
+  "q": 24,
+  "fit_seed": 0,
+  "neighbor_count": 10,
+  "input_dimension": 30,
+  "metrics": {
+    "PCA": {
+      "A10": 0.563,
+      "Q10": 0.1515,
+      "new_same_label_pairs": 4955,
+      "pairs": 12000
+    },
+    "CMDS": {
+      "A10": 0.563,
+      "Q10": 0.1515,
+      "new_same_label_pairs": 4955,
+      "pairs": 12000
+    },
+    "Isomap": {
+      "A10": 0.6949166666666666,
+      "Q10": 0.20925,
+      "new_same_label_pairs": 5863,
+      "pairs": 12000
+    },
+    "LLE": {
+      "A10": 0.33641666666666664,
+      "Q10": 0.08683333333333333,
+      "new_same_label_pairs": 3024,
+      "pairs": 12000
+    },
+    "LE": {
+      "A10": 0.7856666666666666,
+      "Q10": 0.27358333333333335,
+      "new_same_label_pairs": 6210,
+      "pairs": 12000
+    }
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-14-8.png": "f75e95044cf19484e1576dab30cfc4315b8e0ce7ab653ca669db460825d773ee",
+    "examples/figure-14-8/figure_14_8.py": "3f52b8b4f4fde5be284381eae2494a5f29953257460588fd4330b75f50634949",
+    "examples/figure-14-8/figure_14_8.ipynb": "f4763cd51727f414e8552d36c9a51a8e5158a0ccddc44b79750867ee5ec81847",
+    "examples/figure-14-8/requirements.txt": "285ecbe0ae1d9f238d55502ec9554cc958af0fa5ab0ece7e5f22ad2071ed632f",
+    "examples/figure-14-8/README.txt": "b03fbd60e563c580e21e6918897609455c74d8e12b75512eb34411ef3bfcf0f8",
+    "examples/figure-14-8/DATA_SOURCE.txt": "35bd85f92e5028fd8a91c5c565c79fea6545b99e891ddc7564d8cd947bba0b69",
+    "examples/figure-14-8/data/digits_comparison_8.npz": "329c38a2232ce89055eaadab566677de545e509b2969d4b8dc755f25f8bb1eba",
+    "examples/figure-14-8/data/digits_comparison_8.json": "2d0e0dd9a551348663afc7c3822aa513c13cecfc23e16ea08aa9e0992f369835"
+  }
+}

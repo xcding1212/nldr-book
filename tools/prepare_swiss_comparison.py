@@ -1,4 +1,4 @@
-"""Package the reviewed chapter 14 Swiss-roll or Bunny pair, without book PDFs."""
+"""Package a reviewed Chapter 14 comparison pair, without book PDFs."""
 
 import argparse
 from base64 import b64decode
@@ -12,7 +12,8 @@ import nbformat
 
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-PAIRS = {"swiss": ((1, 2), 600), "hole": ((3, 4), 600), "bunny": ((5, 6), 2000)}
+PAIRS = {"swiss": ((1, 2), 600), "hole": ((3, 4), 600),
+         "bunny": ((5, 6), 2000), "digits": ((8, 9), 1200)}
 
 
 def prepare(source, preview, number, dataset):

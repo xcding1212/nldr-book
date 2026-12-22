@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.7.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.9.
 
 ## Website
 
@@ -432,6 +432,17 @@ The notebooks use the same scripts. Add `--recompute` to refit the full
 study (3,000 fits) or the single uneven sample (10 fits), respectively.
 Package the three images and both executed notebooks with
 `python tools/prepare_figure_14_7.py --numerical-dir PATH --figure-dir PATH`.
+
+## Reproduce Figures 14.8 and 14.9
+
+In `docs/examples/figure-14-8/` or `docs/examples/figure-14-9/`,
+install the requirements and run `python figure_14_8.py --rgb` or
+`python figure_14_9.py --rgb`, respectively. Both examples use the same
+1,200 handwritten digits from scikit-learn. Add `--recompute` to refit
+from the pixels. The second notebook identifies the shared and replaced
+neighbors of one handwritten seven.
+Package both examples with
+`python tools/prepare_swiss_comparison.py --dataset digits --numerical-dir PATH --figure-dir PATH`.
 
 ## Updates
 

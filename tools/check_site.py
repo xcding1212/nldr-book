@@ -151,6 +151,10 @@ def check():
         "figure-14-7": ("figure_14_7", {"figure_14_7.py", "figure_14_7.ipynb", "swiss_methods.py",
                                     "uneven.py", "uneven.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
                                     "data/scores.csv", "data/summary.csv", "data/uneven.npz"}),
+        "figure-14-8": ("figure_14_8", {"figure_14_8.py", "figure_14_8.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/digits_comparison_8.npz", "data/digits_comparison_8.json"}),
+        "figure-14-9": ("figure_14_9", {"figure_14_9.py", "figure_14_9.ipynb", "requirements.txt", "README.txt", "DATA_SOURCE.txt",
+                                    "data/digits_comparison_9.npz", "data/digits_comparison_9.json"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

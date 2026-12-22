@@ -1,0 +1,77 @@
+{
+  "figure": "14.9",
+  "n": 1200,
+  "seed": 20261022,
+  "q": 24,
+  "fit_seed": 0,
+  "neighbor_count": 10,
+  "input_dimension": 30,
+  "metrics": {
+    "t-SNE": {
+      "A10": 0.9651666666666666,
+      "Q10": 0.6176666666666667,
+      "new_same_label_pairs": 4289,
+      "pairs": 12000
+    },
+    "UMAP": {
+      "A10": 0.9671666666666666,
+      "Q10": 0.5141666666666667,
+      "new_same_label_pairs": 5537,
+      "pairs": 12000
+    },
+    "DM": {
+      "A10": 0.59825,
+      "Q10": 0.188,
+      "new_same_label_pairs": 4960,
+      "pairs": 12000
+    },
+    "LTSA": {
+      "A10": 0.7634166666666666,
+      "Q10": 0.3010833333333333,
+      "new_same_label_pairs": 5596,
+      "pairs": 12000
+    },
+    "HLLE": {
+      "A10": 0.553,
+      "Q10": 0.08208333333333333,
+      "new_same_label_pairs": 5666,
+      "pairs": 12000
+    }
+  },
+  "source_indices": {
+    "query": [
+      191
+    ],
+    "both": [
+      216,
+      240,
+      157,
+      1748,
+      628,
+      1595
+    ],
+    "input_only": [
+      1294,
+      1622,
+      1243,
+      1775
+    ],
+    "tsne_only": [
+      364,
+      819,
+      1604,
+      236
+    ]
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-14-9.png": "ee08ca9b7dca12caf50507e41ce44045fc8ce439f8ef35d8209eda22d3e46322",
+    "examples/figure-14-9/figure_14_9.py": "8fb264888cb8af749b4a6bba910b93cda114ffe918ff4bdb94e1c477062b1564",
+    "examples/figure-14-9/figure_14_9.ipynb": "260e9473bbaa75d4f9991277509fe9278368304676c6cd597407c1c5e8d332b9",
+    "examples/figure-14-9/requirements.txt": "51810a0e4ecd3b8461b6b501bcf6a171e33d3e2825ea7b9dde807bf0404ec563",
+    "examples/figure-14-9/README.txt": "d0df6a7a7f1c6074f760dd5937f1ca44cd5d4d5eb374b1a9170f784b5c24e3bf",
+    "examples/figure-14-9/DATA_SOURCE.txt": "d96f6d0627eb2d167ea10401d811efa4cc4c707426adf62c063c1aff0ae877f6",
+    "examples/figure-14-9/data/digits_comparison_9.npz": "0c01c5bba06216bf5d9187f95c7229501eae2a5c05296ed443d1aea2c047a50d",
+    "examples/figure-14-9/data/digits_comparison_9.json": "3931a81aaeef30287c4ab7a011f09576a9ff731587d99982ba7f3bd3e1a01549"
+  }
+}

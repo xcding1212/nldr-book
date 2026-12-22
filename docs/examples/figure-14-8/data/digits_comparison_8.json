@@ -1,0 +1,41 @@
+{
+  "figure": "14.8",
+  "n": 1200,
+  "seed": 20261022,
+  "q": 24,
+  "fit_seed": 0,
+  "neighbor_count": 10,
+  "input_dimension": 30,
+  "metrics": {
+    "PCA": {
+      "A10": 0.563,
+      "Q10": 0.1515,
+      "new_same_label_pairs": 4955,
+      "pairs": 12000
+    },
+    "CMDS": {
+      "A10": 0.563,
+      "Q10": 0.1515,
+      "new_same_label_pairs": 4955,
+      "pairs": 12000
+    },
+    "Isomap": {
+      "A10": 0.6949166666666666,
+      "Q10": 0.20925,
+      "new_same_label_pairs": 5863,
+      "pairs": 12000
+    },
+    "LLE": {
+      "A10": 0.33641666666666664,
+      "Q10": 0.08683333333333333,
+      "new_same_label_pairs": 3024,
+      "pairs": 12000
+    },
+    "LE": {
+      "A10": 0.7856666666666666,
+      "Q10": 0.27358333333333335,
+      "new_same_label_pairs": 6210,
+      "pairs": 12000
+    }
+  }
+}
