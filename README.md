@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.9.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.11.
 
 ## Website
 
@@ -443,6 +443,18 @@ from the pixels. The second notebook identifies the shared and replaced
 neighbors of one handwritten seven.
 Package both examples with
 `python tools/prepare_swiss_comparison.py --dataset digits --numerical-dir PATH --figure-dir PATH`.
+
+## Reproduce Figures 14.10 and 14.11
+
+In `docs/examples/figure-14-10/` or `docs/examples/figure-14-11/`,
+install the requirements and run `python figure_14_10.py --rgb` or
+`python figure_14_11.py --rgb`. Both use derived measurements from the
+[10x Genomics PBMC 3k dataset](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0).
+Use `--recompute` to refit from the 30 PC scores, or `--counts-dir PATH`
+with the filtered hg19 files to repeat the preprocessing. No raw count
+matrix is included. See DATA_SOURCE.txt in each package for attribution.
+Package both with
+`python tools/prepare_swiss_comparison.py --dataset pbmc --numerical-dir PATH --figure-dir PATH`.
 
 ## Updates
 

@@ -13,7 +13,8 @@ import nbformat
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PAIRS = {"swiss": ((1, 2), 600), "hole": ((3, 4), 600),
-         "bunny": ((5, 6), 2000), "digits": ((8, 9), 1200)}
+         "bunny": ((5, 6), 2000), "digits": ((8, 9), 1200),
+         "pbmc": ((10, 11), 1200)}
 
 
 def prepare(source, preview, number, dataset):

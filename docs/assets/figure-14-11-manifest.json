@@ -1,0 +1,169 @@
+{
+  "figure": "14.11",
+  "n": 1200,
+  "q": 24,
+  "fit_seed": 0,
+  "selection_seed": 20261022,
+  "zero_cd3d": 574,
+  "matrix_sha256": "7d92358b9d29128a225c50f2a662d6ccca9c71bc665e0af82692ed1361eb94e4",
+  "marker_in_selected_features": true,
+  "metrics": {
+    "t-SNE": {
+      "T10": 0.957157591107359,
+      "C10": 0.958452159842409,
+      "Q10": 0.36091666666666666,
+      "rho_D": 0.7584784323849376,
+      "counts": [
+        15,
+        96,
+        223,
+        264,
+        274,
+        165,
+        92,
+        49,
+        17,
+        5,
+        0
+      ]
+    },
+    "UMAP": {
+      "T10": 0.9374465315885746,
+      "C10": 0.9600933586604756,
+      "Q10": 0.25475,
+      "rho_D": 0.8285598584395278,
+      "counts": [
+        109,
+        234,
+        286,
+        270,
+        170,
+        65,
+        41,
+        14,
+        7,
+        4,
+        0
+      ]
+    },
+    "DM": {
+      "T10": 0.8038096946672295,
+      "C10": 0.8485118193330519,
+      "Q10": 0.0635,
+      "rho_D": 0.8084925048177282,
+      "counts": [
+        716,
+        320,
+        95,
+        43,
+        14,
+        6,
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "LTSA": {
+      "T10": 0.8995830870972281,
+      "C10": 0.9339116364148023,
+      "Q10": 0.16191666666666665,
+      "rho_D": 0.832181183458658,
+      "counts": [
+        304,
+        354,
+        260,
+        153,
+        76,
+        29,
+        12,
+        7,
+        5,
+        0,
+        0
+      ]
+    },
+    "HLLE": {
+      "T10": 0.8305417194315463,
+      "C10": 0.8592159138877163,
+      "Q10": 0.07358333333333333,
+      "rho_D": 0.8047943143272474,
+      "counts": [
+        627,
+        358,
+        144,
+        50,
+        18,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "PCA": {
+      "T10": 0.874670254678486,
+      "C10": 0.9273349514563107,
+      "Q10": 0.10391666666666667,
+      "rho_D": 0.8907130822651831,
+      "counts": [
+        483,
+        368,
+        220,
+        89,
+        30,
+        8,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "insets": {
+    "DM": {
+      "center": [
+        -0.32008,
+        -0.2523
+      ],
+      "width": 0.0015,
+      "height": 0.00195,
+      "points": 505,
+      "magnification": 3040.791144481116
+    },
+    "LTSA": {
+      "center": [
+        -0.465,
+        -0.038
+      ],
+      "width": 0.61,
+      "height": 0.69,
+      "points": 873,
+      "magnification": 17.447696279730383
+    },
+    "HLLE": {
+      "center": [
+        0.57,
+        -0.11
+      ],
+      "width": 0.42,
+      "height": 0.43,
+      "points": 721,
+      "magnification": 64.54468227693538
+    }
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-14-11.png": "d972db0510e12fae8ac9dcb5fbcbf47fca02a630946f7f03254ef44867825592",
+    "examples/figure-14-11/figure_14_11.py": "53c3e52e93497bfed59e5bfd000393e4d72a8ba335fd214d8aef7e4e3a3ec3c5",
+    "examples/figure-14-11/figure_14_11.ipynb": "c9326e73f40500cd309e9a9bfd28f36b13f1130e028bb59ec2bce5553bf205d8",
+    "examples/figure-14-11/requirements.txt": "51810a0e4ecd3b8461b6b501bcf6a171e33d3e2825ea7b9dde807bf0404ec563",
+    "examples/figure-14-11/README.txt": "c5eb1d3cd2dbfd11eccb9aa2921c26e4f67870843059000c1983265f58d2e17c",
+    "examples/figure-14-11/DATA_SOURCE.txt": "602e5a21047feb43022939c656ad17355d2bbaaa8757b99d4cb6a301cc53e6cd",
+    "examples/figure-14-11/data/pbmc_comparison_11.npz": "ffc63077b1465939f25cae17a89513fa8387d9cd849982835bffec021031bb3f",
+    "examples/figure-14-11/data/pbmc_comparison_11.json": "5357e533de45426a62fc1face5edc7e5ba74fd440f26f4e88494629fe1c2b546"
+  }
+}
