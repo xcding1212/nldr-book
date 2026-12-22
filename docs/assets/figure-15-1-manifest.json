@@ -1,0 +1,28 @@
+{
+  "figure": "15.1",
+  "circle": {
+    "radius": 59.0,
+    "ambient_distance": 118.0,
+    "intrinsic_distance": 185.3539665617978
+  },
+  "sphere": {
+    "radius": 55.0,
+    "projection": "orthographic onto axes 1 and 2",
+    "tangent_vectors": {
+      "x": "v",
+      "y": "w"
+    }
+  },
+  "source": "Deterministic geometric construction, not sampled data.",
+  "external_download_required": false,
+  "files": {
+    "assets/figure-15-1.png": "efa447536a676a6ad1c33f616eeaae4b995cee08addc0356b1b104146f6735f1",
+    "examples/figure-15-1/figure_15_1.py": "7d78a4e27492b9b02d6b69fda2c65ef606b36e7ea9607cd1b783761c5a3da3af",
+    "examples/figure-15-1/figure_15_1.ipynb": "046aeac37333b26ac46c7ebb309219597de7236a45b214b0b30ae6671fe70a64",
+    "examples/figure-15-1/requirements.txt": "ab849ca8f95ac3e010d3974984abc799fa5b2ba1255fa8416de5631a46806784",
+    "examples/figure-15-1/README.txt": "4c012006553f2d22f49c358f77ae6f81456f8586c5bd7db28f37dfe3de40bb9e",
+    "examples/figure-15-1/DATA_SOURCE.txt": "6988791003d6a2e23d4200a2b8266a6c535423d7ff6c0b38b6b5882cca935538",
+    "examples/figure-15-1/data/geometry.npz": "0bd1b9cf46e2c5c2c2969f3a284ced3f62355af0da80d5600c0c7de5877a7b63",
+    "examples/figure-15-1/data/geometry.json": "27338856488949ba63ff5c1ae43e74a609e6b0ab104239d00d60c66604f17e9e"
+  }
+}

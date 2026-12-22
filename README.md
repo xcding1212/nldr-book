@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, and 14.1-14.12.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, and 15.1.
 
 ## Website
 
@@ -464,6 +464,14 @@ to recompute overlaps for 72 fits and the additional seed comparisons.
 The two CSV files provide scale scores and recorded single-thread fit times.
 Build the download with
 `python tools/prepare_swiss_comparison.py --dataset scale --numerical-dir PATH --figure-dir PATH`.
+
+## Reproduce Figure 15.1
+
+Install the requirements in `docs/examples/figure-15-1/` and run
+`python figure_15_1.py --rgb` there. The notebook checks the two
+affine tangent planes in three dimensions before projection. No
+external data are required. To package an executed example, run
+`python tools/prepare_figure_15_1.py --figure-dir PATH --preview PNG`.
 
 ## Updates
 

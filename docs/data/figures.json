@@ -1126,6 +1126,34 @@
         {"label": "Scores and seed comparisons (.json)", "path": "examples/figure-14-12/data/scale_comparison_12.json"}
       ],
       "recompute": false
+    },
+    {
+      "number": "15.1",
+      "slug": "figure-15-1",
+      "chapter": 15,
+      "chapter_title": "Graphs, Kernels, and Geometric Structure",
+      "title": "Distances on a circle and tangent planes on a sphere",
+      "summary": "Compare a chord with a shortest arc, then see how the tangent plane changes from one point on a sphere to another.",
+      "tags": ["geometry", "manifold", "ambient distance", "intrinsic distance", "geodesic", "antipodes", "chord", "sphere", "affine tangent plane", "tangent vectors", "tangent bundle", "radius"],
+      "stem": "figure_15_1",
+      "image": "assets/figure-15-1.png",
+      "width": 1503,
+      "height": 756,
+      "alt": "Two antipodes on a circle are joined by an orange diameter of length 2R and a teal semicircle of length pi times R. A sphere shows tangent patches at x and y, arrows v and w in the planes, and dashed radii to the two points.",
+      "caption": "On the circle, either semicircle is a shortest path between the antipodes. On the sphere, each arrow starts at its own point of tangency. The dashed radii are perpendicular to the corresponding tangent planes in three dimensions.",
+      "facts": ["2 geometric constructions", "Exact coordinates", "No data download"],
+      "notes": [
+        "The straight segment between antipodal points passes through the center. Requiring the path to stay on the circle increases its length by a factor of pi/2, independent of the radius.",
+        "For a sphere centered at the origin, a tangent vector v at x satisfies x dot v = 0. Translating this vector space to x gives the affine plane drawn in the figure. The arrows at x and y are chosen separately; they do not illustrate parallel transport.",
+        "The notebook checks the 3D coordinates before projection. A right angle in space need not look like a right angle on the page."
+      ],
+      "data_note": "This deterministic construction uses only NumPy and Matplotlib. The coordinate archive contains the centered endpoints, both radii, the two points on the sphere, their tangent vectors and the corners of each plane patch.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Geometry notes", "path": "examples/figure-15-1/DATA_SOURCE.txt"},
+        {"label": "Coordinates (.npz)", "path": "examples/figure-15-1/data/geometry.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

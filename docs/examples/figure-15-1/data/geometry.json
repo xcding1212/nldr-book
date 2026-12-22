@@ -1,0 +1,17 @@
+{
+  "figure": "15.1",
+  "circle": {
+    "radius": 59.0,
+    "ambient_distance": 118.0,
+    "intrinsic_distance": 185.3539665617978
+  },
+  "sphere": {
+    "radius": 55.0,
+    "projection": "orthographic onto axes 1 and 2",
+    "tangent_vectors": {
+      "x": "v",
+      "y": "w"
+    }
+  },
+  "source": "Deterministic geometric construction, not sampled data."
+}

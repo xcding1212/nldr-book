@@ -1,0 +1,17 @@
+Figure 15.1: Deterministic geometry, not a simulation or an empirical dataset.
+
+Panel (a): The circle is centered at O. The two endpoints of a diameter
+are antipodal. Their chord has length 2R. Each of the two semicircles
+has length pi times R. The upper one is highlighted.
+
+Panel (b): A point p on a sphere centered at the origin has tangent
+space {u : p dot u = 0}. Its affine tangent plane consists of p + u
+for these vectors u. The arrowheads are at x + v and y + w. The two
+vectors were chosen separately and do not illustrate parallel transport.
+The radii are normal to the planes in three dimensions; angles can change
+under the orthographic projection.
+
+data/geometry.npz stores the panel (a) radius and centered 2D endpoints,
+and the panel (b) radius, centered 3D points x, y, tangent vectors v, w,
+and corners of the patches plane_x and plane_y. Radii are in drawing units.
+The symbols x and y refer to different points in the two panels.
