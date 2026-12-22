@@ -1,0 +1,6 @@
+Surface,Graph rule,Components,Cross-fold edges,Median path ratio,Median coverage,Median error (degrees),Failed patches
+Folded surface,Radius 2.4,1,0,1.036,0.934,0.04,0
+Folded surface,Radius 7.0,1,486,0.983,0.828,4.94,0
+Cylindrical patch,Radius 0.7,5,0,1.008,0.659,1.21,7
+Cylindrical patch,Union 12-NN,1,0,1.028,0.598,1.25,0
+Cylindrical patch,Union 48-NN,1,0,1.000,0.641,2.97,0

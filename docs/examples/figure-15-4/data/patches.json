@@ -1,0 +1,82 @@
+{
+  "figure": "15.4",
+  "table": "15.1",
+  "seed": 20261022,
+  "rows": [
+    {
+      "components": 1,
+      "edges": 3405,
+      "cross_fold_edges": 0,
+      "connected_pair_fraction": 1.0,
+      "median_path_ratio": 1.0355704284949754,
+      "median_angle": 0.04130403845695013,
+      "p90_angle": 0.1512913629029324,
+      "invalid_patches": 0,
+      "median_coverage": 0.9343853413432947,
+      "key": "fold24",
+      "surface": "Folded surface",
+      "rule": "Radius 2.4",
+      "valid_patches": 540
+    },
+    {
+      "components": 1,
+      "edges": 25039,
+      "cross_fold_edges": 486,
+      "connected_pair_fraction": 1.0,
+      "median_path_ratio": 0.9828355031725804,
+      "median_angle": 4.940091281094199,
+      "p90_angle": 23.591116103249433,
+      "invalid_patches": 0,
+      "median_coverage": 0.8280762878930626,
+      "key": "fold70",
+      "surface": "Folded surface",
+      "rule": "Radius 7.0",
+      "valid_patches": 540
+    },
+    {
+      "components": 5,
+      "edges": 7201,
+      "cross_fold_edges": 0,
+      "connected_pair_fraction": 0.9410795770728992,
+      "median_path_ratio": 1.008113409798325,
+      "median_angle": 1.2070623417961979,
+      "p90_angle": 3.617992131571119,
+      "invalid_patches": 7,
+      "median_coverage": 0.6591114374478547,
+      "key": "radius07",
+      "surface": "Cylindrical patch",
+      "rule": "Radius 0.7",
+      "valid_patches": 593
+    },
+    {
+      "components": 1,
+      "edges": 4171,
+      "cross_fold_edges": 0,
+      "connected_pair_fraction": 1.0,
+      "median_path_ratio": 1.0275727596233029,
+      "median_angle": 1.2534252527266285,
+      "p90_angle": 4.162117110856999,
+      "invalid_patches": 0,
+      "median_coverage": 0.5984439063391039,
+      "key": "union12",
+      "surface": "Cylindrical patch",
+      "rule": "Union 12-NN",
+      "valid_patches": 600
+    },
+    {
+      "components": 1,
+      "edges": 16832,
+      "cross_fold_edges": 0,
+      "connected_pair_fraction": 1.0,
+      "median_path_ratio": 1.0003769789804524,
+      "median_angle": 2.965794810454836,
+      "p90_angle": 11.721301296883363,
+      "invalid_patches": 0,
+      "median_coverage": 0.6407931638010911,
+      "key": "union48",
+      "surface": "Cylindrical patch",
+      "rule": "Union 48-NN",
+      "valid_patches": 600
+    }
+  ]
+}

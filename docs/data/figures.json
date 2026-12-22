@@ -1214,6 +1214,37 @@
         {"label": "Coordinates, neighbors, edges and degrees (.npz)", "path": "examples/figure-15-3/data/density.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "15.4",
+      "slug": "figure-15-4",
+      "chapter": 15,
+      "chapter_title": "Graphs, Kernels, and Geometric Structure",
+      "title": "Directional coverage and tangent-plane error",
+      "summary": "Compare three neighborhoods on the same cylinder. Does more balanced sampling of tangent directions improve the estimated plane?",
+      "tags": ["Table 15.1", "cylinder", "directional coverage", "local PCA", "tangent plane", "principal angle", "radius graph", "nearest neighbors", "ECDF", "rank check", "graph diagnostics", "folded surface"],
+      "stem": "figure_15_4",
+      "image": "assets/figure-15-4.png",
+      "width": 1391,
+      "height": 791,
+      "alt": "Cumulative distributions of coverage and angle error for a radius graph and two union graphs. From 12 to 48 neighbors, median coverage rises from 0.598 to 0.641, but median angular error rises from 1.25 to 2.97 degrees.",
+      "caption": "Each curve gives the fraction of valid patches at or below the value on the horizontal axis. The dashed horizontal lines mark one half. The colors of the medians match the graph rules in the legend. The angle axis in (b) is logarithmic.",
+      "facts": ["600 cylinder points", "3 neighborhood rules", "Table 15.1 included"],
+      "notes": [
+        "For each center, fit a plane by local principal component analysis using the center and its neighbors. Seven patches fail the rank check at radius 0.7. The two union graphs each have 600 valid patches.",
+        "In (a), coverage measures how evenly the offsets span the two true tangent directions. A ratio closer to one means more balanced directions. In (b), a smaller angle means a better estimate of the tangent plane.",
+        "With 48 rather than 12 neighbors, median coverage improves from 0.598 to 0.641, but the 90th percentile of angular error increases from 4.16 to 11.72 degrees. A patch can span both directions and still extend too far around the curved surface.",
+        "Table 15.1 adds the folded surface and compares graph connectivity, path lengths and local accuracy. Only 94.1% of cylinder pairs are connected at radius 0.7. The median path ratio of 1.008 for this graph excludes the other pairs."
+      ],
+      "data_note": "The script regenerates the folded surface from Figure 15.2 and the unevenly sampled cylinder from Figure 15.3 (seed 20261022). Edges use ambient distances. The unrolled coordinates and true normals are used only for evaluation. The notebook displays the figure and all five rows of Table 15.1.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Table 15.1: graph and patch diagnostics (.csv)", "path": "examples/figure-15-4/data/table_15_1.csv"},
+        {"label": "Experiment notes", "path": "examples/figure-15-4/DATA_SOURCE.txt"},
+        {"label": "Unrounded graph summaries (.json)", "path": "examples/figure-15-4/data/patches.json"},
+        {"label": "Coordinates, edges and patch diagnostics (.npz)", "path": "examples/figure-15-4/data/patches.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

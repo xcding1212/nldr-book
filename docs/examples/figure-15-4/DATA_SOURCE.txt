@@ -1,0 +1,39 @@
+Figure 15.4 and Table 15.1. Synthetic data only.
+
+Folded surface (first two table rows, as in Figure 15.2): use 60 equally
+spaced arc-length positions along (t cos(t), t sin(t)) for 3 pi/2 <= t
+<= 7 pi/2, crossed with 9 heights from 0 to 12. A cross-fold edge has
+absolute difference in t greater than pi. The radii are 2.4 and 7.0.
+
+Cylinder (last three table rows and both panels, as in Figure 15.3):
+NumPy default_rng(20261022) generates 150 uniform and 450 Beta(2,5)
+draws u. Shuffle, set s = 9(u-0.5), and sample independent heights h
+uniformly on [0,6]. Observe (3 sin(s/3), h, 3 cos(s/3)). The angular
+width is 3 radians, so there are no cross-fold edges. Compare radius
+0.7 with the union graphs for 12 and 48 nearest neighbors. In a union
+graph, selection by either endpoint suffices.
+
+Use ambient Euclidean distances for edge selection and edge length.
+For each connected unordered pair, divide its shortest path length by
+its Euclidean distance in unrolled coordinates before taking the median.
+No disconnected distances enter the median. The connected fraction is
+94.1% for the cylinder radius graph, and 100% otherwise.
+
+A patch includes the center and its neighbors. Estimate the tangent
+plane by the first two principal directions after subtracting the patch
+mean. Reject fewer than 3 points or a second eigenvalue no larger than
+1e-12 times the maximum of 1 and the largest eigenvalue of the covariance
+(normalized by patch size). Error is the acute angle in degrees between
+the estimated and true normal lines. To measure coverage, instead take
+offsets from the center observation and project onto its true tangent
+plane. Coverage is the second-to-first eigenvalue ratio of the uncentered
+second moment of those projections. Invalid patches are NaN for both
+quantities and excluded from both distributions. All thresholds use
+the original coordinate units.
+
+data/patches.npz: folded_* and cylinder_* arrays give ambient points (x),
+unrolled coordinates (z), unit normals, and the fold parameter folded_t.
+For each key fold24, fold70, radius07, union12 and union48, _edges stores
+each undirected edge once (zero-based), _coverage and _angle store one
+entry per center in the original point order. data/patches.json contains
+unrounded results; data/table_15_1.csv contains the five rounded rows.
