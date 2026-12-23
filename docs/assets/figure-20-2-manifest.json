@@ -1,0 +1,92 @@
+{
+  "seed": 20032,
+  "training_size": 240,
+  "validation_size": 240,
+  "bandwidths": [
+    0.18,
+    0.3,
+    0.5,
+    0.8,
+    1.2
+  ],
+  "ranks": [
+    1,
+    2,
+    3
+  ],
+  "validation_risk": [
+    [
+      0.29122074885348764,
+      0.2883759404108678,
+      0.28578179855002167,
+      0.26920690921603985,
+      0.2657247715102474
+    ],
+    [
+      0.14902433662591133,
+      0.02454481549463584,
+      0.012944105242679664,
+      0.003834068038136877,
+      0.0009187632741120955
+    ],
+    [
+      0.006029462772229147,
+      0.001799272589511938,
+      0.0009785893453181803,
+      0.000805465737618817,
+      0.0004333906330902619
+    ]
+  ],
+  "oracle_risk": [
+    [
+      0.34132633614944097,
+      0.3361751129865684,
+      0.3429251468619626,
+      0.3366333847304068,
+      0.33495134950966693
+    ],
+    [
+      0.17351183345562923,
+      0.030215846040718534,
+      0.016477032851452463,
+      0.00474461784118368,
+      0.0011191175140572488
+    ],
+    [
+      0.008198910576740624,
+      0.0026604288150461333,
+      0.0011782442594920673,
+      0.0009051167546971609,
+      0.0005024720269546582
+    ]
+  ],
+  "selected": {
+    "h": 1.2,
+    "rank": 3,
+    "validation_risk": 0.0004333906330902619,
+    "population_risk": 0.0005024720269546582
+  },
+  "oracle": {
+    "h": 1.2,
+    "rank": 3,
+    "population_risk": 0.0005024720269546582
+  },
+  "max_solver_residual": 7.981960956758488e-16,
+  "oracle_refinement_max_difference": 1.1767874369961184e-06,
+  "mse_2": 0.0009187632741120955,
+  "mse_3": 0.0004333906330902619,
+  "relative_mse_drop": 0.5282891194044559,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-20-2.png": "4d521489921485a7b883f1b6136264803255ffda1331c4e4351b8a5bbc19d3d4",
+    "examples/figure-20-2/figure_20_2.py": "1b734cc4ad790ddacaf8387c1755df55fadf42c22199883135c5ad77364efded",
+    "examples/figure-20-2/figure_20_2.ipynb": "41d65fb98f9a78f27bb65f1ca853b795aa38a88dd074b4152353b28d568e4187",
+    "examples/figure-20-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-20-2/README.txt": "609f4997ddcd6d2fb44a338da83b1f359da101baae3541a72fa6804bb5a85e38",
+    "examples/figure-20-2/DATA_SOURCE.txt": "8937bb6c3d6ca95df470a68c2e876364fa97bf6d769a677cce1b1d3d7c2d5b99",
+    "examples/figure-20-2/data/selection.npz": "b8aece60b8748e6c8ac3d13aab6cdaf1a5a45f2a6c38a8d7a60de27f8a523ea9",
+    "examples/figure-20-2/data/selection.json": "458f78282036d5a3daddcfaf05682236a8ccaebd66f1138bcb90d2cf21ea511b",
+    "examples/figure-20-2/data/reconstructions.csv": "9a813c3d1fb3175b746e4445a83517689d4af61352e98b12c4f14a0e7f39a132",
+    "examples/figure-20-2/data/candidates.csv": "8134b97f7f0f9efe9dfb394be69b35ce92ab7dc774c8596e822d86dacb4525d3"
+  }
+}

@@ -1523,6 +1523,38 @@
         {"label": "Sample, errors, quadrature and rank-three fit (.npz)", "path": "examples/figure-20-1/data/sphere.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "20.2",
+      "slug": "figure-20-2",
+      "chapter": 20,
+      "chapter_title": "Finite-Sample Accuracy and Parameter Selection",
+      "title": "Selecting spectral features for reconstruction",
+      "summary": "The reconstructed arcs look nearly identical. Compare the errors for each validation point to see where a third spectral feature helps the decoder.",
+      "tags": ["spectral embedding", "held-out validation", "dimension selection", "parameter selection", "bandwidth", "quadratic decoder", "reconstruction error", "Gaussian kernel"],
+      "stem": "figure_20_2",
+      "image": "assets/figure-20-2.png",
+      "width": 1391,
+      "height": 1679,
+      "alt": "Two parabolic arcs and a view of the three selected features. The two- and three-feature reconstructions closely trace the original curves. Pointwise errors at the ends of the upper arc are smaller with three features.",
+      "caption": "Panel (a) shows 240 training observations. Panel (b) shows the three selected features along both curves. At bandwidth 1.2, panels (c) and (d) reconstruct the same 240 validation observations with two and three features, respectively. Dashed lines show the true curves. The strips plot Euclidean error against the observed horizontal coordinate.",
+      "facts": ["240 training observations", "240 validation observations", "15 candidates"],
+      "notes": [
+        "For each of five bandwidths and three feature counts, the training sample determines the spectral map, whitening and quadratic decoder. The arc labels determine colors only.",
+        "Validation MSE is the mean squared Euclidean distance between each observation and its reconstruction. The strips show the distance itself, not its square.",
+        "At bandwidth 1.2, validation MSE decreases from 0.000919 to 0.000433 with a third feature, a 52.8% reduction on this sample. Some individual errors increase.",
+        "Three features expand the two observed coordinates. The criterion rewards accurate reconstruction by this decoder, not dimension reduction or visual separation."
+      ],
+      "data_note": "Seed 20032 generates two independent samples from the same pair of parabolic arcs. The code checks population risks by numerical integration, but only the validation scores determine the selected candidate. No external data are required.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Validation and population scores for all 15 candidates (.csv)", "path": "examples/figure-20-2/data/candidates.csv"},
+        {"label": "Paired predictions and pointwise errors (.csv)", "path": "examples/figure-20-2/data/reconstructions.csv"},
+        {"label": "Experimental design and column definitions", "path": "examples/figure-20-2/DATA_SOURCE.txt"},
+        {"label": "Settings and numerical checks (.json)", "path": "examples/figure-20-2/data/selection.json"},
+        {"label": "Samples, features, quadrature and predictions (.npz)", "path": "examples/figure-20-2/data/selection.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

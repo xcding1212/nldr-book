@@ -1,0 +1,30 @@
+Figure 20.2. Synthetic data and reproduction details
+
+Seed 20032 (NumPy default_rng). Each observation is (T, 0.7*T*T + 0.55*A)
+with T uniform on [-1,1] and independent A equally likely to be -1 or +1.
+The training and validation samples each contain 240 independent draws.
+
+Use a symmetrically normalized Gaussian kernel including self-affinities,
+extend nonconstant modes to new points, and whiten with training statistics.
+Use quadratic ridge regression (penalty 0.001, intercept unpenalized, mixed
+terms multiplied by sqrt(2)). Clip the predictions to the known bounding box.
+No labels enter fitting or selection. Colors identify arcs for display only.
+Panel (b) is an orthographic view of all three features at 180 quadrature
+nodes per arc. Sign choices and depth cues there do not affect the decoder.
+
+data/candidates.csv: h is bandwidth, r is feature count. validation_mse is
+the mean squared Euclidean reconstruction distance, not the per-coordinate
+average. selected flags its grid minimizer. population_mse is an evaluation
+of each fixed predictor using Gauss-Legendre integration, not a selection input.
+
+data/reconstructions.csv: one row per validation case at the selected bandwidth.
+arc (-1 lower, +1 upper), x, y, predicted coordinates x_r2 and y_r2, the
+Euclidean residual norm error_r2, and corresponding rank-three entries.
+Each strip plots the residual norm against observed x, not reconstructed x.
+
+data/selection.json: design, validation and population risks by rank (rows)
+and bandwidth (columns), selected fit, evaluation-only oracle, diagnostics.
+data/selection.npz: samples, integration points and weights, both risk arrays,
+group identifiers for plotting, training-whitened features on the integration
+grid, validation predictions and distances for ranks two and three.
+An independent integration check uses 300 nodes per arc.
