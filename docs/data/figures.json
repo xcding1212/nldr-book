@@ -1398,6 +1398,37 @@
         {"label": "Matrices, quadrature and lifted bases (.npz)", "path": "examples/figure-18-1/data/circle.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "18.2",
+      "slug": "figure-18-2",
+      "chapter": 18,
+      "chapter_title": "Spectral Approximation and Perturbation",
+      "title": "A fixed perturbation and a shrinking spectral gap",
+      "summary": "Change the same two edge weights by the same amounts in every graph. Why do the group coordinates barely move in one case and change sharply in another?",
+      "tags": ["spectral perturbation", "spectral gap", "eigengap", "eigenspace", "projector", "graph Laplacian", "orthogonal alignment", "group contrasts", "perturbation bound"],
+      "stem": "figure_18_2",
+      "image": "assets/figure-18-2.png",
+      "width": 1391,
+      "height": 1245,
+      "alt": "An edge between groups gains weight and an edge within one group loses the same amount. The projector error increases as the gap shrinks. At b = 0.2 the aligned coordinates nearly match the three reference diamonds. At b = 0.9999 most blue and amber points gather near the midpoint of their reference positions, while two blue points move far apart.",
+      "caption": "Panel (a) highlights the two modified edges. Only selected edges between groups are drawn. In (b) the solid curve gives the Frobenius error of the rank-two projector. The dashed curve shows the bound only where its sufficient gap condition holds. Panels (c) and (d) show the two marked cases on the same axes. Diamonds mark the unperturbed positions, and arrows indicate selected displacements.",
+      "facts": ["3 groups of 12 vertices", "72 gap settings", "2 nonconstant modes"],
+      "notes": [
+        "Before perturbation, each within-group edge has weight 1 and each between-group edge has weight b. On the space orthogonal to the constant vector, the external gap is 1 minus b. As b approaches 1, group membership matters less to the graph.",
+        "The perturbation has operator norm about 0.007217 throughout. The bound applies at 34 of the 72 settings. The shaded region marks where the sufficient condition no longer holds, not where instability is guaranteed.",
+        "The projector error is 0.00405 for the large gap and 1.409 for the small gap. In (d), the two halves of the central marker show ten vertices from group 1 and eleven from group 2 at nearly coincident positions. No jitter was added."
+      ],
+      "data_note": "The script builds the graph and divides its combinatorial Laplacian by 12. It increases the weight of edge (0, 12) by 0.05 and decreases that of (0, 1) by 0.05. The notebook checks the bound and counts the overlapping points. The coordinate table gives all 36 vertices in both examples. No external data are required.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Errors and bounds for 72 gap settings (.csv)", "path": "examples/figure-18-2/data/gap_sweep.csv"},
+        {"label": "Reference and aligned vertex coordinates (.csv)", "path": "examples/figure-18-2/data/coordinates.csv"},
+        {"label": "Graph and data conventions", "path": "examples/figure-18-2/DATA_SOURCE.txt"},
+        {"label": "Error and solver diagnostics (.json)", "path": "examples/figure-18-2/data/groups.json"},
+        {"label": "Graph operators, bases and coordinates (.npz)", "path": "examples/figure-18-2/data/groups.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

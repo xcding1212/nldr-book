@@ -1,0 +1,31 @@
+Deterministic synthetic data for Figure 18.2
+
+The graph contains three groups of 12 vertices, indexed 0 to 35.
+Within-group edges have weight 1 and between-group edges have weight b;
+there are no loops. Only selected between-group edges are drawn in (a).
+The operator is the combinatorial Laplacian divided by 12. Increasing
+weight (0,12) by 0.05 and decreasing weight (0,1) by 0.05 produces a
+fixed additive perturbation E. We exclude the known constant mode.
+
+gap_sweep.csv: 70 logarithmically spaced gaps from 0.95 to 0.0001,
+plus b = 0.2 and 0.98. Each row reports b, gap delta = 1-b, operator
+norm epsilon of E, ratio epsilon/delta, Frobenius distance between
+rank-two projectors and its bound 2*epsilon/(delta-epsilon). The bound
+is blank (not zero) outside the sufficient condition epsilon < delta/2.
+Other columns report the maximum ordered eigenvalue error, aligned
+coordinate RMSE, largest row error, and Frobenius solver residual.
+
+coordinates.csv: one row per vertex for (c) and (d). Group labels
+1, 2 and 3 are blue, amber and teal. Coordinates use the two lowest
+nonconstant modes after orthogonal alignment to the group contrasts,
+with both sets scaled by sqrt(36). No jitter is added. In (d) ten blue
+and eleven amber vertices lie in two distinct, almost coincident stacks.
+Each half of the split marker is centered on the corresponding stack.
+
+groups.json: numerical diagnostics for each run, including unrounded
+errors and the two highlighted cases. groups.npz: array keys start with
+graph_i_ for zero-based row i in the sweep. The suffixes a, ahat,
+perturbation, groups, reference, estimate, reference_coordinates,
+aligned_coordinates and row_errors identify the matrices, zero-based
+group codes, bases, coordinates and vertex errors. Eigenvector signs
+or bases can vary by solver; compare projectors and aligned coordinates.

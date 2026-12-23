@@ -186,6 +186,9 @@ def check():
         "figure-18-1": ("figure_18_1", {"figure_18_1.py", "figure_18_1.ipynb", "requirements.txt",
                                      "README.txt", "DATA_SOURCE.txt", "data/circle.npz", "data/circle.json",
                                      "data/mesh_errors.csv", "data/basis_rotation.csv"}),
+        "figure-18-2": ("figure_18_2", {"figure_18_2.py", "figure_18_2.ipynb", "requirements.txt",
+                                     "README.txt", "DATA_SOURCE.txt", "data/groups.npz", "data/groups.json",
+                                     "data/gap_sweep.csv", "data/coordinates.csv"}),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids
