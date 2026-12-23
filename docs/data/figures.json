@@ -1491,6 +1491,38 @@
         {"label": "Samples, coordinates and error arrays (.npz)", "path": "examples/figure-19-2/data/sampling.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "20.1",
+      "slug": "figure-20-1",
+      "chapter": 20,
+      "chapter_title": "Finite-Sample Accuracy and Parameter Selection",
+      "title": "Bandwidth, bias and sampling error on the sphere",
+      "summary": "Why can a smaller bandwidth give a worse estimate? Compare the exact population bias with sampling error for a known function on the unit sphere.",
+      "tags": ["finite sample", "parameter selection", "bandwidth", "generator", "Gaussian kernel", "sphere", "spherical harmonic", "population bias", "sampling error", "quadrature", "spectral embedding"],
+      "stem": "figure_20_1",
+      "image": "assets/figure-20-1.png",
+      "width": 1391,
+      "height": 1283,
+      "alt": "A sample of 400 points on a sphere and a degree-two function with blue near the equator and orange near both poles. As bandwidth increases, bias rises and sampling error falls. Circles mark the lowest median total error at bandwidths 0.42, 0.42 and 0.36 for samples of 150, 400 and 1000, respectively.",
+      "caption": "Panel (a) shows the first sample of 400 points. Lighter dots are on the far side of the sphere. Panel (b) shows the test function. In (c) the exact population bias is compared with the median sampling and total errors over eight samples. Panel (d) shows how median total error varies with bandwidth for three sample sizes. Circles mark minima on the tested grid.",
+      "facts": ["3 sample sizes", "9 bandwidths", "8 samples per size"],
+      "notes": [
+        "The function depends on the square of the third coordinate. It has the same value at both poles and reaches its minimum at the equator. The differential target is three times this function.",
+        "The sampling error measures the discrepancy from the population generator at the chosen bandwidth. The total error measures the discrepancy from the differential target. The total error is not the sum of the other two norms.",
+        "The smallest median errors on this grid are 0.925, 0.670 and 0.516 for 150, 400 and 1000 points. For 150 points, bandwidths 0.42 and 0.50 give nearly identical results. The grid minima do not establish an optimal bandwidth formula.",
+        "The companion notebook also shows a separate rank-three embedding at bandwidth 0.42. It uses the degree-one eigenspace, not the degree-two function studied here."
+      ],
+      "data_note": "The script draws 24 independent samples using seed 20031. It evaluates each sample at all nine bandwidths, giving 216 evaluations. It checks the numerical integration on a finer grid and verifies the analytic population multiplier. No external data are required.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "All 216 error evaluations (.csv)", "path": "examples/figure-20-1/data/replicates.csv"},
+        {"label": "Median errors and grid minima (.csv)", "path": "examples/figure-20-1/data/bandwidths.csv"},
+        {"label": "Experimental design and column definitions", "path": "examples/figure-20-1/DATA_SOURCE.txt"},
+        {"label": "Settings and numerical checks (.json)", "path": "examples/figure-20-1/data/sphere.json"},
+        {"label": "Sample, errors, quadrature and rank-three fit (.npz)", "path": "examples/figure-20-1/data/sphere.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

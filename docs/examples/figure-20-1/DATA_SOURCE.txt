@@ -1,0 +1,38 @@
+Figure 20.1 | Reproducible sphere experiment
+
+Use NumPy default_rng seed 20031. Normalize triples of independent
+standard normals to sample uniformly on the unit sphere. For each
+n = 150, 400, 1000 draw 8 independent samples and evaluate each one at
+all 9 bandwidths, using a Gaussian kernel with squared chordal distance
+divided by 2h^2 in the negative exponent. The 216 evaluations thus use
+24 samples, not 216 independent samples.
+
+Panel (a) shows the first sample for n = 400. The lighter points are
+on the far side. Panel (b) uses a diverging scale for the degree-two
+test function f(x) = sqrt(5)*(3*x3^2 - 1)/2, not for a fitted embedding.
+The population generator takes f to gamma_2(h) f, where
+gamma_2(h) = 3*coth(1/h^2) - 3*h^2. The differential target is 3f.
+
+replicates.csv: n, h, one-based replicate index, exact population bias
+abs(gamma_2(h)-3), and two L2 errors of the empirical generator applied
+to f. The sampling error is measured against gamma_2(h) f, and the
+total error against 3f. Total error is not the sum of the two norms.
+
+bandwidths.csv: one row per (n,h) with bias, median sampling error,
+median total error, and an indicator for the lowest median total error
+on the tested grid for that n. Circles mark these grid minima, not
+continuous optima or confidence regions.
+
+sphere.json: settings, grid, error summaries, numerical checks and
+supplementary spectral diagnostics. sphere.npz: sample sizes, grid,
+bias, 3 by 9 by 8 arrays of errors, quadrature points and probability
+weights, the displayed sample and function values, and the separate
+aligned rank-three embedding. Norms use 32 Gauss-Legendre nodes in
+x3 and 64 azimuths. A 48 by 96 grid checks the first replicate at
+each setting.
+
+Companion-only experiment: retain the first three nonconstant modes
+at n = 400 and h = 0.42. Extend to the quadrature points, orthonormalize
+and align to sqrt(3) times the three original coordinates. Divide by
+sqrt(3) for display only. In rank_three.png colors encode the original
+third coordinate, not f. No degree-one fit enters the generator errors.
