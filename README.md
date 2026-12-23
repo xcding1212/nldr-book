@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, and 20.1-20.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, and 20.1-20.3.
 
 ## Website
 
@@ -583,6 +583,16 @@ the figure, the 15 candidate scores in `outputs/data/candidates.csv` and
 the paired validation predictions in `outputs/data/reconstructions.csv`.
 To package the reviewed result, run
 `python tools/prepare_figure_20_2.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figure 20.3
+
+Install the requirements in `docs/examples/figure-20-3/` and run
+`python figure_20_3.py --rgb` there. The script and notebook regenerate
+the samples and fits, the risk curves, the candidate scores in
+`outputs/data/candidates.csv` and the numerical integration check in
+`outputs/data/quadrature.csv`. No files from other examples are required.
+To package the reviewed result, run
+`python tools/prepare_figure_20_3.py --figure-dir PATH --preview PNG`.
 
 ## Updates
 

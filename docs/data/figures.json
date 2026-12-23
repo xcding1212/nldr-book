@@ -1555,6 +1555,38 @@
         {"label": "Samples, features, quadrature and predictions (.npz)", "path": "examples/figure-20-2/data/selection.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "20.3",
+      "slug": "figure-20-3",
+      "chapter": 20,
+      "chapter_title": "Finite-Sample Accuracy and Parameter Selection",
+      "title": "Validation risk and population risk",
+      "summary": "Does the validation sample identify the best candidate on the grid? Compare reconstruction errors for the same 15 fitted rules under two ways of measuring risk.",
+      "tags": ["parameter selection", "bandwidth", "spectral features", "held-out validation", "reconstruction error", "population risk", "oracle", "quadrature"],
+      "stem": "figure_20_3",
+      "image": "assets/figure-20-3.png",
+      "width": 1391,
+      "height": 812,
+      "alt": "Two log-log plots of validation and population mean squared reconstruction error. One feature gives a nearly flat curve. With two or three features, error decreases as bandwidth increases. Both minima occur at three features and bandwidth 1.2.",
+      "caption": "Panel (a) averages squared Euclidean errors over 240 independent validation observations. Panel (b) integrates the same loss under the known distribution, holding the fitted rules fixed. Lines join the five tested bandwidths for each feature count. An open ring marks the minimum in each panel.",
+      "facts": ["5 bandwidths", "3 feature counts", "15 fitted rules"],
+      "notes": [
+        "Only the validation scores enter selection. The population scores provide a benchmark for the same fitted rules, without retraining.",
+        "The validation minimum is 0.000433 and the population minimum is 0.000502. Both occur at bandwidth 1.2 with three features. The difference between these values is not the excess population risk.",
+        "To measure excess risk, compare both rules in panel (b). Here the validation choice and the population minimizer coincide, so the excess risk on this grid is zero.",
+        "The winning bandwidth is the largest one tested. The comparison does not identify the best bandwidth beyond the grid or guarantee the same choice on another sample."
+      ],
+      "data_note": "Seed 20032 reproduces the training and validation samples in Figure 20.2. The code recomputes all 15 fits and evaluates the population risk with 180 and 300 Gauss-Legendre nodes per arc. No external files are needed.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "All 15 candidates and both risk scores (.csv)", "path": "examples/figure-20-3/data/candidates.csv"},
+        {"label": "Numerical integration check (.csv)", "path": "examples/figure-20-3/data/quadrature.csv"},
+        {"label": "Experimental design and column definitions", "path": "examples/figure-20-3/DATA_SOURCE.txt"},
+        {"label": "Settings, risks and minimizers (.json)", "path": "examples/figure-20-3/data/selection.json"},
+        {"label": "Samples, quadrature and pointwise losses (.npz)", "path": "examples/figure-20-3/data/selection.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

@@ -1,0 +1,29 @@
+Figure 20.3. Synthetic samples and risk calculations
+
+Seed 20032 (NumPy default_rng). Each observation is (T, 0.7*T*T + 0.55*A)
+with T uniform on [-1,1] and independent A equally likely to be -1 or +1.
+The training and validation samples each contain 240 independent draws.
+
+Fit a symmetrically normalized Gaussian kernel including self-affinities,
+extend the nonconstant modes and whiten using training statistics. Fit a
+quadratic ridge decoder (penalty 0.001, intercept unpenalized, mixed terms
+multiplied by sqrt(2)). Clip predictions to the known bounding box. Neither
+arc labels nor population scores are supplied to the selection rule.
+
+Both panels use squared Euclidean error, summed over the two observation
+coordinates. The first panel averages over the validation sample. The second
+integrates over the original distribution conditional on the fitted rule,
+using Gauss-Legendre weights divided by four for each of the two arcs.
+The plots show the same 15 fitted rules on log-log axes. Connecting lines
+guide the eye; only the five marked bandwidths were evaluated at each rank.
+
+data/candidates.csv: bandwidth h, feature count r, validation_mse,
+population_mse and a selected flag marking the validation minimizer.
+data/quadrature.csv: population MSE using 180 or 300 nodes per arc and the
+absolute change for each candidate. The plot uses the 180-node estimates.
+data/selection.json: design, risks by rank (row) and bandwidth (column),
+selected rule, evaluation-only oracle, and numerical checks. The key
+oracle_risk holds the complete population risk grid.
+data/selection.npz: samples, integration nodes and weights, candidate grid,
+pointwise squared losses, both risk matrices and the refined population
+risk. The pointwise loss arrays are indexed by rank, bandwidth and point.
