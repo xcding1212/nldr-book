@@ -1,0 +1,57 @@
+{
+  "seed": 19023,
+  "replicates": 12,
+  "bandwidth": 0.6,
+  "sample_sizes": [
+    80,
+    160,
+    320,
+    640
+  ],
+  "reference_orders": [
+    120,
+    240
+  ],
+  "evaluation_order": 180,
+  "reference_eigenvalues": [
+    1.0000000000000002,
+    0.657700973028304,
+    0.5831376584504783,
+    0.36878926275745494
+  ],
+  "reference_external_gap": 0.21434839569302333,
+  "benchmark_projector_difference": 3.3081397313483027e-15,
+  "benchmark_eigenvalue_difference": 9.992007221626409e-16,
+  "median_projector_error": [
+    0.3426963706535334,
+    0.23912899941433463,
+    0.14697586837379512,
+    0.11782214520254246
+  ],
+  "median_eigenvalue_error": [
+    0.04175057028726181,
+    0.034908302472199615,
+    0.02072237394944343,
+    0.012269993906554921
+  ],
+  "median_degree_error": [
+    0.058283342440568736,
+    0.039723875202017714,
+    0.02357020786363742,
+    0.018623520233398666
+  ],
+  "max_solver_residual": 1.254948639881354e-15,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-19-2.png": "da64b492d5153866df371b504305cfdab3cd83eb15f1f43d8c0af66708142942",
+    "examples/figure-19-2/figure_19_2.py": "4a423c94df66bfd6df0d36e7692593edf3536fed0d32cf23a4f4a75c4a450abe",
+    "examples/figure-19-2/figure_19_2.ipynb": "bc8a4103d55b07939d81fb16fb95db810a4bacd29694361114f75452f2872375",
+    "examples/figure-19-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-19-2/README.txt": "a55212ca8001422b92707a1ba8c19378372282ef4cd44fb7645cff4f4fc854f2",
+    "examples/figure-19-2/DATA_SOURCE.txt": "c8b38027d22dfc5f1793526d02489d4b6261ae7a2871f419cdad7391f1c94f2f",
+    "examples/figure-19-2/data/sampling.npz": "c5ec0e1bcda729a3c2ddb7f4e51b2fb7281e2cc03aba35f2027e897bbcb3b4a3",
+    "examples/figure-19-2/data/sampling.json": "2e5b68e74c69628c59a8afb6f300cb439b4617e4b110287608374ecfc3468355",
+    "examples/figure-19-2/data/replicates.csv": "988340991099844ab406945ee50ffb5a86431e9a22e6994eb9b65c45fd0be58c",
+    "examples/figure-19-2/data/curves.csv": "b0d921ffee3c044709172053ca1ac93049e32b119732b09d048a4eb5ad75f09e"
+  }
+}

@@ -1460,6 +1460,37 @@
         {"label": "Plotting coordinates and densities (.npz)", "path": "examples/figure-19-1/data/identifiability.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "19.2",
+      "slug": "figure-19-2",
+      "chapter": 19,
+      "chapter_title": "Statistical Targets, Identifiability, and Consistency",
+      "title": "Sampling toward a fixed population target",
+      "summary": "How closely does an embedding estimated from a finite sample approximate a population subspace? Compare two fitted curves with the same target, then examine the variation across 48 fits.",
+      "tags": ["consistency", "spectral embedding", "sampling variability", "fixed bandwidth", "Gaussian kernel", "population target", "Nystrom extension", "Hilbert-Schmidt", "projector", "subspace error", "orthogonal alignment"],
+      "stem": "figure_19_2",
+      "image": "assets/figure-19-2.png",
+      "width": 1391,
+      "height": 1420,
+      "alt": "Eighty points lie on two arcs. Blue and amber fitted curves differ visibly from dashed black population curves at n = 80 and nearly coincide with them at n = 640. Gray dots show 12 independent errors at each of four sample sizes. The connected teal diamonds show the median falling from 0.343 to 0.118.",
+      "caption": "Panel (a) shows the first sample of 80 observations. Panels (b) and (c) show the first fitted embedding at each of two sample sizes, evaluated at the same points and aligned with the population benchmark. The colors identify the two original arcs. Panel (d) shows the Hilbert-Schmidt error of the rank-two projector for every replicate. Only the medians are connected.",
+      "facts": ["4 sample sizes", "12 independent fits per size", "Fixed bandwidth 0.6"],
+      "notes": [
+        "The two arcs have equal probability. The same Gaussian kernel bandwidth is used at every sample size, so the population target stays fixed. Increasing the sample size changes the estimate, not the target.",
+        "The fits shown in (b) and (c) are the first replicates, not fits selected for their errors. Their projector errors are 0.396 and 0.093, respectively. The empirical and population coordinates are evaluated at 360 common points. Orthogonal alignment is for display only.",
+        "At 80, 160, 320 and 640 observations the median errors are 0.343, 0.239, 0.147 and 0.118. Horizontal offsets separate nearby dots. The samples are not nested, and the line through the medians does not establish a convergence rate."
+      ],
+      "data_note": "The script generates all samples locally using seed 19023. It computes a population benchmark by quadrature and extends each empirical fit to the common evaluation points. The notebook reconstructs the errors for the two displayed fits from the curve coordinates and weights.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Errors for all 48 replicates (.csv)", "path": "examples/figure-19-2/data/replicates.csv"},
+        {"label": "Population and fitted curves at 360 points (.csv)", "path": "examples/figure-19-2/data/curves.csv"},
+        {"label": "Simulation design and column definitions", "path": "examples/figure-19-2/DATA_SOURCE.txt"},
+        {"label": "Settings, medians and numerical checks (.json)", "path": "examples/figure-19-2/data/sampling.json"},
+        {"label": "Samples, coordinates and error arrays (.npz)", "path": "examples/figure-19-2/data/sampling.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

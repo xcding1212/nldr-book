@@ -1,0 +1,35 @@
+Figure 19.2 | Simulation and data dictionary
+
+The two arcs are (t, 0.7*t^2 + 0.55*a), with t uniform on [-1,1] and
+independent sign a equally likely to be -1 (blue) or +1 (amber).
+NumPy default_rng seed 19023 supplies 12 independent replicates for
+each n = 80, 160, 320, 640, in that order. Samples are not nested.
+The Gaussian kernel exp(-squared_distance/(2*h^2)) has fixed h = 0.6.
+
+The symmetric degree-normalized kernel operator is approximated using
+240 Gauss-Legendre nodes per arc, with 120 per arc as a refinement
+check. Both population and empirical modes 2 and 3 are extended to
+180 evaluation nodes per arc by the Nystrom formula. The resulting
+functions are orthonormalized under the same probability quadrature.
+Orthogonal alignment is used only for displaying coordinates.
+Eigenvector signs may vary by solver. Projector errors do not depend
+on the chosen orthonormal bases.
+
+replicates.csv: sample size n, one-based replicate index, Hilbert-Schmidt
+projector error, maximum absolute error of the two retained eigenvalues,
+maximum absolute degree-function error over the evaluation grid, and
+the median projector error for that n. Panel (d) offsets gray dots
+horizontally only to avoid overlap. The line connects medians only.
+
+curves.csv: arc sign, t, observed x and y, probability quadrature
+weight, and paired coordinates for the population target and the first
+replicates at n = 80 and 640. If F contains a pair of coordinate
+columns and Q = diag(sqrt(weight))*F, use Q Q^T for its projector.
+The Frobenius norm of the difference of two such matrices gives the
+quadrature approximation to the Hilbert-Schmidt projector error.
+
+sampling.json: settings, median errors, eigenvalues and checks on
+quadrature refinement and eigensolver residuals.
+sampling.npz: the replicate error arrays, evaluation points, weights,
+reference and fitted coordinates, arc signs, arc parameters and raw
+samples for both displayed fits. Panel (a) uses sample_small.
