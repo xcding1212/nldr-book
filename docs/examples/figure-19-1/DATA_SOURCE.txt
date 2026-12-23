@@ -1,0 +1,25 @@
+Figure 19.1 | Deterministic construction and data dictionary
+
+T is uniform on [0,1]. For x = 2t-1, the observation map f(t) = (x,x^2)
+describes the parabola. The alternative coordinate is u = g(t) with
+g(t) = (exp(2t)-1)/(exp(2)-1), so g^{-1}(u) = log(1+(exp(2)-1)u)/2.
+The alternative map is f composed with g^{-1}. In (a) and (b) color
+indicates the latent coordinate, not an additional observed variable.
+
+observations.csv: 201 evenly spaced t values including both endpoints,
+their u values, and the coordinates x,y and x_from_u,y_from_u evaluated
+by the two maps. This is a plotting grid, not a random sample. Rounding
+can produce differences at machine precision.
+
+densities.csv: a grid of 1601 evenly spaced values plus the exact
+floating-point cutoff g(1/2). The columns give the shared horizontal
+coordinate (value), the uniform density (p_T), the transformed density
+(p_U), the CDF of U (cdf_U) and a shaded-region indicator (shaded).
+On [0,1] the CDF of U is g^{-1} and p_U is its derivative.
+The shaded interval ends at 1/(1+e), displayed as 0.269. Its probability
+is 1/2. Numerical integration uses the unrounded cutoff and the analytic
+density, not a sum of heights on the plotting grid.
+
+identifiability.json: numerical checks, midpoint coordinates and integrated
+probabilities. identifiability.npz contains t, u, x (two columns),
+reconstructed (two columns), grid and density.

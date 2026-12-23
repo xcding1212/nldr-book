@@ -1,0 +1,26 @@
+{
+  "observations": 201,
+  "t_mid": 0.5,
+  "u_mid": 0.2689414213699951,
+  "observed_mid": [
+    0.0,
+    0.0
+  ],
+  "max_observation_difference": 2.7755575615628914e-16,
+  "max_coordinate_difference": 0.23723680584324208,
+  "shaded_probability": 0.49999999999999994,
+  "total_probability": 1.0,
+  "external_download_required": false,
+  "files": {
+    "assets/figure-19-1.png": "9461bb5cda3defacc6adbf5d385ff4cefa375f71be6bcd9c25a03787dd65e08d",
+    "examples/figure-19-1/figure_19_1.py": "da233f70555c63dcafa94318d506b7725e57afc84bff6fe60061a21d618fdce8",
+    "examples/figure-19-1/figure_19_1.ipynb": "0c591f04f031b6f76a48d8137719682f5006bb548eb9162fbecc7f5712581422",
+    "examples/figure-19-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-19-1/README.txt": "0407ab368aab14ce11412872c05c5c5315ee6de1890a469b1593d047841d7ffe",
+    "examples/figure-19-1/DATA_SOURCE.txt": "bb3fab7101974551ea7fc08734f1767d7ab058ad492ba718109f3b513df23d5a",
+    "examples/figure-19-1/data/identifiability.npz": "b9f986e983d7f6943d58081805d2b409194653a58659cdd82c4aacc6c9ccfdf8",
+    "examples/figure-19-1/data/identifiability.json": "31282acc6b0c77a12159215b81a901c4bb54e82ee569e24b7b4751fa2dfea7b8",
+    "examples/figure-19-1/data/observations.csv": "cc440a369f0a6851d695146760845f69c614f015a52c9c167bd221e241721c8c",
+    "examples/figure-19-1/data/densities.csv": "68d3def5c5d8c87666ece4fc2ec2ff7b6071e2d3a0ee2210a2a8ab33b4799df2"
+  }
+}

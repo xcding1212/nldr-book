@@ -1429,6 +1429,37 @@
         {"label": "Graph operators, bases and coordinates (.npz)", "path": "examples/figure-18-2/data/groups.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "19.1",
+      "slug": "figure-19-1",
+      "chapter": 19,
+      "chapter_title": "Statistical Targets, Identifiability, and Consistency",
+      "title": "Identical observations under two latent parameterizations",
+      "summary": "The vertex of the parabola has latent coordinate 0.5 in one model and about 0.269 in another. Can the observations alone tell us which coordinate was used?",
+      "tags": ["identifiability", "latent coordinate", "reparameterization", "change of variables", "density", "observation map", "pushforward", "probability", "parabola"],
+      "stem": "figure_19_1",
+      "image": "assets/figure-19-1.png",
+      "width": 1391,
+      "height": 1241,
+      "alt": "Two identical parabolas use the same color scale but assign different colors to the same observed points. Their vertex is labeled t = 0.5 and u approximately 0.269. A curve below the identity line maps the first label to the second. The shaded area under the decreasing density of U to the left of the new label is one half.",
+      "caption": "Panels (a) and (b) trace the same observed curve. Color indicates the original coordinate t or the new coordinate u. Panel (c) shows how the increasing transformation g carries one label to the other. Panel (d) compares the uniform density of T with the density of U. The shaded region ends at the median of U.",
+      "facts": ["201 points on one curve", "2 latent coordinates", "50% shaded probability"],
+      "notes": [
+        "Start with T uniform on [0, 1]. The observed point is f(t) = (2t - 1, (2t - 1)^2). Relabel t by u = (exp(2t) - 1)/(exp(2) - 1). Applying the inverse transformation before f gives the original point back.",
+        "The vertex (0, 0) corresponds to t = 1/2 and u = 1/(1 + e). Because the transformation is increasing, the probability of falling at or below the new label is still one half. The calculation uses the exact formula rather than the rounded label 0.269.",
+        "When both the latent distribution and the observation map may change, these models agree on every observed point. Even unlimited observations cannot distinguish their latent coordinates without additional assumptions."
+      ],
+      "data_note": "The script evaluates both maps on a deterministic grid, not a random sample. The notebook compares all 201 coordinate pairs and checks the shaded probability by numerical integration and by the cumulative distribution function. All inputs are generated locally.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Latent labels and observed points (.csv)", "path": "examples/figure-19-1/data/observations.csv"},
+        {"label": "Densities, cumulative probability and shading (.csv)", "path": "examples/figure-19-1/data/densities.csv"},
+        {"label": "Formulas and column definitions", "path": "examples/figure-19-1/DATA_SOURCE.txt"},
+        {"label": "Numerical checks (.json)", "path": "examples/figure-19-1/data/identifiability.json"},
+        {"label": "Plotting coordinates and densities (.npz)", "path": "examples/figure-19-1/data/identifiability.npz"}
+      ],
+      "recompute": false
     }
   ]
 }
