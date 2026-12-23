@@ -1,0 +1,34 @@
+Figure 21.1. Synthetic observations on a circle
+
+The first replicate from NumPy default_rng(21031) contains 360 independent
+uniform angles theta. The clean sample Y=(cos(theta),sin(theta),0) is
+perturbed by 0.18 U (cos(phi) Y + sin(phi) e3), with U uniform on [-1,1]
+and phi uniform on [0,2 pi), independent of each other and of theta.
+Normal refers to direction, not to a Gaussian distribution.
+
+For every noisy point fit a line through the mean of its nearest 24 other
+noisy points, along their leading principal direction. Project the point
+onto that line. All lines use the same original noisy cloud, not sequential
+updates. Fit a full Gaussian affinity separately for each cloud (h=0.22,
+diagonal zero, alpha=1). Use the first two nonconstant right eigenvectors
+of the row-normalized matrix, center and scale by the root mean squared
+row norm, then orthogonally align to the similarly normalized clean circle.
+The original angles are used only to assign colors to the plotted points.
+
+data/coordinates.csv: one row per condition and point. point_id runs from
+1 to 360 and identifies the same observation across all three conditions.
+theta is the clean angle in radians. x1,x2,x3 are the 3D sample coordinates;
+z1,z2 are the aligned spectral coordinates before the common display rotation.
+The 3D view has azimuth 35 degrees and elevation 28 degrees.
+
+data/scores.csv: one row per condition. missing counts directed memberships
+from the clean 12-nearest-neighbor sets absent in the corresponding 3D
+cloud. memberships is 360 times 12. loss_12nn is the missing fraction.
+tangent_loss is the mean sine of the acute angle between the fitted local
+line and the clean tangent (refitting for each sample). embedding_loss is
+the root mean squared row distance from the normalized clean coordinates
+after alignment. Only loss_12nn and embedding_loss appear in the figure.
+
+data/circle.json: seed, settings, conditions, errors and spectral diagnostics.
+data/circle.npz: theta, samples, embeddings and scores. The three conditions
+are ordered clean, normal noise, local-line projection.

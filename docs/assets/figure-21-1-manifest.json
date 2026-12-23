@@ -1,0 +1,82 @@
+{
+  "seed": 21031,
+  "replicate": 1,
+  "n": 360,
+  "sigma": 0.18,
+  "line_neighbors": 24,
+  "evaluation_neighbors": 12,
+  "bandwidth": 0.22,
+  "alpha": 1,
+  "conditions": [
+    "Clean sample",
+    "Normal noise",
+    "Local-line projection"
+  ],
+  "losses": [
+    "12-NN loss",
+    "Tangent error",
+    "Embedding loss"
+  ],
+  "scores": [
+    [
+      0.0,
+      0.01189063455171956,
+      0.053369906788981784
+    ],
+    [
+      0.26875000000000004,
+      0.16278438766386252,
+      0.054472494975094335
+    ],
+    [
+      0.07800925925925917,
+      0.0856176334850529,
+      0.05980119609853352
+    ]
+  ],
+  "spectral": [
+    {
+      "components": 1,
+      "eigenvalues": [
+        0.9768002153740152,
+        0.974282452580008,
+        0.9136935995965503
+      ],
+      "cutoff_gap": 0.06058885298345773,
+      "solver_residual": 1.2646528497854628e-15
+    },
+    {
+      "components": 1,
+      "eigenvalues": [
+        0.9764707516559286,
+        0.974063378675693,
+        0.9132407074096709
+      ],
+      "cutoff_gap": 0.060822671266022144,
+      "solver_residual": 1.1493747912704192e-15
+    },
+    {
+      "components": 1,
+      "eigenvalues": [
+        0.9764261904266134,
+        0.9735917218857832,
+        0.9121653052940994
+      ],
+      "cutoff_gap": 0.0614264165916838,
+      "solver_residual": 1.2153852094974062e-15
+    }
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-21-1.png": "955496daf5be8afcf7ddc0621ed82725dd5e25d05746d3a356cfce124f289384",
+    "examples/figure-21-1/figure_21_1.py": "0c9ae70713f24062462fa6e593bba665d7aec77793e35e803960a99b4c987537",
+    "examples/figure-21-1/figure_21_1.ipynb": "e9418c04de9cd43d08a74799ca59e102397705a8b825be175599e757b35b9ffa",
+    "examples/figure-21-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-21-1/README.txt": "ed05278285357a6f0ec1c8509495b4cb26482804b41a97d12eb2ab017c9695ea",
+    "examples/figure-21-1/DATA_SOURCE.txt": "c98a2fae6890adbb0395bfdef68bf690b08ad397ac50c8dd5e59e4e9819172d8",
+    "examples/figure-21-1/data/circle.npz": "1f31e5fa8b21f47544fa5a495fd18f14ef7fea3e0e5ce5b2632cf34dfac802b6",
+    "examples/figure-21-1/data/circle.json": "9f8f4cfce322473ba4ed2425b716a9ce811f0ec4b8c1c397ac654df7c4feeb9e",
+    "examples/figure-21-1/data/coordinates.csv": "7fd8814b59aae13408922dcce89f5cebf9b40cffa7e1c2f364dd585e9e1033fa",
+    "examples/figure-21-1/data/scores.csv": "736db7d0191c7a5353da34e27205b81560c6d284e76fb4252259cd66c113d691"
+  }
+}

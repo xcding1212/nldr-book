@@ -1587,6 +1587,38 @@
         {"label": "Samples, quadrature and pointwise losses (.npz)", "path": "examples/figure-20-3/data/selection.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "21.1",
+      "slug": "figure-21-1",
+      "chapter": 21,
+      "chapter_title": "Noise, Uneven Sampling, and Robustness",
+      "title": "Normal noise and local-line projection",
+      "summary": "Three embeddings look nearly identical. How many of the original neighbors does each point keep after noise and after local projection?",
+      "tags": ["normal noise", "circle", "local PCA", "local-line projection", "spectral embedding", "nearest neighbors", "denoising", "neighborhood loss", "alignment"],
+      "stem": "figure_21_1",
+      "image": "assets/figure-21-1.png",
+      "width": 1391,
+      "height": 933,
+      "alt": "A clean circle in three dimensions, points perturbed in the normal plane and their local-line projections. All three aligned spectral embeddings resemble circles. Projection reduces 12-neighbor loss from 26.9% to 7.8%, but embedding loss increases from 0.054 to 0.060.",
+      "caption": "The top row shows the same 360 observations before noise, after normal-plane perturbations of amplitude 0.18 and after a single projection onto fitted local lines. The bottom row shows the corresponding aligned spectral embeddings. Colors track each point's original angle and do not enter fitting.",
+      "facts": ["360 observations", "24 neighbors per line", "12 neighbors for evaluation"],
+      "notes": [
+        "Normal refers to the direction of the perturbation, not a Gaussian distribution. A local line is fitted to the 24 nearest other noisy observations, excluding the point being projected.",
+        "The 12-NN loss compares neighbors in each three-dimensional cloud with those in the clean sample. Of 4,320 directed memberships, 1,161 are missing after noise and 337 after projection. The calculation does not use distances in the displayed embeddings.",
+        "Embedding loss compares the normalized spectral coordinates with the clean planar coordinates after orthogonal alignment. Even the clean sample has nonzero loss because the finite-sample spectral coordinates need not reproduce the circle exactly.",
+        "These numbers describe the displayed replicate. Recovering more clean neighbors did not reduce its embedding loss."
+      ],
+      "data_note": "The script reproduces the first paired sample from seed 21031. It fits a Gaussian graph with bandwidth 0.22, no self-loops and density normalization exponent 1 to each cloud. All data are simulated locally.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Neighbor counts and losses (.csv)", "path": "examples/figure-21-1/data/scores.csv"},
+        {"label": "Paired observations and aligned embeddings (.csv)", "path": "examples/figure-21-1/data/coordinates.csv"},
+        {"label": "Experimental design and column definitions", "path": "examples/figure-21-1/DATA_SOURCE.txt"},
+        {"label": "Settings and spectral diagnostics (.json)", "path": "examples/figure-21-1/data/circle.json"},
+        {"label": "Clean angles, point clouds, embeddings and scores (.npz)", "path": "examples/figure-21-1/data/circle.npz"}
+      ],
+      "recompute": false
     }
   ]
 }
