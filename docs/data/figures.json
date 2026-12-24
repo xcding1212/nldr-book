@@ -2335,6 +2335,152 @@
       "recompute_heading": "Train the networks from scratch",
       "recompute_note": "Regenerate the data and train all twelve networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
       "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "27.1",
+      "slug": "figure-27-1",
+      "chapter": 27,
+      "chapter_title": "Self-Supervised Learning",
+      "title": "Agreement and representation collapse",
+      "summary": "Three training rules give different codes on the same rolled surface. The spread plot shows what the rescaled scatterplots hide: the agreement-only head maps different points to nearly the same direction.",
+      "tags": [
+        "self-supervised learning",
+        "agreement only",
+        "SimSiam",
+        "VICReg",
+        "Table 27.1",
+        "representation collapse",
+        "neighborhood retention",
+        "directional spread",
+        "rolled surface",
+        "Swiss roll",
+        "Gaussian noise"
+      ],
+      "stem": "figure_27_1",
+      "image": "assets/figure-27-1.png",
+      "width": 1200,
+      "height": 1133,
+      "alt": "The agreement-only code is nearly a line, the SimSiam-style code a broader strip, and the VICReg code a broad cloud. On log axes the agreement-only model has much smaller directional spread than either alternative.",
+      "caption": "The first three panels use weak Gaussian views and the first matched start. Color indicates the roll parameter. In the last panel each vertical segment joins the encoder spread and the spread of unit head directions for one fit, measured before display rescaling.",
+      "facts": [
+        "600 test observations",
+        "3 matched starts",
+        "3 training rules"
+      ],
+      "notes": [
+        "On the first start the agreement-only encoder has a spread of 0.067. Its head directions have a spread of only 0.00126. The length of the displayed cloud hides this difference.",
+        "The SimSiam-style fits nearly maximize directional spread. Even two opposite unit vectors repeated equally often can attain that maximum.",
+        "Across three starts on the same test objects, mean ten-neighbor retention is 0.088 for agreement only, 0.308 for the SimSiam-style update and 0.501 for VICReg. Spread and neighborhood retention answer different questions."
+      ],
+      "data_note": "Both downloads include the simulated splits, 36 fitted models and the results underlying both parts of Table 27.1. Each code cloud is centered and scaled by its root mean squared radius for display only. The notebook also plots validation loss and spread over training.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 27.1: both designs (.csv)",
+          "path": "examples/figure-27-1/data/table_27_1.csv"
+        },
+        {
+          "label": "Metrics by fit (.csv)",
+          "path": "examples/figure-27-1/data/runs.csv"
+        },
+        {
+          "label": "Plotted coordinates (.csv)",
+          "path": "examples/figure-27-1/data/coordinates.csv"
+        },
+        {
+          "label": "Validation loss and spread histories (.csv)",
+          "path": "examples/figure-27-1/data/history.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-27-1/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-27-1/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-27-1/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate the data and train all 36 networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "27.2",
+      "slug": "figure-27-2",
+      "chapter": 27,
+      "chapter_title": "Self-Supervised Learning",
+      "title": "Noncollapse and nuisance variation",
+      "summary": "Changing which measurements a pair shares can separate two curved populations without much change in the spread of the head directions. Compare the same test objects under two view policies.",
+      "tags": [
+        "self-supervised learning",
+        "agreement only",
+        "SimSiam",
+        "VICReg",
+        "Table 27.1",
+        "representation collapse",
+        "neighborhood retention",
+        "nuisance invariance",
+        "curved populations",
+        "purity",
+        "coordinate swap"
+      ],
+      "stem": "figure_27_2",
+      "image": "assets/figure-27-2.png",
+      "width": 1200,
+      "height": 1133,
+      "alt": "Teal and orange points mix in the generic-view column. They trace separate arcs in the nuisance-aware column for both the SimSiam-style update and VICReg.",
+      "caption": "The same 600 test objects appear in all panels. In the right column the two views independently resample the third measurement from the training distribution before adding noise. Only the display uses population labels.",
+      "facts": [
+        "600 test observations",
+        "3 matched starts",
+        "2 view policies"
+      ],
+      "notes": [
+        "The third measurement varies independently of the reference geometry. Resampling it is a modeling choice, not a nuisance factor the network discovered by itself.",
+        "For VICReg, mean directional spread is 0.262 with generic views and 0.263 with nuisance-aware views. Yet mean ten-neighbor retention rises from 0.118 to 0.495.",
+        "With nuisance-aware VICReg all ten code neighbors share the population label. On average, only about five are among the ten nearest neighbors in the reference geometry."
+      ],
+      "data_note": "Both downloads include the simulated splits, 36 fitted models and the results underlying both parts of Table 27.1. Each code cloud is centered and scaled by its root mean squared radius for display only. The notebook also plots validation loss and spread over training.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 27.1: both designs (.csv)",
+          "path": "examples/figure-27-2/data/table_27_1.csv"
+        },
+        {
+          "label": "Metrics by fit (.csv)",
+          "path": "examples/figure-27-2/data/runs.csv"
+        },
+        {
+          "label": "Plotted coordinates (.csv)",
+          "path": "examples/figure-27-2/data/coordinates.csv"
+        },
+        {
+          "label": "Validation loss and spread histories (.csv)",
+          "path": "examples/figure-27-2/data/history.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-27-2/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-27-2/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-27-2/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate the data and train all 36 networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
     }
   ]
 }

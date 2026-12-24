@@ -1,0 +1,998 @@
+{
+  "encoder": [
+    12,
+    48,
+    2
+  ],
+  "head": [
+    2,
+    16,
+    8
+  ],
+  "predictor": [
+    8,
+    4,
+    8
+  ],
+  "batch_normalization": false,
+  "vicreg_weights": [
+    25.0,
+    25.0,
+    1.0
+  ],
+  "gamma": 1.0,
+  "epsilon": 0.0001,
+  "convention": "invariance mean over objects/features; variance half-sum; covariance sum",
+  "numerical_resolution_threshold": 1e-06,
+  "designs": [
+    {
+      "name": "surface",
+      "master_seed": 24024,
+      "sizes": {
+        "train": 1200,
+        "validation": 300,
+        "test": 600
+      },
+      "fits": {
+        "Weak views": {
+          "Agreement only": [
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 480,
+                "best_epoch": 360,
+                "validation_loss": 1.034984394463318e-08,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.06682546913383232,
+                "head_spread": 0.00016361860561148086,
+                "direction_spread": 0.0012553260712042642,
+                "encoder_effective_rank": 1.0049338040045925,
+                "head_effective_rank": 1.1183166766653811,
+                "numerically_resolved": true,
+                "retention": 0.034833333333333334
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 290,
+                "best_epoch": 170,
+                "validation_loss": 1.6204771472915903e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.01767725746858861,
+                "head_spread": 6.964932141040106e-05,
+                "direction_spread": 0.0002595023475392054,
+                "encoder_effective_rank": 1.3657408302761198,
+                "head_effective_rank": 1.1273773955621123,
+                "numerically_resolved": true,
+                "retention": 0.12200000000000001
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 200,
+                "best_epoch": 80,
+                "validation_loss": 5.669961534297203e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.02838181283924186,
+                "head_spread": 0.00013004528071601713,
+                "direction_spread": 0.0008838476306326404,
+                "encoder_effective_rank": 1.4789432381764693,
+                "head_effective_rank": 1.183074119934195,
+                "numerically_resolved": true,
+                "retention": 0.10833333333333334
+              }
+            }
+          ],
+          "SimSiam-style": [
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 190,
+                "best_epoch": 70,
+                "validation_loss": -0.9955758998024926,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.2637221959759233,
+                "head_spread": 0.46714588822883274,
+                "direction_spread": 0.3533175874574975,
+                "encoder_effective_rank": 1.2148964059393925,
+                "head_effective_rank": 1.3112625507141675,
+                "numerically_resolved": true,
+                "retention": 0.3796666666666667
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 280,
+                "best_epoch": 160,
+                "validation_loss": -0.9921335526470338,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.5970639544796108,
+                "head_spread": 0.6548187573363704,
+                "direction_spread": 0.35321338318801015,
+                "encoder_effective_rank": 1.1264164185980803,
+                "head_effective_rank": 1.1218284447940408,
+                "numerically_resolved": true,
+                "retention": 0.32916666666666666
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 150,
+                "best_epoch": 30,
+                "validation_loss": -0.9947818302187708,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.1271933901157396,
+                "head_spread": 0.5850213736155756,
+                "direction_spread": 0.35317162535844704,
+                "encoder_effective_rank": 1.0785034405132714,
+                "head_effective_rank": 1.0469062681231907,
+                "numerically_resolved": true,
+                "retention": 0.216
+              }
+            }
+          ],
+          "VICReg": [
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 770,
+                "validation_loss": 1.139492246909756,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 4.068737067019917,
+                "head_spread": 1.091891791280627,
+                "direction_spread": 0.259474630392756,
+                "encoder_effective_rank": 1.993931012142997,
+                "head_effective_rank": 7.881370457439381,
+                "numerically_resolved": true,
+                "retention": 0.5186666666666667
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 790,
+                "validation_loss": 1.1402067090318397,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 4.50986501853605,
+                "head_spread": 1.0846056612098836,
+                "direction_spread": 0.29509155978351476,
+                "encoder_effective_rank": 1.9895361578376485,
+                "head_effective_rank": 7.9213022023949184,
+                "numerically_resolved": true,
+                "retention": 0.49133333333333323
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 780,
+                "validation_loss": 0.960447708207074,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 4.27280453018807,
+                "head_spread": 1.0925263115011044,
+                "direction_spread": 0.2550776285832734,
+                "encoder_effective_rank": 1.9297565324365278,
+                "head_effective_rank": 7.86997788290582,
+                "numerically_resolved": true,
+                "retention": 0.49416666666666664
+              }
+            }
+          ]
+        },
+        "Strong views": {
+          "Agreement only": [
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27000,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 620,
+                "best_epoch": 500,
+                "validation_loss": 1.3877217739271621e-08,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.061461266491224506,
+                "head_spread": 3.3668066445428434e-05,
+                "direction_spread": 7.346264127542749e-05,
+                "encoder_effective_rank": 1.0576856977861053,
+                "head_effective_rank": 1.6136404596639071,
+                "numerically_resolved": true,
+                "retention": 0.12349999999999998
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27001,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 680,
+                "best_epoch": 560,
+                "validation_loss": 7.248917145214941e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.022043263089938602,
+                "head_spread": 1.511636141174607e-05,
+                "direction_spread": 6.256673589205505e-05,
+                "encoder_effective_rank": 1.8636062924282193,
+                "head_effective_rank": 1.4338266187256115,
+                "numerically_resolved": true,
+                "retention": 0.11133333333333333
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27002,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 470,
+                "best_epoch": 350,
+                "validation_loss": 2.4363369942877484e-08,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.03241836448850101,
+                "head_spread": 2.8570661230461863e-05,
+                "direction_spread": 8.795879460282432e-05,
+                "encoder_effective_rank": 1.9462641753482162,
+                "head_effective_rank": 1.5439350002420726,
+                "numerically_resolved": true,
+                "retention": 0.11866666666666667
+              }
+            }
+          ],
+          "SimSiam-style": [
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27000,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 150,
+                "best_epoch": 30,
+                "validation_loss": -0.8382538651374396,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.5113404368908125,
+                "head_spread": 0.6155461830169631,
+                "direction_spread": 0.3531725314308194,
+                "encoder_effective_rank": 1.8274606419152346,
+                "head_effective_rank": 1.7854410977476187,
+                "numerically_resolved": true,
+                "retention": 0.4041666666666667
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27001,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 460,
+                "best_epoch": 340,
+                "validation_loss": -0.8804825161911538,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 2.1641946935872265,
+                "head_spread": 0.6577476084192749,
+                "direction_spread": 0.3403982147653281,
+                "encoder_effective_rank": 1.6562542893006325,
+                "head_effective_rank": 1.7357596860541908,
+                "numerically_resolved": true,
+                "retention": 0.3643333333333333
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27002,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 350,
+                "best_epoch": 230,
+                "validation_loss": -0.8312870810032056,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 2.570573292726945,
+                "head_spread": 0.7323690938570958,
+                "direction_spread": 0.3521717018509722,
+                "encoder_effective_rank": 1.8681848874777163,
+                "head_effective_rank": 1.8956039655366312,
+                "numerically_resolved": true,
+                "retention": 0.3436666666666666
+              }
+            }
+          ],
+          "VICReg": [
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27000,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 300,
+                "best_epoch": 180,
+                "validation_loss": 10.602435809516312,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 2.739518681637231,
+                "head_spread": 0.9094527280711222,
+                "direction_spread": 0.30988680925041323,
+                "encoder_effective_rank": 1.963860048988535,
+                "head_effective_rank": 2.589594098440429,
+                "numerically_resolved": true,
+                "retention": 0.3725
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27001,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 690,
+                "validation_loss": 10.384645533683768,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 2.8759675479260376,
+                "head_spread": 0.9207565332371094,
+                "direction_spread": 0.307859765239477,
+                "encoder_effective_rank": 1.9840940483082667,
+                "head_effective_rank": 2.911333674137121,
+                "numerically_resolved": true,
+                "retention": 0.41433333333333333
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27002,
+                "alpha": 0.75,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 350,
+                "best_epoch": 230,
+                "validation_loss": 10.598038428640598,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 2.8489254029762026,
+                "head_spread": 0.9167181211091766,
+                "direction_spread": 0.3174665679409476,
+                "encoder_effective_rank": 1.9877201622695815,
+                "head_effective_rank": 2.7221957623207,
+                "numerically_resolved": true,
+                "retention": 0.4013333333333333
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "populations",
+      "master_seed": 24124,
+      "sizes": {
+        "train": 1200,
+        "validation": 300,
+        "test": 600
+      },
+      "fits": {
+        "Generic views": {
+          "Agreement only": [
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 550,
+                "best_epoch": 430,
+                "validation_loss": 3.346527756385057e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.04777802455746594,
+                "head_spread": 4.7199678199474566e-05,
+                "direction_spread": 0.00015210525094578597,
+                "encoder_effective_rank": 1.0016497697636466,
+                "head_effective_rank": 1.1767294084816997,
+                "numerically_resolved": true,
+                "retention": 0.016333333333333335,
+                "purity": 0.5236666666666666,
+                "nuisance_response": 0.326123665250162
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 350,
+                "best_epoch": 230,
+                "validation_loss": 5.3956284831683914e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.01098127889666756,
+                "head_spread": 0.0001074522877261124,
+                "direction_spread": 0.0002136855337387627,
+                "encoder_effective_rank": 1.301320508150777,
+                "head_effective_rank": 1.05037904160062,
+                "numerically_resolved": true,
+                "retention": 0.037000000000000005,
+                "purity": 0.5683333333333334,
+                "nuisance_response": 0.7892097663751991
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 240,
+                "best_epoch": 120,
+                "validation_loss": 2.9875757218434577e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.01410558033312385,
+                "head_spread": 8.391794682939252e-05,
+                "direction_spread": 0.00025065034304108463,
+                "encoder_effective_rank": 1.6136457262825195,
+                "head_effective_rank": 1.0506282103749758,
+                "numerically_resolved": true,
+                "retention": 0.036833333333333336,
+                "purity": 0.5485,
+                "nuisance_response": 0.6568952793961869
+              }
+            }
+          ],
+          "SimSiam-style": [
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 320,
+                "best_epoch": 200,
+                "validation_loss": -0.9958075740787246,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.53204635093415,
+                "head_spread": 0.606813506788736,
+                "direction_spread": 0.35331484613447506,
+                "encoder_effective_rank": 1.5854207776186071,
+                "head_effective_rank": 1.2929437824922432,
+                "numerically_resolved": true,
+                "retention": 0.106,
+                "purity": 0.5756666666666667,
+                "nuisance_response": 0.8274289341145833
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 220,
+                "best_epoch": 100,
+                "validation_loss": -0.9932245437095941,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.6217396515521727,
+                "head_spread": 0.7085636196494273,
+                "direction_spread": 0.3529692005721522,
+                "encoder_effective_rank": 1.0559800424996808,
+                "head_effective_rank": 1.053686377345332,
+                "numerically_resolved": true,
+                "retention": 0.059166666666666666,
+                "purity": 0.6661666666666667,
+                "nuisance_response": 1.005118544216586
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 450,
+                "best_epoch": 330,
+                "validation_loss": -0.9955425147559301,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 2.1790353691621585,
+                "head_spread": 0.5677582965571181,
+                "direction_spread": 0.3528871402290829,
+                "encoder_effective_rank": 1.777172325026218,
+                "head_effective_rank": 2.025288053115137,
+                "numerically_resolved": true,
+                "retention": 0.12683333333333335,
+                "purity": 0.5423333333333333,
+                "nuisance_response": 0.66374196291612
+              }
+            }
+          ],
+          "VICReg": [
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 720,
+                "validation_loss": 0.7999307992985007,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 3.5465476099958018,
+                "head_spread": 1.07432025627895,
+                "direction_spread": 0.2657558269342097,
+                "encoder_effective_rank": 1.9060291217629541,
+                "head_effective_rank": 7.8880184742226405,
+                "numerically_resolved": true,
+                "retention": 0.11733333333333335,
+                "purity": 0.5375,
+                "nuisance_response": 0.6833608596054624
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 790,
+                "validation_loss": 0.8013162763154105,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 3.6118425490887267,
+                "head_spread": 1.0716281524243558,
+                "direction_spread": 0.25362573027699215,
+                "encoder_effective_rank": 1.9516572237695557,
+                "head_effective_rank": 7.846904306065682,
+                "numerically_resolved": true,
+                "retention": 0.12333333333333334,
+                "purity": 0.5481666666666667,
+                "nuisance_response": 0.6396821397952379
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": false,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 800,
+                "validation_loss": 0.8461874232145601,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 4.142528810502286,
+                "head_spread": 1.080054928140247,
+                "direction_spread": 0.26615503208839253,
+                "encoder_effective_rank": 1.8693018372066137,
+                "head_effective_rank": 7.864720932132619,
+                "numerically_resolved": true,
+                "retention": 0.1125,
+                "purity": 0.5425,
+                "nuisance_response": 0.6955123157681464
+              }
+            }
+          ]
+        },
+        "Nuisance-aware views": {
+          "Agreement only": [
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 710,
+                "validation_loss": 1.6973592858917344e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.04552851445831962,
+                "head_spread": 3.9644145689268546e-05,
+                "direction_spread": 4.332965281944619e-05,
+                "encoder_effective_rank": 1.0021140720492276,
+                "head_effective_rank": 1.2971577916432158,
+                "numerically_resolved": true,
+                "retention": 0.026000000000000002,
+                "purity": 0.521,
+                "nuisance_response": 0.8128688071057103
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 690,
+                "validation_loss": 7.1829703714502964e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.3435455988068863,
+                "head_spread": 0.00022444047537304427,
+                "direction_spread": 0.0011581162665248081,
+                "encoder_effective_rank": 1.0002248454165692,
+                "head_effective_rank": 1.7299029111479416,
+                "numerically_resolved": true,
+                "retention": 0.23,
+                "purity": 0.5296666666666666,
+                "nuisance_response": 0.0017741192152697708
+              }
+            },
+            {
+              "info": {
+                "method": "Agreement only",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 270,
+                "best_epoch": 150,
+                "validation_loss": 2.5827288294342976e-09,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.05685297397083558,
+                "head_spread": 5.03960575943624e-05,
+                "direction_spread": 0.0006232498515906781,
+                "encoder_effective_rank": 1.074829277058256,
+                "head_effective_rank": 1.8738850378308527,
+                "numerically_resolved": true,
+                "retention": 0.12150000000000001,
+                "purity": 0.6101666666666666,
+                "nuisance_response": 0.032859240283072084
+              }
+            }
+          ],
+          "SimSiam-style": [
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 500,
+                "best_epoch": 380,
+                "validation_loss": -0.9922823830329286,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 1.3539233029277544,
+                "head_spread": 0.5426926576821653,
+                "direction_spread": 0.34521339771747456,
+                "encoder_effective_rank": 1.9568680256084425,
+                "head_effective_rank": 1.4607223136482392,
+                "numerically_resolved": true,
+                "retention": 0.4143333333333334,
+                "purity": 1.0,
+                "nuisance_response": 0.0015525601154069587
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 620,
+                "best_epoch": 500,
+                "validation_loss": -0.9844817653814737,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 4.049884766389748,
+                "head_spread": 0.9244136797240255,
+                "direction_spread": 0.34800756430548613,
+                "encoder_effective_rank": 1.0704055880488172,
+                "head_effective_rank": 1.0989149493452541,
+                "numerically_resolved": true,
+                "retention": 0.41633333333333333,
+                "purity": 0.9973333333333333,
+                "nuisance_response": 0.0009728530641262694
+              }
+            },
+            {
+              "info": {
+                "method": "SimSiam-style",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 270,
+                "best_epoch": 150,
+                "validation_loss": -0.991161542645043,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 0.9440911081280001,
+                "head_spread": 0.49659476385003215,
+                "direction_spread": 0.35010213232644427,
+                "encoder_effective_rank": 1.4184153492234781,
+                "head_effective_rank": 1.207464672266685,
+                "numerically_resolved": true,
+                "retention": 0.3445,
+                "purity": 1.0,
+                "nuisance_response": 0.004584074198009953
+              }
+            }
+          ],
+          "VICReg": [
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27000,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 800,
+                "validation_loss": 1.571982506067823,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 3.691488314344984,
+                "head_spread": 1.054064731828892,
+                "direction_spread": 0.2465281396754551,
+                "encoder_effective_rank": 1.9858700796222106,
+                "head_effective_rank": 6.5039556905368485,
+                "numerically_resolved": true,
+                "retention": 0.4846666666666666,
+                "purity": 1.0,
+                "nuisance_response": 4.2233318154117655e-05
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27001,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 800,
+                "validation_loss": 1.4137414423521861,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 3.2225460061999898,
+                "head_spread": 1.0665316986002666,
+                "direction_spread": 0.2607011487155128,
+                "encoder_effective_rank": 1.911041460226745,
+                "head_effective_rank": 7.117638462051636,
+                "numerically_resolved": true,
+                "retention": 0.5128333333333334,
+                "purity": 1.0,
+                "nuisance_response": 7.661038828188154e-06
+              }
+            },
+            {
+              "info": {
+                "method": "VICReg",
+                "seed": 27002,
+                "alpha": 0.1,
+                "nuisance_aware": true,
+                "max_epochs": 800,
+                "stopped_epoch": 800,
+                "best_epoch": 790,
+                "validation_loss": 1.6123518109197519,
+                "batch_size": 60,
+                "patience": 120,
+                "learning_rate": 0.001
+              },
+              "metrics": {
+                "encoder_spread": 3.920249282324611,
+                "head_spread": 1.0665768360027958,
+                "direction_spread": 0.2830355676841364,
+                "encoder_effective_rank": 1.9709450563802593,
+                "head_effective_rank": 6.664648661725574,
+                "numerically_resolved": true,
+                "retention": 0.48816666666666664,
+                "purity": 1.0,
+                "nuisance_response": 9.837388245552631e-05
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-27-2.png": "0bbc48336e84854a3102aac4fb2d9abe639c3f590994a32e8a2d6878764623ec",
+    "examples/figure-27-2/figure_27_2.py": "6a7c444162ceb860b4281c0e3640c1ddb2a503cf1547df0934bc813af86bc2d1",
+    "examples/figure-27-2/figure_27_2.ipynb": "df90bbe0e6f0709b937c678294b6cecaf6b32922909f9c6f25ca1e4df2416b5c",
+    "examples/figure-27-2/README.txt": "73223201e44b6bfc83be7f1561ca4ee224a52b03c4dcf35f4b30cb59a8fec556",
+    "examples/figure-27-2/DATA_SOURCE.txt": "960f0ca873071a5fd983efb45f213d86874761d86cfcbbe7721968821ab07223",
+    "examples/figure-27-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-27-2/data/experiment.json": "02abd0e990a4ccbde12b5a54de734e66a5cd572d5d6a4c458c30a4fd298649aa",
+    "examples/figure-27-2/data/fit.npz": "b1f0119c4280747ce295d61a63b895384d1b4def4ab1a0ffff261880f7ea838c",
+    "examples/figure-27-2/data/coordinates.csv": "d2544aa0921a34d45961e0f48c305a20c5ae86c43039b9c9a975f57c67e2655a",
+    "examples/figure-27-2/data/runs.csv": "0384a1facd2566d8f99c944bb44854a59783b3d8116778245c33d1bf84058844",
+    "examples/figure-27-2/data/table_27_1.csv": "89d362b97af08b578a5415c3361496d02b860a7b2223c16636a7311fda1b24ba",
+    "examples/figure-27-2/data/history.csv": "79ac5734817bb616b8a98d7475554457a0a5a1f6829d52fc4205bc163abe15cf"
+  }
+}
