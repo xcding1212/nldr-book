@@ -1,0 +1,47 @@
+{
+  "seed": 23041,
+  "bandwidth": 1.2,
+  "draws": 299,
+  "repetitions": 160,
+  "sizes": [
+    80,
+    240,
+    720
+  ],
+  "sample_n": 240,
+  "replicate": 1,
+  "radius": 0.24208164333722176,
+  "error": 0.12166352601856702,
+  "confidence": 0.95,
+  "quantile": "inverted_cdf",
+  "n_anchors": 8,
+  "rank": 2,
+  "eigenvalue_indices_one_based": [
+    2,
+    3
+  ],
+  "coverage": [
+    0.89375,
+    0.96875,
+    0.95
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-23-1.png": "6f59d1494ea1e0f4833c545aff3932e984952c9b0fea34c0b9001796775c3035",
+    "examples/figure-23-1/figure_23_1.py": "1ea686ff3cec8ffbdd68809eba5cd4c5ad50ca4fe52e7a2839c17f83760d1cf6",
+    "examples/figure-23-1/figure_23_1.ipynb": "b3c68426c633ab0bfe7e8763570d92034a31a4517a1349ee84185ccafbf5c7d4",
+    "examples/figure-23-1/requirements.txt": "96478e860d09403ad4d21ad0fe32b1ea4976d5d4c8d34f5f5d98d07c155ede7f",
+    "examples/figure-23-1/README.txt": "df9d4653e982a6e00df07f9462aea776516d737f1a9f888fc6692a95ecf5373f",
+    "examples/figure-23-1/DATA_SOURCE.txt": "e1f4a2e32e041443a0100d3f78a6b0cfef8820fdd404a67d43c1e7310a4b40ba",
+    "examples/figure-23-1/data/circle.json": "6ea54027baf9a9011d0280a2103f4ff9ee84b8ee7284afc554b25b5ac2aebb45",
+    "examples/figure-23-1/data/circle.npz": "43395a9bd87e2f495fe8b5995735ec547797efe537902afb8a4fc08c0e54e513",
+    "examples/figure-23-1/data/circle_runs.csv": "9320b66670f9d7514f5f82960394908f09ab96da822ec0d172938fd6d9e4ca2c",
+    "examples/figure-23-1/data/table_23_1.csv": "ec4bae163ad390a23c1ecb1680d6f25993cec202daab9e843268001391b22c51",
+    "examples/figure-23-1/data/bootstrap.csv": "4934a5a510d5e628159b2560facba8f1216ddb3040b59f61ea1f0b7bf4bb9dd1",
+    "examples/figure-23-1/table_23_2.py": "63a50b0fe0c613a15eac867957b028f01a5dba195c76be579e574c6891c0e849",
+    "examples/figure-23-1/table_23_2.ipynb": "022c02f7eee179aec748fcec82df16c7b1c202d3c80e0032efbe0927b5e1d84c",
+    "examples/figure-23-1/data/table_23_2.csv": "6d990c879c6de1aebd616c952005a2c21d8d16092dcdd82c5974a3fa7b10f580",
+    "examples/figure-23-1/data/population.npz": "625449c5a01377a23ef679dbe923f2825a8d57ad50b31e00c82f8e99fadace90",
+    "examples/figure-23-1/data/population.json": "4989d4f9ec879442ad431d646e06b36c8afd63aafe7a6b30b71f0344a0ba124a"
+  }
+}

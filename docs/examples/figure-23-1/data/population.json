@@ -1,0 +1,1056 @@
+{
+  "seed": 23042,
+  "sklearn": "1.8.0",
+  "seed_runs": 8,
+  "sample_runs": 12,
+  "fits": [
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "reference",
+      "residual": 5.982511576005383e-16,
+      "gap": 0.04001726870264555
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 0,
+      "residual": 3.892545100638742e-16,
+      "gap": 0.05779547771778423
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 1,
+      "residual": 4.499094429234236e-16,
+      "gap": 0.032551870149982676
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 2,
+      "residual": 4.8532570401399e-16,
+      "gap": 0.03324436619393886
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 3,
+      "residual": 4.953541402882926e-16,
+      "gap": 0.04734379022243268
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 4,
+      "residual": 7.597099102698962e-16,
+      "gap": 0.03718962013399718
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 5,
+      "residual": 5.513883452839531e-16,
+      "gap": 0.036116395489541264
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 6,
+      "residual": 5.996128709206993e-16,
+      "gap": 0.055104272402550086
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 7,
+      "residual": 6.441772364235638e-16,
+      "gap": 0.03787606158657497
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 8,
+      "residual": 5.124893761831447e-16,
+      "gap": 0.04277687529708263
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 9,
+      "residual": 5.626371454658986e-16,
+      "gap": 0.05168395767449746
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 10,
+      "residual": 4.4256377379159737e-16,
+      "gap": 0.0437034207201068
+    },
+    {
+      "scenario": 0,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 11,
+      "residual": 4.204599427392362e-16,
+      "gap": 0.03397361817555464
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "reference",
+      "kl": 0.16811945232667813,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 1,
+      "kl": 0.1678939011519611,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 2,
+      "kl": 0.16729371727421632,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 3,
+      "kl": 0.16883228125858213,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 4,
+      "kl": 0.17134540730888284,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 5,
+      "kl": 0.17230062207746188,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 6,
+      "kl": 0.17352094498165696,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 7,
+      "kl": 0.1677450567411359,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 0,
+      "kl": 0.1456791663694545,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 1,
+      "kl": 0.1429083174158349,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 2,
+      "kl": 0.14073323350376132,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 3,
+      "kl": 0.136901656747677,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 4,
+      "kl": 0.14124146286028322,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 5,
+      "kl": 0.14374054513943316,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 6,
+      "kl": 0.1432425315725891,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 7,
+      "kl": 0.14362009359069616,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 8,
+      "kl": 0.14651149741006136,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 9,
+      "kl": 0.1418829812904211,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 10,
+      "kl": 0.14155839576079943,
+      "iterations": 899
+    },
+    {
+      "scenario": 0,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 11,
+      "kl": 0.14594014296242852,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "reference",
+      "residual": 5.373785657733538e-16,
+      "gap": 0.2944828868151486
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 0,
+      "residual": 4.624904146999438e-16,
+      "gap": 0.28629193757581084
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 1,
+      "residual": 4.526565348356133e-16,
+      "gap": 0.2783539578650148
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 2,
+      "residual": 4.300744500806088e-16,
+      "gap": 0.3029177577345409
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 3,
+      "residual": 5.694908779941961e-16,
+      "gap": 0.2977562494952888
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 4,
+      "residual": 6.087399229781771e-16,
+      "gap": 0.29904905048794467
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 5,
+      "residual": 5.930871573317398e-16,
+      "gap": 0.2983387499175095
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 6,
+      "residual": 4.1050952314614174e-16,
+      "gap": 0.2745918852071503
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 7,
+      "residual": 1.008816074864061e-15,
+      "gap": 0.2796767663557424
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 8,
+      "residual": 4.875975102733665e-16,
+      "gap": 0.30001549529783433
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 9,
+      "residual": 5.312597162142753e-16,
+      "gap": 0.2844015646138575
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 10,
+      "residual": 4.097588528261532e-16,
+      "gap": 0.3006488576427313
+    },
+    {
+      "scenario": 1,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 11,
+      "residual": 4.704034855018987e-16,
+      "gap": 0.29122823369940076
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "reference",
+      "kl": 0.3209587604251708,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 1,
+      "kl": 0.3228523257643384,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 2,
+      "kl": 0.34102731573584505,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 3,
+      "kl": 0.3430375782757581,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 4,
+      "kl": 0.3279333648117337,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 5,
+      "kl": 0.3230496414774523,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 6,
+      "kl": 0.315021915381513,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 7,
+      "kl": 0.3303304281143057,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 0,
+      "kl": 0.2686974346050299,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 1,
+      "kl": 0.29648920271815704,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 2,
+      "kl": 0.2693514988558867,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 3,
+      "kl": 0.27318152458952066,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 4,
+      "kl": 0.28614586405009246,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 5,
+      "kl": 0.289412165136708,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 6,
+      "kl": 0.2881088357226773,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 7,
+      "kl": 0.2730196553345615,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 8,
+      "kl": 0.31523998404647097,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 9,
+      "kl": 0.3105227465206718,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 10,
+      "kl": 0.32725070625442143,
+      "iterations": 899
+    },
+    {
+      "scenario": 1,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 11,
+      "kl": 0.2799068474637535,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "reference",
+      "residual": 1.0814204531902896e-15,
+      "gap": 0.015422501553197798
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 0,
+      "residual": 4.493875966956058e-16,
+      "gap": 0.018809737911387958
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 1,
+      "residual": 5.476859454535186e-16,
+      "gap": 0.024170796953686347
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 2,
+      "residual": 5.496456078731085e-16,
+      "gap": 0.023008116515107813
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 3,
+      "residual": 4.169423144076026e-16,
+      "gap": 0.024048309371597132
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 4,
+      "residual": 5.495288608325455e-16,
+      "gap": 0.011277786844505783
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 5,
+      "residual": 3.8014703805562315e-16,
+      "gap": 0.019192850476437456
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 6,
+      "residual": 4.889094842281807e-16,
+      "gap": 0.009930883895987702
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 7,
+      "residual": 5.348564637419379e-16,
+      "gap": 0.02824673549314899
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 8,
+      "residual": 3.740084957459721e-16,
+      "gap": 0.01974359702950579
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 9,
+      "residual": 4.485702276962047e-16,
+      "gap": 0.018134307694409435
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 10,
+      "residual": 5.29373961455118e-16,
+      "gap": 0.024421464668804294
+    },
+    {
+      "scenario": 2,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 11,
+      "residual": 5.054315634660041e-16,
+      "gap": 0.014914660860659623
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "reference",
+      "kl": 0.2011400105173643,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 1,
+      "kl": 0.2011392686457497,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 2,
+      "kl": 0.21529106482007673,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 3,
+      "kl": 0.21148024954470152,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 4,
+      "kl": 0.20495095130750984,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 5,
+      "kl": 0.20667778371529444,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 6,
+      "kl": 0.21054533573342615,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 7,
+      "kl": 0.20165846114623126,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 0,
+      "kl": 0.18550939146612666,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 1,
+      "kl": 0.1778864032453571,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 2,
+      "kl": 0.16828490609450186,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 3,
+      "kl": 0.17187782543993665,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 4,
+      "kl": 0.16183964746003032,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 5,
+      "kl": 0.18882259654425831,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 6,
+      "kl": 0.16594341451413747,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 7,
+      "kl": 0.15754992197134185,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 8,
+      "kl": 0.16790945643781408,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 9,
+      "kl": 0.18113560580330135,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 10,
+      "kl": 0.1773640940433616,
+      "iterations": 899
+    },
+    {
+      "scenario": 2,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 11,
+      "kl": 0.16922689372090113,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "reference",
+      "residual": 6.617878519880223e-16,
+      "gap": 0.20215914938506052
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 0,
+      "residual": 5.700252068037938e-16,
+      "gap": 0.20258916017617784
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 1,
+      "residual": 5.083649627711951e-16,
+      "gap": 0.2182463603293461
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 2,
+      "residual": 5.469410470667144e-16,
+      "gap": 0.184579643293188
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 3,
+      "residual": 6.1535780114640975e-16,
+      "gap": 0.183062094134261
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 4,
+      "residual": 6.225949884010739e-16,
+      "gap": 0.19413767485865108
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 5,
+      "residual": 6.151272228065981e-16,
+      "gap": 0.21449513335439815
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 6,
+      "residual": 5.568520647168649e-16,
+      "gap": 0.20459284605949749
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 7,
+      "residual": 6.375147130520654e-16,
+      "gap": 0.1911896613363766
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 8,
+      "residual": 6.398285273534146e-16,
+      "gap": 0.2198832972631988
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 9,
+      "residual": 5.283868545505212e-16,
+      "gap": 0.17863481329839714
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 10,
+      "residual": 6.947507224123269e-16,
+      "gap": 0.20063484019313482
+    },
+    {
+      "scenario": 3,
+      "method": "Spectral",
+      "protocol": "subsample",
+      "repetition": 11,
+      "residual": 8.193898312656724e-16,
+      "gap": 0.2005008397112552
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "reference",
+      "kl": 0.31661865160125363,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 1,
+      "kl": 0.312981954968065,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 2,
+      "kl": 0.32208987320433746,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 3,
+      "kl": 0.36658564430664653,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 4,
+      "kl": 0.35773547376674736,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 5,
+      "kl": 0.3147874420758276,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 6,
+      "kl": 0.3585531123299679,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "seed",
+      "seed": 7,
+      "kl": 0.3555590666686162,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 0,
+      "kl": 0.26655964047609115,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 1,
+      "kl": 0.2661955339259182,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 2,
+      "kl": 0.3110764798033526,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 3,
+      "kl": 0.33108745177095755,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 4,
+      "kl": 0.2692644151849447,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 5,
+      "kl": 0.3057825643636369,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 6,
+      "kl": 0.2767369848040514,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 7,
+      "kl": 0.3069932377707587,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 8,
+      "kl": 0.27116252300443167,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 9,
+      "kl": 0.2877868615327355,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 10,
+      "kl": 0.2674652788931966,
+      "iterations": 899
+    },
+    {
+      "scenario": 3,
+      "method": "t-SNE",
+      "protocol": "subsample",
+      "repetition": 11,
+      "kl": 0.33059873361692566,
+      "iterations": 899
+    }
+  ]
+}

@@ -240,6 +240,23 @@ def check():
             "data/population_runs.csv",
             "data/population.npz",
         }),
+        "figure-23-1": ("figure_23_1", {
+            "figure_23_1.py",
+            "figure_23_1.ipynb",
+            "requirements.txt",
+            "README.txt",
+            "DATA_SOURCE.txt",
+            "data/circle.json",
+            "data/circle.npz",
+            "data/circle_runs.csv",
+            "data/table_23_1.csv",
+            "data/bootstrap.csv",
+            "table_23_2.py",
+            "table_23_2.ipynb",
+            "data/table_23_2.csv",
+            "data/population.npz",
+            "data/population.json",
+        }),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

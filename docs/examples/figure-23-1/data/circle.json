@@ -1,0 +1,28 @@
+{
+  "seed": 23041,
+  "bandwidth": 1.2,
+  "draws": 299,
+  "repetitions": 160,
+  "sizes": [
+    80,
+    240,
+    720
+  ],
+  "sample_n": 240,
+  "replicate": 1,
+  "radius": 0.24208164333722176,
+  "error": 0.12166352601856702,
+  "confidence": 0.95,
+  "quantile": "inverted_cdf",
+  "n_anchors": 8,
+  "rank": 2,
+  "eigenvalue_indices_one_based": [
+    2,
+    3
+  ],
+  "coverage": [
+    0.89375,
+    0.96875,
+    0.95
+  ]
+}

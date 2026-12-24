@@ -1777,6 +1777,93 @@
         {"label":"Data definitions","path":"examples/figure-22-2/DATA_SOURCE.txt"}
       ],
       "recompute": false
+    },
+    {
+      "number": "23.1",
+      "slug": "figure-23-1",
+      "chapter": 23,
+      "chapter_title": "Stability and Uncertainty Quantification",
+      "title": "Bootstrap calibration of a spectral projector",
+      "summary": "Why can the fitted axes move when the subspace barely changes? Compare sign matching with orthogonal alignment, then check bootstrap coverage and neighborhood stability in Tables 23.1 and 23.2.",
+      "tags": [
+        "bootstrap",
+        "projector",
+        "circle",
+        "rotation",
+        "spectral gap",
+        "orthogonal alignment",
+        "coverage",
+        "subsampling",
+        "t-SNE",
+        "pairwise ambiguity",
+        "Table 23.1",
+        "Table 23.2"
+      ],
+      "stem": "figure_23_1",
+      "image": "assets/figure-23-1.png",
+      "width": 1391,
+      "height": 616,
+      "alt": "Twelve blue curves spread widely after sign matching but nearly coincide after block alignment. In the histogram the projector error of 0.122 falls below the bootstrap radius of 0.242.",
+      "caption": "The first two panels show the same 12 bootstrap fits for a sample of 240 points on a circle. The histogram shows all 299 distances from the sample projector. The dashed line marks the true error in this simulation; the solid line marks the estimated 95% radius.",
+      "facts": [
+        "8 fixed anchors",
+        "299 bootstrap draws",
+        "480 datasets"
+      ],
+      "notes": [
+        "A repeated eigenvalue permits rotations within its eigenspace. The confidence calculation uses projectors, so it does not require alignment to the known population basis.",
+        "Table 23.1 checks coverage on 160 independent samples per size. The nominal 95% sets cover in 143, 155 and 152 samples at n = 80, 240 and 720, respectively.",
+        "In Table 23.2, the spectral fit on widely separated, unevenly sampled circles loses 60.5% of its reference neighbors under subsampling, yet pairwise ambiguity is zero. Stability of a partition and stability of neighborhoods are different questions."
+      ],
+      "data_note": "Both experiments use simulated data. The figure and Table 23.1 use seed 23041. For Table 23.2, run table_23_2.py from the extracted folder to summarize the archived fits, or add --recompute to refit the spectral and t-SNE models for all four designs.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 23.1: bootstrap calibration (.csv)",
+          "path": "examples/figure-23-1/data/table_23_1.csv"
+        },
+        {
+          "label": "Calibration by sample (.csv)",
+          "path": "examples/figure-23-1/data/circle_runs.csv"
+        },
+        {
+          "label": "Bootstrap distances (.csv)",
+          "path": "examples/figure-23-1/data/bootstrap.csv"
+        },
+        {
+          "label": "Circle settings (.json)",
+          "path": "examples/figure-23-1/data/circle.json"
+        },
+        {
+          "label": "Circle arrays (.npz)",
+          "path": "examples/figure-23-1/data/circle.npz"
+        },
+        {
+          "label": "Table 23.2: stability measures (.csv)",
+          "path": "examples/figure-23-1/data/table_23_2.csv"
+        },
+        {
+          "label": "Table 23.2 notebook (.ipynb)",
+          "path": "examples/figure-23-1/table_23_2.ipynb"
+        },
+        {
+          "label": "Table 23.2 script (.py)",
+          "path": "examples/figure-23-1/table_23_2.py"
+        },
+        {
+          "label": "Population arrays (.npz)",
+          "path": "examples/figure-23-1/data/population.npz"
+        },
+        {
+          "label": "Fit diagnostics (.json)",
+          "path": "examples/figure-23-1/data/population.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-23-1/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": false
     }
   ]
 }
