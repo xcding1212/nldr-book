@@ -2481,6 +2481,359 @@
       "recompute_heading": "Train the networks from scratch",
       "recompute_note": "Regenerate the data and train all 36 networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
       "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "28.1",
+      "slug": "figure-28-1",
+      "chapter": 28,
+      "chapter_title": "Single-Cell RNA-seq",
+      "title": "RNA quality and explained variance",
+      "summary": "Inspect the human RNA fraction, the quality filters and the variance retained by 30 principal components in the CBMC cohort.",
+      "tags": [
+        "CBMC",
+        "GSE100866",
+        "single-cell RNA-seq",
+        "CITE-seq",
+        "RNA QC",
+        "UMI",
+        "PCA",
+        "Table 28.1"
+      ],
+      "stem": "figure_28_1",
+      "image": "assets/figure-28-1.png",
+      "width": 1092,
+      "height": 881,
+      "alt": "The species histogram concentrates near 1, library size is right-skewed, and the first 30 PCs explain 11.8% of standardized variance.",
+      "caption": "Dashed lines mark the human RNA and gene-count filters. The mitochondrial color scale ends at 20%. Library sizes use logarithmic bins. Only RNA enters quality control and the initial representation.",
+      "facts": [
+        "8,617 barcodes",
+        "2,500 selected cells",
+        "2,000 genes"
+      ],
+      "notes": [
+        "The 8,617 matched barcodes yield 8,003 eligible barcodes. A fixed random sample of 2,500 cells supplies the embedding input.",
+        "The 30 retained PCs explain 11.8% of the variance in the 2,000 standardized genes. The red dashed lines mark the human-fraction and detected-gene cutoffs."
+      ],
+      "data_note": "The CBMC data come from GEO GSE100866 (Stoeckius et al., 2017). Offline reproduction uses derived results only. Neither the source count matrices nor barcode identifiers are bundled.",
+      "data_links": [
+        {
+          "label": "GEO: GSE100866",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866"
+        },
+        {
+          "label": "CITE-seq study",
+          "url": "https://doi.org/10.1038/nmeth.4380"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 28.1 (.csv)",
+          "path": "examples/figure-28-1/data/table_28_1.csv"
+        },
+        {
+          "label": "Table 28.2 (.csv)",
+          "path": "examples/figure-28-1/data/table_28_2.csv"
+        },
+        {
+          "label": "All 56 evaluations (.csv)",
+          "path": "examples/figure-28-1/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-28-1/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-28-1/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from GEO",
+      "recompute_note": "First run python -m pip install -r requirements-refit.txt in the extracted folder. Reanalysis downloads the two original archives, checks their hashes and fits all 14 settings. This can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Run full analysis"
+    },
+    {
+      "number": "28.2",
+      "slug": "figure-28-2",
+      "chapter": 28,
+      "chapter_title": "Single-Cell RNA-seq",
+      "title": "RNA-only embeddings and held-out CD3",
+      "summary": "Compare four displays of the same 2,500 cells. The CD3 protein measurements supply the colors only after the RNA maps are fixed.",
+      "tags": [
+        "CBMC",
+        "GSE100866",
+        "single-cell RNA-seq",
+        "CITE-seq",
+        "PCA",
+        "diffusion maps",
+        "t-SNE",
+        "UMAP",
+        "CD3",
+        "Table 28.2"
+      ],
+      "stem": "figure_28_2",
+      "image": "assets/figure-28-2.png",
+      "width": 1092,
+      "height": 1022,
+      "alt": "Four RNA maps show concentrations of high CD3 protein in red against lower values in blue. The same cells occupy different positions in each map.",
+      "caption": "PCA, diffusion maps, t-SNE and UMAP use one 30-PC input. The within-cell centered log count for CD3 is overlaid after fitting. Blue and red indicate lower and higher values on a common scale.",
+      "facts": [
+        "2,500 cells",
+        "30 RNA PCs",
+        "4 displays"
+      ],
+      "notes": [
+        "The CD3 pattern is visible across all four displays. No protein measurement determined the map or the cells shown.",
+        "On these cells, t-SNE retains 28.4% of the input neighbors and UMAP 19.3%. Their protein concordances are much closer: 0.647 and 0.645."
+      ],
+      "data_note": "The CBMC data come from GEO GSE100866 (Stoeckius et al., 2017). Offline reproduction uses derived results only. Neither the source count matrices nor barcode identifiers are bundled.",
+      "data_links": [
+        {
+          "label": "GEO: GSE100866",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866"
+        },
+        {
+          "label": "CITE-seq study",
+          "url": "https://doi.org/10.1038/nmeth.4380"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 28.1 (.csv)",
+          "path": "examples/figure-28-2/data/table_28_1.csv"
+        },
+        {
+          "label": "Table 28.2 (.csv)",
+          "path": "examples/figure-28-2/data/table_28_2.csv"
+        },
+        {
+          "label": "All 56 evaluations (.csv)",
+          "path": "examples/figure-28-2/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-28-2/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-28-2/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from GEO",
+      "recompute_note": "First run python -m pip install -r requirements-refit.txt in the extracted folder. Reanalysis downloads the two original archives, checks their hashes and fits all 14 settings. This can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Run full analysis"
+    },
+    {
+      "number": "28.3",
+      "slug": "figure-28-3",
+      "chapter": 28,
+      "chapter_title": "Single-Cell RNA-seq",
+      "title": "RNA and protein on the same UMAP",
+      "summary": "Compare CD3E, CD19 and CD14 RNA with the corresponding protein channels, keeping every cell at the same position across all six panels.",
+      "tags": [
+        "CBMC",
+        "GSE100866",
+        "single-cell RNA-seq",
+        "CITE-seq",
+        "UMAP",
+        "CD3E",
+        "CD3",
+        "CD14",
+        "CD19",
+        "protein"
+      ],
+      "stem": "figure_28_3",
+      "image": "assets/figure-28-3.png",
+      "width": 1092,
+      "height": 930,
+      "alt": "Three columns of the same UMAP compare CD3E, CD19 and CD14 RNA above CD3, CD19 and CD14 protein. CD19 RNA is sparse where its protein is high.",
+      "caption": "All six panels use identical RNA-only UMAP coordinates. The upper scale shows normalized log expression. The lower scale shows within-cell centered log protein counts. CD3E and CD3 are different measurements.",
+      "facts": [
+        "3 marker pairs",
+        "1 RNA-only UMAP",
+        "2 measurement scales"
+      ],
+      "notes": [
+        "Read down each column. CD3E RNA and CD3 protein are related measurements, not identical molecular quantities.",
+        "Cells with detected transcripts are drawn last. The protein scale is the same as in Figure 28.2. Color limits affect the display only."
+      ],
+      "data_note": "The CBMC data come from GEO GSE100866 (Stoeckius et al., 2017). Offline reproduction uses derived results only. Neither the source count matrices nor barcode identifiers are bundled.",
+      "data_links": [
+        {
+          "label": "GEO: GSE100866",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866"
+        },
+        {
+          "label": "CITE-seq study",
+          "url": "https://doi.org/10.1038/nmeth.4380"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 28.1 (.csv)",
+          "path": "examples/figure-28-3/data/table_28_1.csv"
+        },
+        {
+          "label": "Table 28.2 (.csv)",
+          "path": "examples/figure-28-3/data/table_28_2.csv"
+        },
+        {
+          "label": "All 56 evaluations (.csv)",
+          "path": "examples/figure-28-3/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-28-3/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-28-3/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from GEO",
+      "recompute_note": "First run python -m pip install -r requirements-refit.txt in the extracted folder. Reanalysis downloads the two original archives, checks their hashes and fits all 14 settings. This can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Run full analysis"
+    },
+    {
+      "number": "28.4",
+      "slug": "figure-28-4",
+      "chapter": 28,
+      "chapter_title": "Single-Cell RNA-seq",
+      "title": "How gene scaling changes a display",
+      "summary": "Compare protein concordance and depth association with and without gene standardization, holding the cells and gene list fixed.",
+      "tags": [
+        "CBMC",
+        "GSE100866",
+        "single-cell RNA-seq",
+        "CITE-seq",
+        "standardization",
+        "RNA depth",
+        "protein concordance"
+      ],
+      "stem": "figure_28_4",
+      "image": "assets/figure-28-4.png",
+      "width": 1092,
+      "height": 552,
+      "alt": "Paired points show changes in gene scaling for each method. UMAP shows a pronounced change in depth association but little change in protein concordance.",
+      "caption": "Blue circles use unit-variance scaling. Orange diamonds omit scaling. The gene list and cells are fixed. The left panel measures protein concordance; the right measures the linear association with log RNA depth.",
+      "facts": [
+        "2 scaling policies",
+        "4 displays",
+        "20 neighbors"
+      ],
+      "notes": [
+        "For UMAP, omitting gene scaling changes the linear depth association from 0.103 to 0.034, while protein concordance changes from 0.645 to 0.649.",
+        "For diffusion maps, both measures increase. A higher protein score does not imply a smaller association with RNA depth."
+      ],
+      "data_note": "The CBMC data come from GEO GSE100866 (Stoeckius et al., 2017). Offline reproduction uses derived results only. Neither the source count matrices nor barcode identifiers are bundled.",
+      "data_links": [
+        {
+          "label": "GEO: GSE100866",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866"
+        },
+        {
+          "label": "CITE-seq study",
+          "url": "https://doi.org/10.1038/nmeth.4380"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 28.1 (.csv)",
+          "path": "examples/figure-28-4/data/table_28_1.csv"
+        },
+        {
+          "label": "Table 28.2 (.csv)",
+          "path": "examples/figure-28-4/data/table_28_2.csv"
+        },
+        {
+          "label": "All 56 evaluations (.csv)",
+          "path": "examples/figure-28-4/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-28-4/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-28-4/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from GEO",
+      "recompute_note": "First run python -m pip install -r requirements-refit.txt in the extracted folder. Reanalysis downloads the two original archives, checks their hashes and fits all 14 settings. This can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Run full analysis"
+    },
+    {
+      "number": "28.5",
+      "slug": "figure-28-5",
+      "chapter": 28,
+      "chapter_title": "Single-Cell RNA-seq",
+      "title": "Sensitivity to RNA count thinning",
+      "summary": "Compare frozen and refitted feature pipelines after keeping RNA molecules with probabilities 0.50 and 0.25.",
+      "tags": [
+        "CBMC",
+        "GSE100866",
+        "single-cell RNA-seq",
+        "CITE-seq",
+        "thinning",
+        "robustness",
+        "neighbor retention",
+        "protein concordance"
+      ],
+      "stem": "figure_28_5",
+      "image": "assets/figure-28-5.png",
+      "width": 1092,
+      "height": 993,
+      "alt": "At both retention probabilities, refitting gene selection and PCA yields lower mean neighbor retention and protein concordance than freezing the original feature transformation.",
+      "caption": "Each point averages three independent thinnings of the same count matrix. The horizontal bars show one sample standard deviation, not donor-level confidence intervals. Both protocols refit the nonlinear displays.",
+      "facts": [
+        "2 retention probabilities",
+        "3 seeds each",
+        "2 feature pipelines"
+      ],
+      "notes": [
+        "At 25% retention, t-SNE keeps 14.8% of its initial neighbors with frozen preprocessing and 7.9% after refitting. The protein scores are 0.620 and 0.572.",
+        "The error bars represent sample standard deviations over three thinnings of the same matrix. They do not measure uncertainty across donors."
+      ],
+      "data_note": "The CBMC data come from GEO GSE100866 (Stoeckius et al., 2017). Offline reproduction uses derived results only. Neither the source count matrices nor barcode identifiers are bundled.",
+      "data_links": [
+        {
+          "label": "GEO: GSE100866",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866"
+        },
+        {
+          "label": "CITE-seq study",
+          "url": "https://doi.org/10.1038/nmeth.4380"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 28.1 (.csv)",
+          "path": "examples/figure-28-5/data/table_28_1.csv"
+        },
+        {
+          "label": "Table 28.2 (.csv)",
+          "path": "examples/figure-28-5/data/table_28_2.csv"
+        },
+        {
+          "label": "All 56 evaluations (.csv)",
+          "path": "examples/figure-28-5/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-28-5/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-28-5/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from GEO",
+      "recompute_note": "First run python -m pip install -r requirements-refit.txt in the extracted folder. Reanalysis downloads the two original archives, checks their hashes and fits all 14 settings. This can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Run full analysis"
     }
   ]
 }

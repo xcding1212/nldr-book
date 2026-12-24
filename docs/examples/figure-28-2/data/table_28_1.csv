@@ -1,0 +1,9 @@
+quantity,value
+matched_barcodes,8617
+excluded,614
+passing_qc,8003
+analyzed_cells,2500
+human_genes,20400
+selected_genes,2000
+input_pcs,30
+adt_channels,13

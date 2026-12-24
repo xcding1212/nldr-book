@@ -1,0 +1,737 @@
+{
+  "figure": "28.3",
+  "source": {
+    "accession": "GSE100866",
+    "source": "GEO supplementary files",
+    "files": {
+      "GSE100866_CBMC_8K_13AB_10X-RNA_umi.csv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100866/suppl/GSE100866_CBMC_8K_13AB_10X-RNA_umi.csv.gz",
+        "sha256": "21ef983d92d57ba7f5bccb524a1c588025f50dc62f2da21dffe968514d85a202",
+        "bytes": 14871517,
+        "retrieved_utc": "2026-10-25T17:52:12.647385+00:00"
+      },
+      "GSE100866_CBMC_8K_13AB_10X-ADT_umi.csv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100866/suppl/GSE100866_CBMC_8K_13AB_10X-ADT_umi.csv.gz",
+        "sha256": "ae986df44e403244963582973bfb2d70a8dde14797338f56fc606eab5cae2740",
+        "bytes": 194394,
+        "retrieved_utc": "2026-10-25T17:52:16.452883+00:00"
+      }
+    },
+    "original_paper_doi": "10.1038/nmeth.4380",
+    "tutorial": "https://satijalab.org/seurat/articles/multimodal_vignette",
+    "rights": "Publicly downloadable research data. No redistribution licence is inferred. Preserve attribution; share the downloader and checksums rather than republish raw files without confirming source terms."
+  },
+  "cohort": {
+    "source_cells": 8617,
+    "source_rna_features": 36280,
+    "human_genes": 20400,
+    "protein_channels": 13,
+    "qc_pass": 8003,
+    "analyzed_cells": 2500,
+    "selected_genes": 2000,
+    "pc_variance_fraction": 0.11839292425436743
+  },
+  "baselines": {
+    "protein_concordance": 0.6530981896228105,
+    "depth_only_concordance": 0.023079188546847054,
+    "protein_channels": 13,
+    "input_depth_r2": 0.6257565475246819
+  },
+  "settings": {
+    "human_fraction_min": 0.9,
+    "detected_min": 200,
+    "detected_max": 6000,
+    "mitochondrial_fraction_max": 0.2,
+    "max_cells": 2500,
+    "selection_seed": 29000,
+    "min_gene_cells": 3,
+    "variable_genes": 2000,
+    "mean_bins": 20,
+    "pcs": 30,
+    "pca_seed": 29001,
+    "embedding_seed": 29042,
+    "neighbors": 20,
+    "diffusion_scale_neighbor": 30,
+    "perplexity": 30.0,
+    "tsne_iterations": 1000,
+    "umap_neighbors": 30,
+    "umap_min_dist": 0.3,
+    "umap_epochs": 400,
+    "thinning_probabilities": [
+      0.5,
+      0.25
+    ],
+    "thinning_seeds": [
+      29100,
+      29101,
+      29102
+    ],
+    "depth_permutations": 10,
+    "protein_panels": [
+      "CD3",
+      "CD19",
+      "CD14"
+    ],
+    "rna_panels": [
+      "CD3E",
+      "CD19",
+      "CD14"
+    ],
+    "selection": "RNA only; no protein or annotation tuning",
+    "inference": "descriptive finite-sample diagnostics; not donor-level inference"
+  },
+  "software": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "umap-learn": "0.5.8",
+    "matplotlib": "3.10.8"
+  },
+  "scores": {
+    "primary": {
+      "PCA": {
+        "protein_concordance": 0.6116448657484909,
+        "depth_stratified_shuffle_mean": -0.042460219047648615,
+        "depth_stratified_shuffle_range": [
+          -0.04701309298235206,
+          -0.03709781675167288
+        ],
+        "primary_pc_retention": 0.08336,
+        "baseline_method_retention": 1.0,
+        "depth_linear_r2": 0.032773482746447646
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5721144569108526,
+        "depth_stratified_shuffle_mean": -0.03984613587798298,
+        "depth_stratified_shuffle_range": [
+          -0.04764042441669429,
+          -0.0356212602139087
+        ],
+        "primary_pc_retention": 0.08158000000000001,
+        "baseline_method_retention": 1.0,
+        "depth_linear_r2": 0.0030752465416311603
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6467819592732545,
+        "depth_stratified_shuffle_mean": -0.035683776076920797,
+        "depth_stratified_shuffle_range": [
+          -0.04084315472426078,
+          -0.02592282537432528
+        ],
+        "primary_pc_retention": 0.28426,
+        "baseline_method_retention": 1.0,
+        "depth_linear_r2": 0.05938223645205143
+      },
+      "UMAP": {
+        "protein_concordance": 0.6450641190242578,
+        "depth_stratified_shuffle_mean": -0.03644831037886749,
+        "depth_stratified_shuffle_range": [
+          -0.04356495738790081,
+          -0.02674089096970284
+        ],
+        "primary_pc_retention": 0.19282,
+        "baseline_method_retention": 1.0,
+        "depth_linear_r2": 0.10303251336206631
+      }
+    },
+    "unscaled": {
+      "PCA": {
+        "protein_concordance": 0.6067188687135898,
+        "depth_stratified_shuffle_mean": -0.04332932759230671,
+        "depth_stratified_shuffle_range": [
+          -0.047784092461374966,
+          -0.03661196456601069
+        ],
+        "primary_pc_retention": 0.07442,
+        "baseline_method_retention": 0.14622,
+        "depth_linear_r2": 0.047529330082172416
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.6018168752827819,
+        "depth_stratified_shuffle_mean": -0.03941528853420971,
+        "depth_stratified_shuffle_range": [
+          -0.043523653334662536,
+          -0.0323641497811243
+        ],
+        "primary_pc_retention": 0.082,
+        "baseline_method_retention": 0.07060000000000001,
+        "depth_linear_r2": 0.055389394925734026
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6532805892135586,
+        "depth_stratified_shuffle_mean": -0.03355514060180552,
+        "depth_stratified_shuffle_range": [
+          -0.036590374695292506,
+          -0.023328382928591698
+        ],
+        "primary_pc_retention": 0.1214,
+        "baseline_method_retention": 0.13116000000000003,
+        "depth_linear_r2": 0.06613034254084094
+      },
+      "UMAP": {
+        "protein_concordance": 0.6494211744846324,
+        "depth_stratified_shuffle_mean": -0.033633631562545466,
+        "depth_stratified_shuffle_range": [
+          -0.04342425281926668,
+          -0.029196550904215714
+        ],
+        "primary_pc_retention": 0.11424000000000001,
+        "baseline_method_retention": 0.13172,
+        "depth_linear_r2": 0.03448916785580303
+      }
+    },
+    "q0.5_29100_frozen": {
+      "PCA": {
+        "protein_concordance": 0.5800277335286563,
+        "depth_stratified_shuffle_mean": -0.04052652200377266,
+        "depth_stratified_shuffle_range": [
+          -0.04633912158753383,
+          -0.03528728820076435
+        ],
+        "primary_pc_retention": 0.0693,
+        "baseline_method_retention": 0.14987999999999999,
+        "depth_linear_r2": 0.030922692931050544
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5562111043914684,
+        "depth_stratified_shuffle_mean": -0.04291660044159752,
+        "depth_stratified_shuffle_range": [
+          -0.048618774047731725,
+          -0.035965199943777594
+        ],
+        "primary_pc_retention": 0.06858,
+        "baseline_method_retention": 0.12558000000000002,
+        "depth_linear_r2": 0.0013289664331042061
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6386675925310221,
+        "depth_stratified_shuffle_mean": -0.0343625564635378,
+        "depth_stratified_shuffle_range": [
+          -0.04147221973268622,
+          -0.025112462377602486
+        ],
+        "primary_pc_retention": 0.1983,
+        "baseline_method_retention": 0.20948000000000003,
+        "depth_linear_r2": 0.02168228814078177
+      },
+      "UMAP": {
+        "protein_concordance": 0.6267294989804646,
+        "depth_stratified_shuffle_mean": -0.03347488835205226,
+        "depth_stratified_shuffle_range": [
+          -0.04332945361423071,
+          -0.023703568404630462
+        ],
+        "primary_pc_retention": 0.1484,
+        "baseline_method_retention": 0.16258000000000003,
+        "depth_linear_r2": 0.06137459083533048
+      }
+    },
+    "q0.5_29100_refit": {
+      "PCA": {
+        "protein_concordance": 0.569261174085925,
+        "depth_stratified_shuffle_mean": -0.04092775694948123,
+        "depth_stratified_shuffle_range": [
+          -0.049328158947913196,
+          -0.033693452320040555
+        ],
+        "primary_pc_retention": 0.06285999999999999,
+        "baseline_method_retention": 0.0836,
+        "depth_linear_r2": 0.05850663503697007
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5457511135887565,
+        "depth_stratified_shuffle_mean": -0.04161054592117489,
+        "depth_stratified_shuffle_range": [
+          -0.05087151407089041,
+          -0.03391940841391453
+        ],
+        "primary_pc_retention": 0.0552,
+        "baseline_method_retention": 0.06146,
+        "depth_linear_r2": 0.00883107427516927
+      },
+      "t-SNE": {
+        "protein_concordance": 0.618966100311472,
+        "depth_stratified_shuffle_mean": -0.0340413671867978,
+        "depth_stratified_shuffle_range": [
+          -0.042387638158864746,
+          -0.024798090223143533
+        ],
+        "primary_pc_retention": 0.10218,
+        "baseline_method_retention": 0.1102,
+        "depth_linear_r2": 0.03371872325316971
+      },
+      "UMAP": {
+        "protein_concordance": 0.6084000188639029,
+        "depth_stratified_shuffle_mean": -0.0309697202382433,
+        "depth_stratified_shuffle_range": [
+          -0.036073537494471106,
+          -0.02274582141752176
+        ],
+        "primary_pc_retention": 0.09606,
+        "baseline_method_retention": 0.10548000000000002,
+        "depth_linear_r2": 0.1362119231171669
+      }
+    },
+    "q0.5_29101_frozen": {
+      "PCA": {
+        "protein_concordance": 0.5740985180936922,
+        "depth_stratified_shuffle_mean": -0.04234721189850706,
+        "depth_stratified_shuffle_range": [
+          -0.052047038718961616,
+          -0.03725276431889482
+        ],
+        "primary_pc_retention": 0.06856,
+        "baseline_method_retention": 0.1514,
+        "depth_linear_r2": 0.030466310679623576
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.553886241918547,
+        "depth_stratified_shuffle_mean": -0.03807472018416074,
+        "depth_stratified_shuffle_range": [
+          -0.04507079567946053,
+          -0.03060133724459189
+        ],
+        "primary_pc_retention": 0.0735,
+        "baseline_method_retention": 0.1287,
+        "depth_linear_r2": 0.0009175872345098535
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6402723255663934,
+        "depth_stratified_shuffle_mean": -0.03455474393954207,
+        "depth_stratified_shuffle_range": [
+          -0.03757057617965997,
+          -0.029336795864180143
+        ],
+        "primary_pc_retention": 0.19666,
+        "baseline_method_retention": 0.20504,
+        "depth_linear_r2": 0.08350839466280846
+      },
+      "UMAP": {
+        "protein_concordance": 0.6300331670364818,
+        "depth_stratified_shuffle_mean": -0.03199482613694227,
+        "depth_stratified_shuffle_range": [
+          -0.03740698676018153,
+          -0.026322877198898236
+        ],
+        "primary_pc_retention": 0.15132,
+        "baseline_method_retention": 0.18038,
+        "depth_linear_r2": 0.0027651646012618603
+      }
+    },
+    "q0.5_29101_refit": {
+      "PCA": {
+        "protein_concordance": 0.564569116331288,
+        "depth_stratified_shuffle_mean": -0.042363218405376796,
+        "depth_stratified_shuffle_range": [
+          -0.05056554073889162,
+          -0.03390788192105541
+        ],
+        "primary_pc_retention": 0.06544,
+        "baseline_method_retention": 0.0817,
+        "depth_linear_r2": 0.05555668478559472
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5364048826916296,
+        "depth_stratified_shuffle_mean": -0.0429799022405385,
+        "depth_stratified_shuffle_range": [
+          -0.05090043515506014,
+          -0.03553292225727352
+        ],
+        "primary_pc_retention": 0.056479999999999995,
+        "baseline_method_retention": 0.058820000000000004,
+        "depth_linear_r2": 0.00908202171590855
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6090681179025187,
+        "depth_stratified_shuffle_mean": -0.036464645792291646,
+        "depth_stratified_shuffle_range": [
+          -0.043638908729675845,
+          -0.033988385339729095
+        ],
+        "primary_pc_retention": 0.10314000000000001,
+        "baseline_method_retention": 0.11108000000000001,
+        "depth_linear_r2": 0.05539506537355443
+      },
+      "UMAP": {
+        "protein_concordance": 0.5991209611987843,
+        "depth_stratified_shuffle_mean": -0.03442264847215937,
+        "depth_stratified_shuffle_range": [
+          -0.043044767085985175,
+          -0.024477456615063328
+        ],
+        "primary_pc_retention": 0.09332,
+        "baseline_method_retention": 0.10474000000000001,
+        "depth_linear_r2": 0.056261455185719234
+      }
+    },
+    "q0.5_29102_frozen": {
+      "PCA": {
+        "protein_concordance": 0.5750153649864317,
+        "depth_stratified_shuffle_mean": -0.03992669685414453,
+        "depth_stratified_shuffle_range": [
+          -0.04664162286858261,
+          -0.030796376350887885
+        ],
+        "primary_pc_retention": 0.06777999999999999,
+        "baseline_method_retention": 0.14772000000000002,
+        "depth_linear_r2": 0.03035830786315652
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5591752798109308,
+        "depth_stratified_shuffle_mean": -0.040203964720476305,
+        "depth_stratified_shuffle_range": [
+          -0.04675286518336662,
+          -0.034283724784290905
+        ],
+        "primary_pc_retention": 0.07164000000000001,
+        "baseline_method_retention": 0.12188,
+        "depth_linear_r2": 0.0010233671888909557
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6343075745363702,
+        "depth_stratified_shuffle_mean": -0.03656947051555563,
+        "depth_stratified_shuffle_range": [
+          -0.04151833799187821,
+          -0.030640914217358366
+        ],
+        "primary_pc_retention": 0.19594,
+        "baseline_method_retention": 0.21023999999999995,
+        "depth_linear_r2": 0.06512980752024855
+      },
+      "UMAP": {
+        "protein_concordance": 0.620416809016993,
+        "depth_stratified_shuffle_mean": -0.03387370623274079,
+        "depth_stratified_shuffle_range": [
+          -0.03978777968700494,
+          -0.029523079758756933
+        ],
+        "primary_pc_retention": 0.15204,
+        "baseline_method_retention": 0.16921999999999998,
+        "depth_linear_r2": 0.04525657208095524
+      }
+    },
+    "q0.5_29102_refit": {
+      "PCA": {
+        "protein_concordance": 0.5740033914386925,
+        "depth_stratified_shuffle_mean": -0.04413670444481163,
+        "depth_stratified_shuffle_range": [
+          -0.04835129452401633,
+          -0.036554201673046495
+        ],
+        "primary_pc_retention": 0.06308000000000001,
+        "baseline_method_retention": 0.0861,
+        "depth_linear_r2": 0.05125654935386703
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5395504546392326,
+        "depth_stratified_shuffle_mean": -0.04441870867910738,
+        "depth_stratified_shuffle_range": [
+          -0.0507098385249473,
+          -0.037863261016362455
+        ],
+        "primary_pc_retention": 0.056420000000000005,
+        "baseline_method_retention": 0.06022,
+        "depth_linear_r2": 0.0064590360868416186
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6144818096743923,
+        "depth_stratified_shuffle_mean": -0.03442483751024261,
+        "depth_stratified_shuffle_range": [
+          -0.04020680872574341,
+          -0.025636671581749485
+        ],
+        "primary_pc_retention": 0.09886,
+        "baseline_method_retention": 0.10604000000000001,
+        "depth_linear_r2": 0.04588049398695393
+      },
+      "UMAP": {
+        "protein_concordance": 0.6072312301620258,
+        "depth_stratified_shuffle_mean": -0.02986460786602384,
+        "depth_stratified_shuffle_range": [
+          -0.04054556408085427,
+          -0.02066886239596137
+        ],
+        "primary_pc_retention": 0.09360000000000002,
+        "baseline_method_retention": 0.09885999999999999,
+        "depth_linear_r2": 0.11509726658700159
+      }
+    },
+    "q0.25_29100_frozen": {
+      "PCA": {
+        "protein_concordance": 0.528101637943264,
+        "depth_stratified_shuffle_mean": -0.040578835400272205,
+        "depth_stratified_shuffle_range": [
+          -0.050298397959383366,
+          -0.035247321914040904
+        ],
+        "primary_pc_retention": 0.057179999999999995,
+        "baseline_method_retention": 0.0875,
+        "depth_linear_r2": 0.029479215555914484
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5372259353105064,
+        "depth_stratified_shuffle_mean": -0.04008407917795051,
+        "depth_stratified_shuffle_range": [
+          -0.04514012737474196,
+          -0.032424024624135885
+        ],
+        "primary_pc_retention": 0.06634,
+        "baseline_method_retention": 0.07786,
+        "depth_linear_r2": 0.00040726008077729414
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6181832197367296,
+        "depth_stratified_shuffle_mean": -0.03534046905895766,
+        "depth_stratified_shuffle_range": [
+          -0.04230106433328676,
+          -0.0285892347746326
+        ],
+        "primary_pc_retention": 0.1392,
+        "baseline_method_retention": 0.14644000000000001,
+        "depth_linear_r2": 0.03393747783529011
+      },
+      "UMAP": {
+        "protein_concordance": 0.6029409085753896,
+        "depth_stratified_shuffle_mean": -0.03479281118846922,
+        "depth_stratified_shuffle_range": [
+          -0.04005134506123325,
+          -0.029647348051029112
+        ],
+        "primary_pc_retention": 0.11536000000000002,
+        "baseline_method_retention": 0.12372000000000002,
+        "depth_linear_r2": 0.04636740509673398
+      }
+    },
+    "q0.25_29100_refit": {
+      "PCA": {
+        "protein_concordance": 0.4760028029612669,
+        "depth_stratified_shuffle_mean": -0.03517746767984408,
+        "depth_stratified_shuffle_range": [
+          -0.04221717439336445,
+          -0.0292588026396643
+        ],
+        "primary_pc_retention": 0.048900000000000006,
+        "baseline_method_retention": 0.04922,
+        "depth_linear_r2": 0.19563375236170522
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.4901772266602417,
+        "depth_stratified_shuffle_mean": -0.04069248406429223,
+        "depth_stratified_shuffle_range": [
+          -0.0485295266436191,
+          -0.033255532884976846
+        ],
+        "primary_pc_retention": 0.04434,
+        "baseline_method_retention": 0.04158,
+        "depth_linear_r2": 0.010010524712365076
+      },
+      "t-SNE": {
+        "protein_concordance": 0.5702512268757131,
+        "depth_stratified_shuffle_mean": -0.032060211143494076,
+        "depth_stratified_shuffle_range": [
+          -0.03865740690489913,
+          -0.02754489229023597
+        ],
+        "primary_pc_retention": 0.0729,
+        "baseline_method_retention": 0.07954,
+        "depth_linear_r2": 0.2058811231791604
+      },
+      "UMAP": {
+        "protein_concordance": 0.5616188606222042,
+        "depth_stratified_shuffle_mean": -0.028185554399447043,
+        "depth_stratified_shuffle_range": [
+          -0.033233652022718746,
+          -0.02059734303471568
+        ],
+        "primary_pc_retention": 0.07088,
+        "baseline_method_retention": 0.0758,
+        "depth_linear_r2": 0.03676879901672547
+      }
+    },
+    "q0.25_29101_frozen": {
+      "PCA": {
+        "protein_concordance": 0.5381456165999784,
+        "depth_stratified_shuffle_mean": -0.040876242481405436,
+        "depth_stratified_shuffle_range": [
+          -0.046950915852809125,
+          -0.03621202458031533
+        ],
+        "primary_pc_retention": 0.05618000000000001,
+        "baseline_method_retention": 0.08834000000000002,
+        "depth_linear_r2": 0.03159476268844286
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5344644739987522,
+        "depth_stratified_shuffle_mean": -0.03974631632821622,
+        "depth_stratified_shuffle_range": [
+          -0.04757168586040353,
+          -0.0328042316646735
+        ],
+        "primary_pc_retention": 0.06298,
+        "baseline_method_retention": 0.07504,
+        "depth_linear_r2": 0.0002793915748254827
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6215703985197634,
+        "depth_stratified_shuffle_mean": -0.035111653854901934,
+        "depth_stratified_shuffle_range": [
+          -0.041416499067890654,
+          -0.024643389197895174
+        ],
+        "primary_pc_retention": 0.13804,
+        "baseline_method_retention": 0.1461,
+        "depth_linear_r2": 0.05168832356316455
+      },
+      "UMAP": {
+        "protein_concordance": 0.6015044507467018,
+        "depth_stratified_shuffle_mean": -0.03457054005636702,
+        "depth_stratified_shuffle_range": [
+          -0.04275232998418651,
+          -0.02114089729879158
+        ],
+        "primary_pc_retention": 0.1137,
+        "baseline_method_retention": 0.12182000000000003,
+        "depth_linear_r2": 0.07172730127425564
+      }
+    },
+    "q0.25_29101_refit": {
+      "PCA": {
+        "protein_concordance": 0.5004685050210702,
+        "depth_stratified_shuffle_mean": -0.03647767644054624,
+        "depth_stratified_shuffle_range": [
+          -0.042711472023090336,
+          -0.02793435880984378
+        ],
+        "primary_pc_retention": 0.05218,
+        "baseline_method_retention": 0.05176,
+        "depth_linear_r2": 0.16236080357089833
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.4808807480297789,
+        "depth_stratified_shuffle_mean": -0.04015674025177905,
+        "depth_stratified_shuffle_range": [
+          -0.049576947225181606,
+          -0.03445725800899037
+        ],
+        "primary_pc_retention": 0.04038,
+        "baseline_method_retention": 0.03826,
+        "depth_linear_r2": 0.016479754409525982
+      },
+      "t-SNE": {
+        "protein_concordance": 0.5730913750326396,
+        "depth_stratified_shuffle_mean": -0.027474412031941387,
+        "depth_stratified_shuffle_range": [
+          -0.03287676827389367,
+          -0.018906358039039898
+        ],
+        "primary_pc_retention": 0.07536,
+        "baseline_method_retention": 0.07926,
+        "depth_linear_r2": 0.1918710718422636
+      },
+      "UMAP": {
+        "protein_concordance": 0.5656341950926931,
+        "depth_stratified_shuffle_mean": -0.028537113706394134,
+        "depth_stratified_shuffle_range": [
+          -0.0327154935469992,
+          -0.023166155473458794
+        ],
+        "primary_pc_retention": 0.07338,
+        "baseline_method_retention": 0.07812000000000001,
+        "depth_linear_r2": 0.09900961375525852
+      }
+    },
+    "q0.25_29102_frozen": {
+      "PCA": {
+        "protein_concordance": 0.5278110839223875,
+        "depth_stratified_shuffle_mean": -0.04151760008415177,
+        "depth_stratified_shuffle_range": [
+          -0.04593556598141425,
+          -0.0361111403222033
+        ],
+        "primary_pc_retention": 0.056960000000000004,
+        "baseline_method_retention": 0.0856,
+        "depth_linear_r2": 0.0314651449106792
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.5423967350230159,
+        "depth_stratified_shuffle_mean": -0.04013544121897698,
+        "depth_stratified_shuffle_range": [
+          -0.04508122675582864,
+          -0.030736606213907783
+        ],
+        "primary_pc_retention": 0.06396,
+        "baseline_method_retention": 0.0744,
+        "depth_linear_r2": 0.0005091038512228252
+      },
+      "t-SNE": {
+        "protein_concordance": 0.6194115352008533,
+        "depth_stratified_shuffle_mean": -0.03570627783647639,
+        "depth_stratified_shuffle_range": [
+          -0.04809786182412267,
+          -0.03191695458634121
+        ],
+        "primary_pc_retention": 0.1421,
+        "baseline_method_retention": 0.15066,
+        "depth_linear_r2": 0.002574535213141771
+      },
+      "UMAP": {
+        "protein_concordance": 0.5987402384445217,
+        "depth_stratified_shuffle_mean": -0.03506465096396182,
+        "depth_stratified_shuffle_range": [
+          -0.04103345043255419,
+          -0.029326578084106377
+        ],
+        "primary_pc_retention": 0.11476000000000001,
+        "baseline_method_retention": 0.12108,
+        "depth_linear_r2": 0.058116840563293026
+      }
+    },
+    "q0.25_29102_refit": {
+      "PCA": {
+        "protein_concordance": 0.5086570676367763,
+        "depth_stratified_shuffle_mean": -0.036008096135768615,
+        "depth_stratified_shuffle_range": [
+          -0.04055017873997764,
+          -0.024553716844471267
+        ],
+        "primary_pc_retention": 0.051820000000000005,
+        "baseline_method_retention": 0.0505,
+        "depth_linear_r2": 0.1737283907170485
+      },
+      "Diffusion maps": {
+        "protein_concordance": 0.46757923634171344,
+        "depth_stratified_shuffle_mean": -0.039177344880030496,
+        "depth_stratified_shuffle_range": [
+          -0.04619391776483595,
+          -0.033181702817113454
+        ],
+        "primary_pc_retention": 0.0423,
+        "baseline_method_retention": 0.0393,
+        "depth_linear_r2": 0.017315374173562548
+      },
+      "t-SNE": {
+        "protein_concordance": 0.5731475960591775,
+        "depth_stratified_shuffle_mean": -0.03191560806236584,
+        "depth_stratified_shuffle_range": [
+          -0.037571875089217256,
+          -0.027256181754455135
+        ],
+        "primary_pc_retention": 0.07476000000000001,
+        "baseline_method_retention": 0.0783,
+        "depth_linear_r2": 0.16443105067802688
+      },
+      "UMAP": {
+        "protein_concordance": 0.5675319058636323,
+        "depth_stratified_shuffle_mean": -0.03057672111816343,
+        "depth_stratified_shuffle_range": [
+          -0.035875459600907926,
+          -0.022923649114369844
+        ],
+        "primary_pc_retention": 0.07017999999999999,
+        "baseline_method_retention": 0.07455999999999999,
+        "depth_linear_r2": 0.034663355307475996
+      }
+    }
+  },
+  "python": "3.12.14"
+}

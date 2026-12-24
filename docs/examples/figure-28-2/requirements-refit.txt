@@ -1,0 +1,4 @@
+-r requirements.txt
+scipy==1.17.1
+scikit-learn==1.8.0
+umap-learn==0.5.8

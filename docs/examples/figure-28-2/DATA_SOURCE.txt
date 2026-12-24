@@ -1,0 +1,14 @@
+Source: Stoeckius et al. (2017), Simultaneous epitope and transcriptome
+measurement in single cells. Nature Methods. https://doi.org/10.1038/nmeth.4380
+GEO GSE100866, cord blood mononuclear cells (CBMC), not PBMC 3K.
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866
+
+The CBMC RNA and ADT tables are matched by barcode. Only RNA determines
+the cohort, feature selection and embeddings. ADT profiles are used for
+evaluation, not independent donor replication or cell-type labels.
+The example redistributes neither the raw matrices nor barcode identifiers.
+Use the verified GEO downloads for a full local analysis. Public access does
+not imply permission to redistribute the original archives. Consult the
+source terms. Exact URLs and SHA-256 checksums are in data/experiment.json.
+
+Derived results: Xiucai Ding, book companion, Chapter 28.
