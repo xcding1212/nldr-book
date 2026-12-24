@@ -213,6 +213,33 @@ def check():
         "figure-21-3": ("figure_21_3", {"figure_21_3.py", "figure_21_3.ipynb", "requirements.txt",
                                      "README.txt", "DATA_SOURCE.txt", "data/bridge.npz", "data/bridge.json",
                                      "data/coordinates.csv", "data/graph_summary.csv"}),
+        "figure-22-1": ("figure_22_1", {
+            "figure_22_1.py",
+            "figure_22_1.ipynb",
+            "requirements.txt",
+            "README.txt",
+            "DATA_SOURCE.txt",
+            "data/spike.npz",
+            "data/spike.json",
+            "data/spike_runs.csv",
+            "data/spectrum.csv",
+        }),
+        "figure-22-2": ("figure_22_2", {
+            "figure_22_2.py",
+            "figure_22_2.ipynb",
+            "requirements.txt",
+            "README.txt",
+            "DATA_SOURCE.txt",
+            "data/circle.npz",
+            "data/circle.json",
+            "data/circle_runs.csv",
+            "data/coordinates.csv",
+            "table_22_1.py",
+            "table_22_1.ipynb",
+            "data/table_22_1.csv",
+            "data/population_runs.csv",
+            "data/population.npz",
+        }),
     }
     for folder, (stem, expected) in examples.items():
         assert folder in page.ids

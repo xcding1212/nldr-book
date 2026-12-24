@@ -1,0 +1,48 @@
+{
+  "seed": 22041,
+  "n": 600,
+  "p": 300,
+  "gamma": 0.5,
+  "replicates": 10,
+  "betas": [
+    0.2,
+    0.4,
+    0.6,
+    0.85,
+    1.2,
+    2.0,
+    4.0
+  ],
+  "threshold": 0.7071067811865476,
+  "median_top": [
+    2.845470908754154,
+    2.84860135329074,
+    2.8615969856225907,
+    2.88430729416727,
+    3.0932739393769193,
+    3.7544752179406435,
+    5.611312152030094
+  ],
+  "median_overlap": [
+    0.000826741633699862,
+    0.002067517899807475,
+    0.013976569277376179,
+    0.23220250308745605,
+    0.5057554721568902,
+    0.7084711719712982,
+    0.8626635293808589
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-22-1.png": "52157d40912af0acb68053c307c8994b195cd4fba7925f439a8296e22a7d8799",
+    "examples/figure-22-1/figure_22_1.py": "f87f4afe1e008b4a053f48a8efda0a560a963a363e20a164ad0a4d0acf969ed9",
+    "examples/figure-22-1/figure_22_1.ipynb": "71e80bb0da415db9393b48c513c6ce969138b50a7515940033fbd367e9af45f8",
+    "examples/figure-22-1/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-22-1/README.txt": "902d5707196048fc7a69ec9e97c1681c91080a471fb200f4c71c8753051f928e",
+    "examples/figure-22-1/DATA_SOURCE.txt": "a59ddb73b2b4373c45fb077eab8734ad84098d58d4d5b401edbd84b1fe99759f",
+    "examples/figure-22-1/data/spike.npz": "0c7f178a56887501b6b093f67b2dea1e0e3cdd86f8bb393e24eae01bcebaba82",
+    "examples/figure-22-1/data/spike.json": "966c45ee969753b9ce8c8ebe465f8a3060a7dde543ad01cae8f5e5e2112a4c68",
+    "examples/figure-22-1/data/spike_runs.csv": "586b82dcd43a70d7164e3b34b28e47af298c8f9729bd2c03f7e6f0a0651c16d8",
+    "examples/figure-22-1/data/spectrum.csv": "961d0de44440b2cc6d67fc82ed6d3137b6a48b2cc834107e90bda1da79e10643"
+  }
+}

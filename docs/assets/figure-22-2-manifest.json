@@ -1,0 +1,61 @@
+{
+  "seed": 22042,
+  "n": 300,
+  "tau": 1.2,
+  "bandwidth": 2.0,
+  "replicates": 6,
+  "max_residual": 8.465067379626207e-16,
+  "min_gap": 0.2881807847315337,
+  "dimensions": [
+    40,
+    160,
+    640
+  ],
+  "k": 12,
+  "display_dimension": 640,
+  "display_run": 1,
+  "measures": [
+    "affinity_error",
+    "operator_error",
+    "coordinate_loss",
+    "neighbor_loss"
+  ],
+  "medians": [
+    [
+      0.029275455919641112,
+      0.11620295887367971,
+      0.24245721069939286,
+      0.7887500000000001
+    ],
+    [
+      0.012750021897659006,
+      0.057756231968992114,
+      0.12270145755463165,
+      0.6980555555555555
+    ],
+    [
+      0.005669439873591708,
+      0.027904139426244208,
+      0.06103625083713622,
+      0.5941666666666666
+    ]
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-22-2.png": "bafd66284de9ead13b10a63da02e398cb63f7044d36bde7f20cc86b4f87757d7",
+    "examples/figure-22-2/figure_22_2.py": "c6f67fa060bd135ccbfe9721aa479e50258892a3f2ceb3768ba30e0fc4947551",
+    "examples/figure-22-2/figure_22_2.ipynb": "dbead4d2da38de4e15aa56d19dee5f11caf52fa0c328728a66b8e4393bd01231",
+    "examples/figure-22-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-22-2/README.txt": "4c9bf61016223d7d1a10b3127590004ac21d5a5589bf4eaa36a9b308c4b493db",
+    "examples/figure-22-2/DATA_SOURCE.txt": "f9abafa3bc60813ef0971aec7bc3d743736c9e81f43ae6deb9111df1eb285d07",
+    "examples/figure-22-2/data/circle.npz": "00768c624d5abbde9687a604de5278fe793e006c6f2ec7614a7419bec8f4408c",
+    "examples/figure-22-2/data/circle.json": "82d9137cd37ab8f35a7d37810506be6323b01c69d183ab82cb6d4dbcc5b49041",
+    "examples/figure-22-2/data/circle_runs.csv": "10ad83dfdbd61425ca46372be3948288aee7a5ac8ca7bcb373adf0f534c7cb72",
+    "examples/figure-22-2/data/coordinates.csv": "57dd236ae7127b17e1474dd4ec79aa4b50dec5fa41b0d816da1670defb594811",
+    "examples/figure-22-2/table_22_1.py": "0ace85bb71649429a3e0cb1b13003878081a06b7bced87bc4106c2c946e2cefc",
+    "examples/figure-22-2/table_22_1.ipynb": "0ae679996aa31b40f73738a863ac9a2d0fae49875c2b53966158b9c9d9fd7f6c",
+    "examples/figure-22-2/data/table_22_1.csv": "f107cf356ccf0e5e6951a85b8a4ed2393a45b72f6e917b5043cdb5c1396b1501",
+    "examples/figure-22-2/data/population_runs.csv": "fc99caf41b5c43f0354efc31593f6ac498e8a5a1b322432eb33d187fba9e8107",
+    "examples/figure-22-2/data/population.npz": "a7184e9aae2672485825eb35ff11934f40b32d8d4cfda8512ce16b4267b19332"
+  }
+}

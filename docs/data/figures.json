@@ -1683,6 +1683,100 @@
         {"label": "Observations, masks, graph weights and embeddings (.npz)", "path": "examples/figure-21-3/data/bridge.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "22.1",
+      "slug": "figure-22-1",
+      "chapter": 22,
+      "chapter_title": "High-Dimensional Asymptotics and Random Matrix Methods",
+      "title": "Spectral separation and loading recovery",
+      "summary": "Compare a pure-noise spectrum with the Marchenko-Pastur law, then see how the leading eigenvalue and loading respond to a rank-one covariance spike.",
+      "tags": [
+        "sample covariance",
+        "Marchenko-Pastur",
+        "Gaussian spike",
+        "PCA",
+        "squared overlap",
+        "detection",
+        "eigenvalue",
+        "phase transition"
+      ],
+      "stem": "figure_22_1",
+      "image": "assets/figure-22-1.png",
+      "width": 1391,
+      "height": 629,
+      "alt": "A pure-noise eigenvalue histogram follows the Marchenko-Pastur density. As spike strength increases, the largest eigenvalue rises above the noise edge and the squared overlap of the fitted and population loadings increases toward one.",
+      "caption": "The first panel uses a single pure-noise sample. Blue points show individual runs in the other two panels; diamonds show their medians. Dark curves are theoretical limits and the dashed lines mark the limiting threshold. Spike strength is on a logarithmic scale.",
+      "facts": [
+        "600 observations",
+        "300 variables",
+        "10 runs per strength"
+      ],
+      "notes": [
+        "All population eigenvalues equal one under pure noise, yet the sample eigenvalues spread over an interval. Its limiting upper edge here is about 2.914.",
+        "At a spike strength of 1.2 the median leading sample eigenvalue is 3.093, but the median squared overlap is only 0.506. A separated eigenvalue need not give a well-estimated direction.",
+        "The squared overlap compares feature-space loadings, not scores or manifold coordinates. Each run reuses a Gaussian array across strengths."
+      ],
+      "data_note": "Seed 22041. The simulation uses a known zero mean and divides the sample cross-product by 600. It generates one pure-noise sample and ten paired replicates at seven spike strengths. No external data are needed.",
+      "data_links": [],
+      "resource_links": [
+        {"label":"Sample eigenvalues, overlaps and limits (.csv)","path":"examples/figure-22-1/data/spike_runs.csv"},
+        {"label":"Pure-noise eigenvalues (.csv)","path":"examples/figure-22-1/data/spectrum.csv"},
+        {"label":"Settings and medians (.json)","path":"examples/figure-22-1/data/spike.json"},
+        {"label":"Simulation arrays (.npz)","path":"examples/figure-22-1/data/spike.npz"},
+        {"label":"Data definitions","path":"examples/figure-22-1/DATA_SOURCE.txt"}
+      ],
+      "recompute": false
+    },
+    {
+      "number": "22.2",
+      "slug": "figure-22-2",
+      "chapter": 22,
+      "chapter_title": "High-Dimensional Asymptotics and Random Matrix Methods",
+      "title": "Spectral recovery and local neighbors",
+      "summary": "Can a spectral fit trace a circle while losing most of its nearest neighbors? Compare two losses under fixed total noise energy. The download includes the PCA experiment for Table 22.1.",
+      "tags": [
+        "Gaussian kernel",
+        "circle",
+        "noise energy",
+        "spectral coordinates",
+        "neighbors",
+        "PCA",
+        "Table 22.1",
+        "signal scaling",
+        "bandwidth"
+      ],
+      "stem": "figure_22_2",
+      "image": "assets/figure-22-2.png",
+      "width": 1391,
+      "height": 629,
+      "alt": "Colored points lie close to a clean spectral curve at dimension 640. Median coordinate loss decreases from 0.242 to 0.061 while 12-neighbor loss remains 59.4% at dimension 640.",
+      "caption": "The first panel overlays an aligned noisy fit on the clean spectral fit for the same sample. Color denotes the generating angle. The other panels show six-run medians against dimension on a logarithmic scale. Coordinate loss is an RMS distance; neighbor loss is a fraction.",
+      "facts": [
+        "300 observations",
+        "3 dimensions",
+        "6 runs per dimension"
+      ],
+      "notes": [
+        "Noise variance per coordinate decreases as the ambient dimension grows. Total expected squared noise norm remains 1.44. The graph has no self-loops and uses a fixed Gaussian bandwidth.",
+        "The clean spectral fit is the coordinate target. Local loss instead compares the 12 nearest neighbors from noisy and clean input distances before spectral fitting.",
+        "For Table 22.1, run table_22_1.ipynb or python table_22_1.py in the extracted directory. This separate experiment fixes per-coordinate noise variance and compares raw inputs with three fitted principal components. Its notebook includes the bandwidth comparison."
+      ],
+      "data_note": "Seed 22042 generates the circle. Seed 22043 generates the separate two-population experiment with 240 observations, two signal scalings and three bandwidth multipliers. Neither angles nor labels are used to fit the graph.",
+      "data_links": [],
+      "resource_links": [
+        {"label":"Circle losses by dimension and run (.csv)","path":"examples/figure-22-2/data/circle_runs.csv"},
+        {"label":"Clean and aligned coordinates (.csv)","path":"examples/figure-22-2/data/coordinates.csv"},
+        {"label":"Circle settings and medians (.json)","path":"examples/figure-22-2/data/circle.json"},
+        {"label":"Circle arrays (.npz)","path":"examples/figure-22-2/data/circle.npz"},
+        {"label":"Table 22.1: median losses (.csv)","path":"examples/figure-22-2/data/table_22_1.csv"},
+        {"label":"Table 22.1 and bandwidth comparison (.ipynb)","path":"examples/figure-22-2/table_22_1.ipynb"},
+        {"label":"PCA experiment (.py)","path":"examples/figure-22-2/table_22_1.py"},
+        {"label":"All 216 population fits (.csv)","path":"examples/figure-22-2/data/population_runs.csv"},
+        {"label":"Population arrays (.npz)","path":"examples/figure-22-2/data/population.npz"},
+        {"label":"Data definitions","path":"examples/figure-22-2/DATA_SOURCE.txt"}
+      ],
+      "recompute": false
     }
   ]
 }

@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, and 21.1-21.3.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, 21.1-21.3, and 22.1-22.2.
 
 ## Website
 
@@ -621,6 +621,19 @@ and degree shares in `outputs/data/graph_summary.csv` against the retained
 and removed observations in `outputs/data/coordinates.csv`. To package
 the reviewed result, run
 `python tools/prepare_figure_21_3.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figures 22.1 and 22.2 and Table 22.1
+
+Install the requirements in the selected example directory and run
+`python figure_22_1.py --rgb` or `python figure_22_2.py --rgb` there.
+The latter package includes `table_22_1.py` and its executed notebook.
+Run `python table_22_1.py` beside `figure_22_2.py` to reproduce the
+four table rows and the supplementary bandwidth comparison.
+
+Package each approved image with
+`python tools/prepare_chapter_22.py --figure-dir PATH --preview PNG`.
+Use the original PNG name, `highdim_spike_calibration.png` or
+`highdim_circle.png`, to select the corresponding example.
 
 ## Updates
 

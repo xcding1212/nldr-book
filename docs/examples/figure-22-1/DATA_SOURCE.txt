@@ -1,0 +1,13 @@
+Simulation only, seed 22041. Sample size 600, dimension 300, noise
+variance one. The sample covariance uses the known zero mean and divisor
+600. One independent pure-noise array supplies the 300 eigenvalues in
+spectrum.csv, ordered from smallest to largest. The density is the
+Marchenko-Pastur law at aspect ratio 1/2.
+
+Each of ten new standard Gaussian matrices is reused across seven values
+of beta by multiplying the first column by sqrt(1+beta). In spike_runs.csv,
+top is the largest sample eigenvalue and overlap is the squared first
+component of its unit eigenvector. Limit columns are the asymptotic
+values for this covariance model. Run numbers start at one.
+spike.npz stores the pure spectrum, beta grid and both beta-by-run arrays.
+spike.json stores the settings, threshold and sample medians.

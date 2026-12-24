@@ -1,0 +1,31 @@
+Simulated data. Figure 22.2: seed 22042, n=300, p=40,160,640, six runs.
+Each run uses one clean circle at all dimensions. A random orthonormal
+frame embeds that circle. Independent isotropic Gaussian errors have
+variance 1.2^2/p per coordinate. W_ij = exp(-distance^2/2) with zero
+diagonal. Both fits remove only the global constant mode and use two
+right Markov eigenvectors, centered and scaled to RMS row norm one.
+
+circle_runs.csv: scaled affinity and normalized-operator errors in operator
+norm, coordinate RMS after orthogonal alignment, and fraction of 12 clean
+neighbors lost in the noisy input. coordinates.csv: angle in radians,
+clean target and aligned noisy fit at p=640 in run 1. circle.json records
+settings and medians; circle.npz contains the first display and errors
+in dimension, replicate, measure order. All runs are numbered from 1.
+
+Table 22.1: seed 22043, n=240, p=30,120,480, six runs. Standard normal
+noise, balanced groups. The signal is a random isometric image of
+(cos(theta), sin(theta), 0.9*label) scaled by 1.2 or 0.5*sqrt(p).
+Every fit uses three spectral coordinates. Bandwidth is q times the
+representation's median squared distance, q=0.25,1,4. Labels do not
+enter PCA or spectral fitting. In population_runs.csv, input loss uses
+the 12 nearest neighbors before the graph fit. Cross-group fraction uses
+directed 12-neighbor links after fitting. The oracle neighbor loss and
+PCA loading loss are diagnostics for a sample, repeated for both methods
+and all bandwidths, not additional independent observations. The spectral
+subspace uses symmetric eigenvectors; coordinate loss uses right
+eigenvectors, centered, RMS-normalized and orthogonally aligned.
+table_22_1.csv: medians at p=480 and q=1, reported as unrounded fractions
+or RMS losses. population.npz: losses axes are signal, p, q, method, run,
+measure (coordinate, subspace, cross-group). pca_errors uses signal, p,
+run. input_neighbor_errors uses signal, p, input (raw, PCA, oracle), run.
+Suffixes 0 and 1 on display arrays denote fixed and growing signals.
