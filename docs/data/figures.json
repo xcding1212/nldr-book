@@ -1619,6 +1619,38 @@
         {"label": "Clean angles, point clouds, embeddings and scores (.npz)", "path": "examples/figure-21-1/data/circle.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "21.2",
+      "slug": "figure-21-2",
+      "chapter": 21,
+      "chapter_title": "Noise, Uneven Sampling, and Robustness",
+      "title": "Normal and tangential noise on a circle",
+      "summary": "When does projecting onto a fitted local line help? Compare recovery of neighbors, tangent lines and spectral coordinates as the noise amplitude increases.",
+      "tags": ["normal noise", "tangential noise", "circle", "local-line projection", "denoising", "tangent error", "neighborhood loss", "spectral embedding", "robustness"],
+      "stem": "figure_21_2",
+      "image": "assets/figure-21-2.png",
+      "width": 1391,
+      "height": 691,
+      "alt": "Three plots show median 12-neighbor loss, tangent error and embedding loss against noise amplitude. Under normal noise, projection reduces the first two losses at positive amplitudes but can increase the third. The raw and projected tangential-noise curves almost coincide.",
+      "caption": "Each marker gives the median over six independent samples of 360 points. Blue denotes normal perturbations and orange denotes tangential perturbations. Filled circles and solid lines show raw observations. Open squares and dashed lines show one pass of local-line projection.",
+      "facts": ["6 independent samples", "6 noise amplitudes", "3 losses"],
+      "notes": [
+        "For each sample, the same clean points and random draws are used at every noise amplitude. Normal describes the perturbation direction, not a Gaussian distribution.",
+        "At amplitude 0.18 under normal noise, projection reduces median neighborhood loss from 26.6% to 8.4% and median tangent error from 0.191 to 0.096. Median embedding loss increases from 0.040 to 0.049.",
+        "At the same amplitude, the median neighborhood losses for tangential noise are 52.8% before projection and 52.9% after it. The markers nearly coincide because projecting onto a local line largely preserves displacements along that line.",
+        "Figure 21.1 displays one replicate. Here each marker summarizes six replicates, not a confidence interval or a convergence rate."
+      ],
+      "data_note": "Seed 21031 generates all six samples. Each fitted line uses 24 nearest other points. Neighborhood recovery is evaluated with 12 neighbors in the three-dimensional clouds. The code fits a separate Gaussian graph with bandwidth 0.22 to each cloud. No external data are needed.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Plotted medians (.csv)", "path": "examples/figure-21-2/data/medians.csv"},
+        {"label": "All replicate-level losses (.csv)", "path": "examples/figure-21-2/data/replicates.csv"},
+        {"label": "Experimental design and column definitions", "path": "examples/figure-21-2/DATA_SOURCE.txt"},
+        {"label": "Settings and spectral diagnostics (.json)", "path": "examples/figure-21-2/data/metrics.json"},
+        {"label": "Clean samples, noise directions and losses (.npz)", "path": "examples/figure-21-2/data/metrics.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

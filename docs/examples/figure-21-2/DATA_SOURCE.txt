@@ -1,0 +1,35 @@
+Figure 21.2. Synthetic paired circle experiment
+
+NumPy default_rng(21031) generates six independent samples of 360 points.
+Each clean point is Y=(cos(theta),sin(theta),0) with theta uniform on the
+circle. Draw U uniform on [-1,1] and phi uniform on [0,2 pi), independently.
+The normal step is U (cos(phi) Y + sin(phi) e3); the tangential step is
+U (-sin(theta),cos(theta),0). At amplitude sigma the observation equals
+Y plus sigma times its step. Within a replicate the draws are reused at
+all six amplitudes (0, 0.04, 0.08, 0.12, 0.18, 0.26). Normal describes
+the direction of the noise, not a Gaussian law.
+
+Each local line uses 24 nearest other observations from the original
+noisy cloud. All centers are projected once. Tangents for the evaluation
+are refitted separately in each raw or projected cloud.
+
+data/replicates.csv: direction, procedure, sigma, replicate (1 to 6), and
+three losses for each of the 144 condition-replicate combinations.
+data/medians.csv: one row per direction, procedure and amplitude; each
+loss is the median of the corresponding six replicate losses.
+
+loss_12nn: fraction of 4320 directed clean 12-neighbor memberships that
+are missing in the evaluated three-dimensional cloud. Plotted as a percent.
+tangent_loss: mean sine of the acute angle between the refitted line and
+the true tangent, equivalently the mean tangent-projector error.
+embedding_loss: root mean squared row discrepancy after centering, RMS
+normalization and orthogonal alignment of the two spectral coordinates
+to the similarly normalized clean planar coordinates. Use the first two
+nonconstant right Markov eigenvectors of a full Gaussian graph (h=0.22,
+zero diagonal, density exponent alpha=1).
+
+data/metrics.npz: amplitudes, clean samples, normal_step and tangent_step,
+and circle_errors indexed by direction, procedure, amplitude, replicate,
+and metric, in that order.
+data/metrics.json: seed, settings, index labels, median losses and spectral
+diagnostics. The median array omits the replicate axis.
