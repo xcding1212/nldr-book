@@ -1,0 +1,110 @@
+{
+  "seed": 21032,
+  "repetition": 0,
+  "scenario": 3,
+  "names": [
+    "Ordinary",
+    "Density-adjusted",
+    "Tangent-screened",
+    "Degree-trimmed"
+  ],
+  "metrics": {
+    "Ordinary": {
+      "components": 1,
+      "mixed_components": 1,
+      "rare_retained": 1.0,
+      "rare_largest_piece": 1.0,
+      "rare_stationary_mass": 0.11131080812720769,
+      "outlier_retained": 1.0
+    },
+    "Density-adjusted": {
+      "components": 1,
+      "mixed_components": 1,
+      "rare_retained": 1.0,
+      "rare_largest_piece": 1.0,
+      "rare_stationary_mass": 0.2270210756331672,
+      "outlier_retained": 1.0
+    },
+    "Tangent-screened": {
+      "components": 2,
+      "mixed_components": 0,
+      "rare_retained": 1.0,
+      "rare_largest_piece": 1.0,
+      "rare_stationary_mass": 0.23444486997835284,
+      "outlier_retained": 0.14285714285714285
+    },
+    "Degree-trimmed": {
+      "components": 1,
+      "mixed_components": 0,
+      "rare_retained": 0.0,
+      "rare_largest_piece": 0.0,
+      "rare_stationary_mass": 0.0,
+      "outlier_retained": 0.21428571428571427
+    }
+  },
+  "diagnostics": {
+    "Ordinary": {
+      "components": 1,
+      "eigenvalues": [
+        0.9986678149986836,
+        0.997824264129828,
+        0.9961095990972123
+      ],
+      "cutoff_gap": 0.0017146650326157475,
+      "solver_residual": 1.3641373456309444e-15
+    },
+    "Density-adjusted": {
+      "components": 1,
+      "eigenvalues": [
+        0.998888681801382,
+        0.9977079689978918,
+        0.995660138081893
+      ],
+      "cutoff_gap": 0.002047830915998805,
+      "solver_residual": 1.295527893167428e-15
+    },
+    "Tangent-screened": {
+      "components": 2,
+      "eigenvalues": [
+        1.0,
+        0.9978584492185982,
+        0.9976504049435913
+      ],
+      "cutoff_gap": 0.00020804427500697997,
+      "solver_residual": 3.2802671781674675e-15
+    },
+    "Degree-trimmed": {
+      "components": 1,
+      "eigenvalues": [
+        0.9979780013851487,
+        0.9976134986526481,
+        0.9920312860313543
+      ],
+      "cutoff_gap": 0.0055822126212938805,
+      "solver_residual": 1.1890466394116069e-15
+    }
+  },
+  "counts": {
+    "Ordinary": [
+      300,
+      60,
+      14
+    ],
+    "Density-adjusted": [
+      300,
+      60,
+      14
+    ],
+    "Tangent-screened": [
+      300,
+      60,
+      2
+    ],
+    "Degree-trimmed": [
+      298,
+      0,
+      3
+    ]
+  },
+  "n": 374
+}

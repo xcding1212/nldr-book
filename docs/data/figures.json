@@ -1651,6 +1651,38 @@
         {"label": "Clean samples, noise directions and losses (.npz)", "path": "examples/figure-21-2/data/metrics.npz"}
       ],
       "recompute": false
+    },
+    {
+      "number": "21.3",
+      "slug": "figure-21-3",
+      "chapter": 21,
+      "chapter_title": "Noise, Uneven Sampling, and Robustness",
+      "title": "Two populations joined by a bridge",
+      "summary": "Can a graph rule break a spurious connection without deleting the smaller population? Compare four graphs and their spectral coordinates on the same observations.",
+      "tags": ["graph connectivity", "rare population", "bridge", "tangent screening", "degree trimming", "density adjustment", "spectral embedding", "Table 21.1"],
+      "stem": "figure_21_3",
+      "image": "assets/figure-21-3.png",
+      "width": 1391,
+      "height": 645,
+      "alt": "Four graphs and their spectral embeddings. The ordinary and density-adjusted graphs connect both circles. Tangent screening retains both circles in separate components, while degree trimming removes the rare circle. In the screened embedding, the 60 rare points and two bridge points coincide.",
+      "caption": "The upper row shows edges between retained observations. Gray crosses mark removed observations. The lower row shows two spectral coordinates of each retained graph, with a separate scale per panel. Blue circles, gold diamonds and red circles identify the majority, rare and bridge observations for evaluation only.",
+      "facts": ["300 majority points", "60 rare points", "14 bridge points"],
+      "notes": [
+        "Density adjustment leaves the edges intact but increases the rare population's share of the total weighted degree from 11.1% to 22.7%.",
+        "Tangent screening retains all 60 rare observations and two bridge points in one component, separate from the majority. They occupy a single location in the two-coordinate display. The component is distinguishable, but its internal geometry is not.",
+        "Degree trimming leaves no mixed component because it removes the entire rare population. It retains 298 majority points and three bridge points.",
+        "The Table 21.1 download reports one replicate. The notebook reconstructs the table from the point records, using original group sizes as retention denominators."
+      ],
+      "data_note": "The first imbalanced, contaminated replicate uses seed 21032, replicate index 0 and design index 3. All four rules start with the same observed locations. The ordinary graph uses the union of 10-nearest-neighbor sets and Gaussian weights with bandwidth 0.35. No external data are required.",
+      "data_links": [],
+      "resource_links": [
+        {"label": "Table 21.1: component counts, retention and degree shares (.csv)", "path": "examples/figure-21-3/data/graph_summary.csv"},
+        {"label": "Point records and spectral coordinates (.csv)", "path": "examples/figure-21-3/data/coordinates.csv"},
+        {"label": "Simulation and column definitions", "path": "examples/figure-21-3/DATA_SOURCE.txt"},
+        {"label": "Graph metrics and spectral diagnostics (.json)", "path": "examples/figure-21-3/data/bridge.json"},
+        {"label": "Observations, masks, graph weights and embeddings (.npz)", "path": "examples/figure-21-3/data/bridge.npz"}
+      ],
+      "recompute": false
     }
   ]
 }

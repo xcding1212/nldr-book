@@ -1,0 +1,5 @@
+rule,components,mixed_components,majority_kept,rare_kept,bridge_kept,majority_total,rare_total,bridge_total,rare_degree_share
+Ordinary,1,1,300,60,14,300,60,14,0.11131080812720769
+Density-adjusted,1,1,300,60,14,300,60,14,0.2270210756331672
+Tangent-screened,2,0,300,60,2,300,60,14,0.23444486997835284
+Degree-trimmed,1,0,298,0,3,300,60,14,0.0

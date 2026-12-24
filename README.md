@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, and 21.1-21.2.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, and 21.1-21.3.
 
 ## Website
 
@@ -611,6 +611,16 @@ the paired circle experiment, the 144 replicate-level records in
 `outputs/data/replicates.csv` and the 72 plotted medians in
 `outputs/data/medians.csv`. To package the reviewed result, run
 `python tools/prepare_figure_21_2.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figure 21.3 and Table 21.1
+
+Install the requirements in `docs/examples/figure-21-3/` and run
+`python figure_21_3.py --rgb` in that directory. The script and notebook
+recreate the four graphs and embeddings. The notebook checks the counts
+and degree shares in `outputs/data/graph_summary.csv` against the retained
+and removed observations in `outputs/data/coordinates.csv`. To package
+the reviewed result, run
+`python tools/prepare_figure_21_3.py --figure-dir PATH --preview PNG`.
 
 ## Updates
 

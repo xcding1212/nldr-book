@@ -1,0 +1,34 @@
+Simulated data for Figure 21.3 and Table 21.1
+
+NumPy SeedSequence([21032, 0, 3]): first replicate, imbalanced with
+contamination. The two unit circles have centers (-1.7,0) and (1.7,0)
+and fixed sizes 300 and 60. The angle density is (1+0.5*cos(theta))/(2*pi).
+The 14 bridge points are equally spaced from -0.62 to 0.62 horizontally;
+their vertical coordinates are independent uniform draws on [-0.025,0.025].
+Colors and group classifications serve only to evaluate or display results.
+
+Graph order (zero-based array suffix):
+0 Ordinary: union 10-nearest-neighbor graph, Gaussian bandwidth 0.35, no loops.
+1 Density-adjusted: divide each weight by the product of endpoint degrees.
+2 Tangent-screened: starting from 1, keep edges within 35 degrees of both
+  locally fitted lines (12 other neighbors), then drop components of size <20.
+3 Degree-trimmed: starting from 1, keep vertices with at least 16 other
+  points strictly within radius 0.35, then drop components of size <20.
+
+Remove only the global constant eigenfunction. Center the two retained
+right Markov coordinates, choose deterministic signs, and normalize by a
+common RMS radius within each graph. The displays have different scales.
+No jitter is applied. Each procedure starts from the same observations.
+
+graph_summary.csv: one row per rule. A mixed connected component contains
+at least one majority and one rare observation. Counts use the original
+group totals. rare_degree_share is the fraction of total retained weighted
+degree belonging to the rare group, not the fraction of that group retained.
+coordinates.csv: one row per rule and original point (one-based ID).
+Retained is 0 or 1. Component numbers are one-based and specific to a rule;
+component, weighted degree and coordinates are blank for deleted vertices.
+bridge.npz: x, groups (0 majority, 1 rare, -1 bridge); mask_j indexes the
+original sample, weights_j and embedding_j follow the retained order.
+bridge.json: seed, scenario, counts, graph metrics and spectral diagnostics.
+rare_stationary_mass is the degree share used in the CSV. On a disconnected
+graph the degree law is invariant but not the unique invariant law.
