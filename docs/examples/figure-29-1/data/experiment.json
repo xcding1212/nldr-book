@@ -1,0 +1,776 @@
+{
+  "figure": "29.1",
+  "source": {
+    "original_paper_doi": "10.1038/s41593-020-00787-0",
+    "repository_commit": "044446d6bd8fc154aa74f7be62ec67effb1ec376",
+    "sections": [
+      "151673",
+      "151507"
+    ],
+    "files": {
+      "study_readme.md": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/README.md",
+        "bytes": 26309,
+        "sha256": "99bfdf9693f175b6ab9d099d7734e8dfbfe2b6595650f41f6bda4ce61169529e",
+        "retrieved_utc": "2026-10-25T21:16:05.731453+00:00"
+      },
+      "sample_metrics.tsv": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/Analysis/visium_dlpfc_pilot_sample_metrics.tsv",
+        "bytes": 3355,
+        "sha256": "950dd0c64da4faeeee1d0899be3b1ab3e73ce6202423db48c9194327991edffa",
+        "retrieved_utc": "2026-10-25T21:16:05.976268+00:00"
+      },
+      "151673_counts.h5": {
+        "url": "https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151673_filtered_feature_bc_matrix.h5",
+        "bytes": 12887164,
+        "sha256": "216e8010e1c313925afa0f174207da7c8947497c960e81b07edbd16176460413",
+        "retrieved_utc": "2026-10-25T21:16:16.504190+00:00"
+      },
+      "151673_positions.csv": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151673/tissue_positions_list.txt",
+        "bytes": 186583,
+        "sha256": "c1ce0eafc855982bb2a9773f147ce6c5aef68dfd06600caa8a7e7a0e6f7cc5e8",
+        "retrieved_utc": "2026-10-25T21:16:16.869625+00:00"
+      },
+      "151673_scalefactors.json": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151673/scalefactors_json.json",
+        "bytes": 162,
+        "sha256": "91c4beb9ca8145855a6a6df0a00eda6541931fc12d82d09cf8f01c9c15179dbc",
+        "retrieved_utc": "2026-10-25T21:16:17.145312+00:00"
+      },
+      "151673_histology.png": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151673/tissue_lowres_image.png",
+        "bytes": 483861,
+        "sha256": "2ca692ceb00b205bd2f75182935a018753b08c63fbba7e142fd154db22547fcf",
+        "retrieved_utc": "2026-10-25T21:16:17.589025+00:00"
+      },
+      "151673_annotations.csv": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/outputs/SpatialDE_clustering/cluster_labels_151673.csv",
+        "bytes": 281504,
+        "sha256": "06515f62352228f706a39b75ad89584c1d3353bcf57b57dc695cf20a65f5e808",
+        "retrieved_utc": "2026-10-25T21:16:17.956839+00:00"
+      },
+      "151507_counts.h5": {
+        "url": "https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151507_filtered_feature_bc_matrix.h5",
+        "bytes": 10239582,
+        "sha256": "686521ab02a68dfdd810c3cde26daea2257d016c8047859877ffb8c7ac5bdd01",
+        "retrieved_utc": "2026-10-25T21:16:26.789074+00:00"
+      },
+      "151507_positions.csv": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151507/tissue_positions_list.txt",
+        "bytes": 186265,
+        "sha256": "5c5be4dcd51c914bad02634f1ed2d96bd0c200ae487e236f644d94ded983efd0",
+        "retrieved_utc": "2026-10-25T21:16:27.266266+00:00"
+      },
+      "151507_scalefactors.json": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151507/scalefactors_json.json",
+        "bytes": 163,
+        "sha256": "0831c11047ae9acb6eaa281ef9ed89554252b8527f5e2a2ab1208de6fbd82119",
+        "retrieved_utc": "2026-10-25T21:16:27.556404+00:00"
+      },
+      "151507_histology.png": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151507/tissue_lowres_image.png",
+        "bytes": 503168,
+        "sha256": "765469a4a4913f7e64bb4b824b216a424ac0c795fc338decc8194808c12aef5b",
+        "retrieved_utc": "2026-10-25T21:16:28.051635+00:00"
+      },
+      "151507_annotations.csv": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/outputs/SpatialDE_clustering/cluster_labels_151507.csv",
+        "bytes": 328246,
+        "sha256": "7642361075d3ae1f621bff9e1f306b1c9aa11fe51b033b62c746c7634562f48b",
+        "retrieved_utc": "2026-10-25T21:16:28.440641+00:00"
+      },
+      "HumanPilot_LICENSE": {
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/LICENSE",
+        "bytes": 8946,
+        "sha256": "f1f9247fa8807679e8efecdf8e930421bc2e46ccf761c97c32653e954972f3c3",
+        "retrieved_utc": "2026-10-25T21:44:16.332720+00:00"
+      }
+    },
+    "rights": "Public access is not treated as a new redistribution licence. Preserve attribution and check source terms before republishing archives or histology images."
+  },
+  "audit": {
+    "151673": {
+      "source_spots": 3639,
+      "retained_spots": 3631,
+      "annotated_spots": 3603,
+      "training_genes": 26772,
+      "reserved_genes": 6766,
+      "evaluation_genes": 200,
+      "selected_training_genes": 2000,
+      "pca_variance_fraction": 0.06791253316905405,
+      "donor": "Br8100",
+      "reference_layer_counts": {
+        "L1": 271,
+        "L2": 252,
+        "L3": 988,
+        "L4": 218,
+        "L5": 671,
+        "L6": 690,
+        "WM": 513
+      },
+      "unassigned_reference": 28
+    },
+    "151507": {
+      "source_spots": 4226,
+      "retained_spots": 4180,
+      "annotated_spots": 4175,
+      "training_genes": 26772,
+      "reserved_genes": 6766,
+      "evaluation_genes": 200,
+      "selected_training_genes": 2000,
+      "pca_variance_fraction": 0.0481546246699357,
+      "donor": "Br5292",
+      "reference_layer_counts": {
+        "L1": 806,
+        "L2": 305,
+        "L3": 1203,
+        "L4": 360,
+        "L5": 672,
+        "L6": 486,
+        "WM": 343
+      },
+      "unassigned_reference": 5
+    }
+  },
+  "software": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "h5py": "3.16.0",
+    "matplotlib": "3.10.8"
+  },
+  "python": "3.12.14",
+  "scores": {
+    "151673": {
+      "pca": {
+        "5": {
+          "boundary_separation": 0.4694835680751174,
+          "interior_splitting": 0.43513053916174854,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04637507994242728,
+          "annotation_ari": 0.18496153177967614
+        },
+        "10": {
+          "boundary_separation": 0.4704225352112676,
+          "interior_splitting": 0.4265279583875163,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.045725756294722066,
+          "annotation_ari": 0.19430107848882316
+        },
+        "20": {
+          "boundary_separation": 0.4225352112676056,
+          "interior_splitting": 0.41392417725317593,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04356478274637255,
+          "annotation_ari": 0.17054473076152937
+        }
+      },
+      "eta0_ks6": {
+        "5": {
+          "boundary_separation": 0.48826291079812206,
+          "interior_splitting": 0.4759427828348505,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.040219929675689325,
+          "annotation_ari": 0.16111787605283506
+        },
+        "10": {
+          "boundary_separation": 0.47136150234741786,
+          "interior_splitting": 0.45023507052115636,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.040653486865834844,
+          "annotation_ari": 0.173837679432338
+        },
+        "20": {
+          "boundary_separation": 0.40938967136150234,
+          "interior_splitting": 0.4196258877663299,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04178663852142032,
+          "annotation_ari": 0.16169667654472672
+        }
+      },
+      "eta0.25_ks6": {
+        "5": {
+          "boundary_separation": 0.3173708920187793,
+          "interior_splitting": 0.2707812343703111,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04471441423569135,
+          "annotation_ari": 0.22918707622669385
+        },
+        "10": {
+          "boundary_separation": 0.25727699530516435,
+          "interior_splitting": 0.25057517255176553,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04640838270156245,
+          "annotation_ari": 0.23541258925415662
+        },
+        "20": {
+          "boundary_separation": 0.28075117370892017,
+          "interior_splitting": 0.2444733420026008,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.0484040043599162,
+          "annotation_ari": 0.21991208351314978
+        }
+      },
+      "eta0.5_ks6": {
+        "5": {
+          "boundary_separation": 0.18873239436619718,
+          "interior_splitting": 0.13143943182954887,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04395618855942088,
+          "annotation_ari": 0.2823124310990599
+        },
+        "10": {
+          "boundary_separation": 0.11737089201877934,
+          "interior_splitting": 0.10263078923677103,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.045940867824552825,
+          "annotation_ari": 0.21998756921244386
+        },
+        "20": {
+          "boundary_separation": 0.17464788732394365,
+          "interior_splitting": 0.10943282984895468,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.0474392985171028,
+          "annotation_ari": 0.25144685609262857
+        }
+      },
+      "eta0.75_ks6": {
+        "5": {
+          "boundary_separation": 0.07793427230046948,
+          "interior_splitting": 0.05281584475342603,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04170433263550237,
+          "annotation_ari": 0.22063108918824947
+        },
+        "10": {
+          "boundary_separation": 0.10985915492957747,
+          "interior_splitting": 0.04711413424027208,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.044252624914376745,
+          "annotation_ari": 0.23045733543029134
+        },
+        "20": {
+          "boundary_separation": 0.08450704225352113,
+          "interior_splitting": 0.049614884465339605,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04370731552996093,
+          "annotation_ari": 0.22311599103625898
+        }
+      },
+      "eta1_ks6": {
+        "5": {
+          "boundary_separation": 0.03568075117370892,
+          "interior_splitting": 0.03841152345703711,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.03936368882435981,
+          "annotation_ari": 0.2537071433886646
+        },
+        "10": {
+          "boundary_separation": 0.04131455399061033,
+          "interior_splitting": 0.0373111933580074,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.03975341609285901,
+          "annotation_ari": 0.2075249318221555
+        },
+        "20": {
+          "boundary_separation": 0.04225352112676056,
+          "interior_splitting": 0.04061218365509653,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.040705690929811356,
+          "annotation_ari": 0.19235278326842575
+        }
+      },
+      "eta0.5_ks4": {
+        "5": {
+          "boundary_separation": 0.2084507042253521,
+          "interior_splitting": 0.1492447734320296,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.044409685691100195,
+          "annotation_ari": 0.26729430960122674
+        },
+        "10": {
+          "boundary_separation": 0.1136150234741784,
+          "interior_splitting": 0.112333700110033,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.046084920069845825,
+          "annotation_ari": 0.20111718430310382
+        },
+        "20": {
+          "boundary_separation": 0.10422535211267606,
+          "interior_splitting": 0.09282784835450635,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04627219635624903,
+          "annotation_ari": 0.1787981559268785
+        }
+      },
+      "eta0.5_ks12": {
+        "5": {
+          "boundary_separation": 0.18309859154929578,
+          "interior_splitting": 0.12413724117235171,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.044463536757253654,
+          "annotation_ari": 0.28565443047910755
+        },
+        "10": {
+          "boundary_separation": 0.1812206572769953,
+          "interior_splitting": 0.10223066920076022,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.047066899148063765,
+          "annotation_ari": 0.2911230543023914
+        },
+        "20": {
+          "boundary_separation": 0.15868544600938966,
+          "interior_splitting": 0.09622886866059818,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": 0.04630397096220402,
+          "annotation_ari": 0.30673585908629186
+        }
+      },
+      "permuted30090": {
+        "5": {
+          "boundary_separation": 0.2084507042253521,
+          "interior_splitting": 0.22516755026507954,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.011888918695005605,
+          "annotation_ari": 0.08796405177729323
+        },
+        "10": {
+          "boundary_separation": 0.0863849765258216,
+          "interior_splitting": 0.0874262278683605,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.004245497253263909,
+          "annotation_ari": 0.0012408309605548764
+        },
+        "20": {
+          "boundary_separation": 0.2403755868544601,
+          "interior_splitting": 0.25377613283985195,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.003160243119591144,
+          "annotation_ari": 0.09407369018340915
+        }
+      },
+      "permuted30091": {
+        "5": {
+          "boundary_separation": 0.2291079812206573,
+          "interior_splitting": 0.27058117435230566,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.006470963576866094,
+          "annotation_ari": 0.09862487801535211
+        },
+        "10": {
+          "boundary_separation": 0.2375586854460094,
+          "interior_splitting": 0.27408222466740023,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.0032644096216854247,
+          "annotation_ari": 0.09539849857668974
+        },
+        "20": {
+          "boundary_separation": 0.24413145539906103,
+          "interior_splitting": 0.28358507552265677,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.0022332226370124207,
+          "annotation_ari": 0.0937359391107625
+        }
+      },
+      "permuted30092": {
+        "5": {
+          "boundary_separation": 0.4516431924882629,
+          "interior_splitting": 0.48034410323096927,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.009040832194537527,
+          "annotation_ari": 0.07811693470438885
+        },
+        "10": {
+          "boundary_separation": 0.2403755868544601,
+          "interior_splitting": 0.2514754426327898,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.003886275887334131,
+          "annotation_ari": 0.08392425564592267
+        },
+        "20": {
+          "boundary_separation": 0.2431924882629108,
+          "interior_splitting": 0.26297889366810046,
+          "boundary_edges": 1065,
+          "interior_edges": 9997,
+          "reserved_gene_concordance": -0.002456393365452594,
+          "annotation_ari": 0.06230520504687971
+        }
+      }
+    },
+    "151507": {
+      "pca": {
+        "5": {
+          "boundary_separation": 0.5651731160896131,
+          "interior_splitting": 0.48270320561617186,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.009642230821056634,
+          "annotation_ari": 0.21792208756584908
+        },
+        "10": {
+          "boundary_separation": 0.5621181262729125,
+          "interior_splitting": 0.47678254250190305,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.009280495568248807,
+          "annotation_ari": 0.21375526654029137
+        },
+        "20": {
+          "boundary_separation": 0.5570264765784114,
+          "interior_splitting": 0.47348388733823904,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.005995364565016473,
+          "annotation_ari": 0.2151221845900579
+        }
+      },
+      "eta0_ks6": {
+        "5": {
+          "boundary_separation": 0.5794297352342159,
+          "interior_splitting": 0.5106994840565,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.006077596865950565,
+          "annotation_ari": 0.184136273990657
+        },
+        "10": {
+          "boundary_separation": 0.5142566191446029,
+          "interior_splitting": 0.46460289266683585,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.00638058753106136,
+          "annotation_ari": 0.18029990803540644
+        },
+        "20": {
+          "boundary_separation": 0.4979633401221996,
+          "interior_splitting": 0.4486171022583101,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.0060644150549098086,
+          "annotation_ari": 0.1796108969775507
+        }
+      },
+      "eta0.25_ks6": {
+        "5": {
+          "boundary_separation": 0.40835030549898166,
+          "interior_splitting": 0.325044404973357,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.011388078975486458,
+          "annotation_ari": 0.22014928268136738
+        },
+        "10": {
+          "boundary_separation": 0.2780040733197556,
+          "interior_splitting": 0.20290958301615494,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.012789954828329729,
+          "annotation_ari": 0.23798688857238157
+        },
+        "20": {
+          "boundary_separation": 0.26782077393075354,
+          "interior_splitting": 0.20130254588513913,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.012799945711514523,
+          "annotation_ari": 0.23040488155004382
+        }
+      },
+      "eta0.5_ks6": {
+        "5": {
+          "boundary_separation": 0.16191446028513237,
+          "interior_splitting": 0.13972764949674363,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.010732312999653543,
+          "annotation_ari": 0.28971255750814856
+        },
+        "10": {
+          "boundary_separation": 0.14867617107942974,
+          "interior_splitting": 0.108348134991119,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.01120198087010189,
+          "annotation_ari": 0.18357356391273527
+        },
+        "20": {
+          "boundary_separation": 0.14663951120162932,
+          "interior_splitting": 0.09972088302461304,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.011888058547322921,
+          "annotation_ari": 0.20604920802483487
+        }
+      },
+      "eta0.75_ks6": {
+        "5": {
+          "boundary_separation": 0.10896130346232179,
+          "interior_splitting": 0.08483464433730864,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.007782779257192165,
+          "annotation_ari": 0.25361563356406286
+        },
+        "10": {
+          "boundary_separation": 0.08655804480651731,
+          "interior_splitting": 0.05176351179903578,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.00953104034834915,
+          "annotation_ari": 0.19578604745993547
+        },
+        "20": {
+          "boundary_separation": 0.07331975560081466,
+          "interior_splitting": 0.07037131015816629,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.009297658636433575,
+          "annotation_ari": 0.3007669433179965
+        }
+      },
+      "eta1_ks6": {
+        "5": {
+          "boundary_separation": 0.0274949083503055,
+          "interior_splitting": 0.03535481688234796,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.005104195855922136,
+          "annotation_ari": 0.24111019972644124
+        },
+        "10": {
+          "boundary_separation": 0.032586558044806514,
+          "interior_splitting": 0.035777721390510026,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.006163172682886495,
+          "annotation_ari": 0.22729403532318848
+        },
+        "20": {
+          "boundary_separation": 0.031568228105906315,
+          "interior_splitting": 0.04026050917702783,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.006773810593899711,
+          "annotation_ari": 0.16019531344533625
+        }
+      },
+      "eta0.5_ks4": {
+        "5": {
+          "boundary_separation": 0.1945010183299389,
+          "interior_splitting": 0.1519918802334433,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.010221339760690496,
+          "annotation_ari": 0.29304232516322587
+        },
+        "10": {
+          "boundary_separation": 0.16395112016293278,
+          "interior_splitting": 0.11291550367926922,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.010911998953819946,
+          "annotation_ari": 0.20465836542210947
+        },
+        "20": {
+          "boundary_separation": 0.1670061099796334,
+          "interior_splitting": 0.09921339761481858,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.01136454052384696,
+          "annotation_ari": 0.26273060474786486
+        }
+      },
+      "eta0.5_ks12": {
+        "5": {
+          "boundary_separation": 0.19144602851323828,
+          "interior_splitting": 0.1430263046604077,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.0107790790460611,
+          "annotation_ari": 0.2851225842623608
+        },
+        "10": {
+          "boundary_separation": 0.16089613034623218,
+          "interior_splitting": 0.0919394400744312,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.011659994816740148,
+          "annotation_ari": 0.25843088263037783
+        },
+        "20": {
+          "boundary_separation": 0.12525458248472504,
+          "interior_splitting": 0.07975979023936396,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": 0.012048231883847144,
+          "annotation_ari": 0.30319848762263707
+        }
+      },
+      "permuted30090": {
+        "5": {
+          "boundary_separation": 0.48065173116089616,
+          "interior_splitting": 0.4443880571766895,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.030019217982953962,
+          "annotation_ari": 0.0437833064720153
+        },
+        "10": {
+          "boundary_separation": 0.0835030549898167,
+          "interior_splitting": 0.0689334348304153,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.02623344778097733,
+          "annotation_ari": 0.0017098891457425045
+        },
+        "20": {
+          "boundary_separation": 0.051934826883910386,
+          "interior_splitting": 0.0504102173729172,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.026519426827693968,
+          "annotation_ari": 0.0013452195283802234
+        }
+      },
+      "permuted30091": {
+        "5": {
+          "boundary_separation": 0.5193482688391039,
+          "interior_splitting": 0.47136936479742875,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.03376563186307467,
+          "annotation_ari": 0.02596304386115494
+        },
+        "10": {
+          "boundary_separation": 0.07433808553971487,
+          "interior_splitting": 0.07087879556796076,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.0278229832833246,
+          "annotation_ari": 0.0013169359074981944
+        },
+        "20": {
+          "boundary_separation": 0.12016293279022404,
+          "interior_splitting": 0.10860187769601624,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.026750895562615673,
+          "annotation_ari": 0.0012306514687947313
+        }
+      },
+      "permuted30092": {
+        "5": {
+          "boundary_separation": 0.49490835030549896,
+          "interior_splitting": 0.46037384758521527,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.03236557077825539,
+          "annotation_ari": 0.03235670050791802
+        },
+        "10": {
+          "boundary_separation": 0.0824847250509165,
+          "interior_splitting": 0.08128224646874736,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.02901011265571742,
+          "annotation_ari": 0.0018780314532832354
+        },
+        "20": {
+          "boundary_separation": 0.054989816700611,
+          "interior_splitting": 0.05091770278271166,
+          "boundary_edges": 982,
+          "interior_edges": 11823,
+          "reserved_gene_concordance": -0.02627281590801518,
+          "annotation_ari": 0.0015928883214877646
+        }
+      }
+    }
+  },
+  "specification": {
+    "min_training_umi": 500,
+    "min_training_genes": 200,
+    "max_training_mito_fraction": 0.5,
+    "reserved_modulus": 5,
+    "reserved_residue": 0,
+    "reserved_markers": [
+      "MOBP",
+      "PCP4",
+      "SNAP25"
+    ],
+    "normalization_scale": 10000,
+    "variable_genes": 2000,
+    "input_pcs": 30,
+    "pca_seed": 30001,
+    "expression_neighbors": 20,
+    "spatial_neighbors": [
+      4,
+      6,
+      12
+    ],
+    "primary_spatial_neighbors": 6,
+    "spatial_weights": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "primary_weight": 0.5,
+    "dimensions": [
+      5,
+      10,
+      20
+    ],
+    "primary_dimension": 10,
+    "eigensolver_seed": 30041,
+    "eigensolver_tolerance": 1e-08,
+    "clusters": 7,
+    "kmeans_seed": 30047,
+    "kmeans_starts": 20,
+    "kmeans_iterations": 300,
+    "kmeans_tolerance": 0.0001,
+    "evaluation_neighbors": 20,
+    "evaluated_reserved_genes": 200,
+    "reserved_gene_min_detection": 20,
+    "position_permutation_seeds": [
+      30090,
+      30091,
+      30092
+    ],
+    "selection": "Fixed settings; no layer or reserved-gene guided fit selection",
+    "inference": "Descriptive section-level comparisons, not spot-independent donor inference"
+  }
+}

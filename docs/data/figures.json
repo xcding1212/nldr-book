@@ -2834,6 +2834,344 @@
       "recompute_heading": "Recompute from GEO",
       "recompute_note": "First run python -m pip install -r requirements-refit.txt in the extracted folder. Reanalysis downloads the two original archives, checks their hashes and fits all 14 settings. This can take several minutes. Numerical libraries can affect fitted coordinates.",
       "recompute_command_label": "Run full analysis"
+    },
+    {
+      "number": "29.1",
+      "slug": "figure-29-1",
+      "chapter": 29,
+      "chapter_title": "Spatial Transcriptomics",
+      "title": "Tissue morphology and molecular measurements",
+      "summary": "Compare the same field of view in histology, RNA depth, cortical annotations and expression of a reserved gene.",
+      "tags": [
+        "DLPFC",
+        "HumanPilot",
+        "histology",
+        "MOBP",
+        "Visium",
+        "Table 29.1"
+      ],
+      "stem": "figure_29_1",
+      "image": "assets/figure-29-1.png",
+      "width": 1092,
+      "height": 1125,
+      "alt": "Tissue and spot maps for section 151673. Strong MOBP expression in the lower left coincides with much of the published white matter.",
+      "caption": "UMI counts use only the training genes. The held-out MOBP expression is log-normalized using the training library. Gray marks spots without a published annotation.",
+      "facts": [
+        "Section 151673",
+        "3,631 retained spots",
+        "6,766 reserved genes"
+      ],
+      "notes": [
+        "Read each panel at the same tissue location. WM means white matter; L1 to L6 are cortical layers.",
+        "The histology panel comes from the HumanPilot study. Redrawing this panel retrieves its original image and verifies the published package checksum."
+      ],
+      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. The script downloads the original histology image on first use and checks its SHA-256 digest. Source matrices and barcodes are not bundled.",
+      "data_links": [
+        {
+          "label": "HumanPilot study files",
+          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+        },
+        {
+          "label": "DLPFC study",
+          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 29.1 (.csv)",
+          "path": "examples/figure-29-1/data/table_29_1.csv"
+        },
+        {
+          "label": "Table 29.2 (.csv)",
+          "path": "examples/figure-29-1/data/table_29_2.csv"
+        },
+        {
+          "label": "All 66 evaluations (.csv)",
+          "path": "examples/figure-29-1/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-29-1/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-29-1/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from HumanPilot",
+      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Refit both sections"
+    },
+    {
+      "number": "29.2",
+      "slug": "figure-29-2",
+      "chapter": 29,
+      "chapter_title": "Spatial Transcriptomics",
+      "title": "Expression and spatial representations",
+      "summary": "Compare PCA and three graph representations of the same spots using a common layer palette.",
+      "tags": [
+        "DLPFC",
+        "HumanPilot",
+        "PCA",
+        "spectral embedding",
+        "spatial weight"
+      ],
+      "stem": "figure_29_2",
+      "image": "assets/figure-29-2.png",
+      "width": 1092,
+      "height": 963,
+      "alt": "Four projections colored by published layer. An enlarged panel and a full view show how extreme joint graph coordinates compress the central cloud.",
+      "caption": "The fitted codes use RNA, location, or both. Every panel displays a two-dimensional PCA projection. Colors are applied only after fitting.",
+      "facts": [
+        "3,631 spots",
+        "10 fitted coordinates",
+        "2 display coordinates"
+      ],
+      "notes": [
+        "The joint panel enlarges 3,593 spots and shows all 3,631 in a separate full-range view.",
+        "Neighbor scores and clustering use the ten-dimensional codes, not these projections."
+      ],
+      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "data_links": [
+        {
+          "label": "HumanPilot study files",
+          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+        },
+        {
+          "label": "DLPFC study",
+          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 29.1 (.csv)",
+          "path": "examples/figure-29-2/data/table_29_1.csv"
+        },
+        {
+          "label": "Table 29.2 (.csv)",
+          "path": "examples/figure-29-2/data/table_29_2.csv"
+        },
+        {
+          "label": "All 66 evaluations (.csv)",
+          "path": "examples/figure-29-2/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-29-2/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-29-2/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from HumanPilot",
+      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Refit both sections"
+    },
+    {
+      "number": "29.3",
+      "slug": "figure-29-3",
+      "chapter": 29,
+      "chapter_title": "Spatial Transcriptomics",
+      "title": "Tissue domains and anatomical boundaries",
+      "summary": "Compare expression, joint and spatial partitions with the published layers at measured tissue positions.",
+      "tags": [
+        "DLPFC",
+        "HumanPilot",
+        "K-means",
+        "boundaries",
+        "Table 29.2"
+      ],
+      "stem": "figure_29_3",
+      "image": "assets/figure-29-3.png",
+      "width": 1092,
+      "height": 1089,
+      "alt": "The joint graph gives smoother groups than the expression graph, but splits fewer edges across the published layer boundaries.",
+      "caption": "B measures the fraction of cross-layer edges split by a partition. I measures the corresponding fraction within layers. Both use edges with two annotated endpoints.",
+      "facts": [
+        "7 groups",
+        "1,065 cross-layer edges",
+        "9,997 within-layer edges"
+      ],
+      "notes": [
+        "C1 to C7 are independent group identifiers in each fit. The layer legend applies only to the reference map.",
+        "In section 151673, changing from expression to joint reduces within-layer splits from 45.0% to 10.3% and boundary separation from 47.1% to 11.7%."
+      ],
+      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "data_links": [
+        {
+          "label": "HumanPilot study files",
+          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+        },
+        {
+          "label": "DLPFC study",
+          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 29.1 (.csv)",
+          "path": "examples/figure-29-3/data/table_29_1.csv"
+        },
+        {
+          "label": "Table 29.2 (.csv)",
+          "path": "examples/figure-29-3/data/table_29_2.csv"
+        },
+        {
+          "label": "All 66 evaluations (.csv)",
+          "path": "examples/figure-29-3/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-29-3/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-29-3/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from HumanPilot",
+      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Refit both sections"
+    },
+    {
+      "number": "29.4",
+      "slug": "figure-29-4",
+      "chapter": 29,
+      "chapter_title": "Spatial Transcriptomics",
+      "title": "How spatial weight changes the comparison",
+      "summary": "Follow four criteria as the spatial contribution increases from zero to one in each cortical section.",
+      "tags": [
+        "DLPFC",
+        "HumanPilot",
+        "sensitivity",
+        "ARI",
+        "held-out genes",
+        "Table 29.2"
+      ],
+      "stem": "figure_29_4",
+      "image": "assets/figure-29-4.png",
+      "width": 1092,
+      "height": 852,
+      "alt": "Four line plots show modest changes in held-out gene concordance and layer agreement, alongside large declines in both types of edge splitting.",
+      "caption": "The vertical line marks the prespecified weight of 0.5. Each code uses ten coordinates. The spatial graph has six neighbors before symmetrization.",
+      "facts": [
+        "2 sections",
+        "5 spatial weights",
+        "4 criteria"
+      ],
+      "notes": [
+        "Spatial smoothing can reduce both fragmentation and boundary resolution. Read the lower two panels together.",
+        "The scores file also gives dimension, neighbor-count and coordinate-permutation checks for both sections."
+      ],
+      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "data_links": [
+        {
+          "label": "HumanPilot study files",
+          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+        },
+        {
+          "label": "DLPFC study",
+          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 29.1 (.csv)",
+          "path": "examples/figure-29-4/data/table_29_1.csv"
+        },
+        {
+          "label": "Table 29.2 (.csv)",
+          "path": "examples/figure-29-4/data/table_29_2.csv"
+        },
+        {
+          "label": "All 66 evaluations (.csv)",
+          "path": "examples/figure-29-4/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-29-4/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-29-4/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from HumanPilot",
+      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Refit both sections"
+    },
+    {
+      "number": "29.5",
+      "slug": "figure-29-5",
+      "chapter": 29,
+      "chapter_title": "Spatial Transcriptomics",
+      "title": "Spatial domains in a second donor",
+      "summary": "Read the two tissue sections side by side by column, comparing the same fitting policy without retuning.",
+      "tags": [
+        "DLPFC",
+        "HumanPilot",
+        "replication",
+        "donors",
+        "spatial domains",
+        "Table 29.2"
+      ],
+      "stem": "figure_29_5",
+      "image": "assets/figure-29-5.png",
+      "width": 1092,
+      "height": 915,
+      "alt": "In two rows, reference maps show layered cortex, expression partitions appear fragmented, and joint partitions form larger contiguous groups.",
+      "caption": "Each row was fitted independently. The policy is the same, but the learned directions and partition labels are specific to each section.",
+      "facts": [
+        "2 donors",
+        "7,811 retained spots",
+        "7 groups per fit"
+      ],
+      "notes": [
+        "The main and second sections come from different donors. The second fit is not a frozen predictor transferred from the first.",
+        "Repeated colors among fitted groups do not establish matching biological identities."
+      ],
+      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "data_links": [
+        {
+          "label": "HumanPilot study files",
+          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+        },
+        {
+          "label": "DLPFC study",
+          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 29.1 (.csv)",
+          "path": "examples/figure-29-5/data/table_29_1.csv"
+        },
+        {
+          "label": "Table 29.2 (.csv)",
+          "path": "examples/figure-29-5/data/table_29_2.csv"
+        },
+        {
+          "label": "All 66 evaluations (.csv)",
+          "path": "examples/figure-29-5/data/scores.csv"
+        },
+        {
+          "label": "Settings and checksums (.json)",
+          "path": "examples/figure-29-5/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-29-5/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Recompute from HumanPilot",
+      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
+      "recompute_command_label": "Refit both sections"
     }
   ]
 }
