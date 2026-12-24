@@ -1,0 +1,385 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "matplotlib": "3.10.8",
+  "temperature": 0.2,
+  "architecture": [
+    12,
+    48,
+    2,
+    16,
+    8
+  ],
+  "designs": [
+    {
+      "name": "surface",
+      "master_seed": 24024,
+      "sizes": {
+        "train": 1200,
+        "validation": 300,
+        "test": 600
+      },
+      "fits": {
+        "Weak views": [
+          {
+            "info": {
+              "seed": 26000,
+              "alpha": 0.1,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 760,
+              "validation_loss": 1.6721950786892164,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5613333333333334,
+              "effective_rank": 1.7352692821675297,
+              "probe_alignment": 0.0482419087404424,
+              "uniformity": -2.9582002929517928,
+              "head_effective_rank": 7.923535882497141
+            }
+          },
+          {
+            "info": {
+              "seed": 26001,
+              "alpha": 0.1,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 720,
+              "validation_loss": 1.701604945060987,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5585,
+              "effective_rank": 1.9723487052558704,
+              "probe_alignment": 0.06102781878693038,
+              "uniformity": -2.979834176529776,
+              "head_effective_rank": 7.9237588363952565
+            }
+          },
+          {
+            "info": {
+              "seed": 26002,
+              "alpha": 0.1,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 790,
+              "validation_loss": 1.6871025388965863,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.565,
+              "effective_rank": 1.9546804471881718,
+              "probe_alignment": 0.048254743134412824,
+              "uniformity": -2.979885697992075,
+              "head_effective_rank": 7.937294335800376
+            }
+          }
+        ],
+        "Strong views": [
+          {
+            "info": {
+              "seed": 26000,
+              "alpha": 0.75,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 790,
+              "validation_loss": 3.2080783401355544,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5323333333333333,
+              "effective_rank": 1.882464523286953,
+              "probe_alignment": 0.00858460743973743,
+              "uniformity": -2.2626658628975913,
+              "head_effective_rank": 5.453701870789107
+            }
+          },
+          {
+            "info": {
+              "seed": 26001,
+              "alpha": 0.75,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 730,
+              "best_epoch": 610,
+              "validation_loss": 3.1977681586814906,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5445,
+              "effective_rank": 1.941355794662538,
+              "probe_alignment": 0.008227147441522243,
+              "uniformity": -2.2644084928518557,
+              "head_effective_rank": 5.080452602917731
+            }
+          },
+          {
+            "info": {
+              "seed": 26002,
+              "alpha": 0.75,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 730,
+              "validation_loss": 3.197869145611408,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5536666666666668,
+              "effective_rank": 1.95859291643603,
+              "probe_alignment": 0.008956915654186694,
+              "uniformity": -2.2787849466907564,
+              "head_effective_rank": 5.09317551451226
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "populations",
+      "master_seed": 24124,
+      "sizes": {
+        "train": 1200,
+        "validation": 300,
+        "test": 600
+      },
+      "fits": {
+        "Generic views": [
+          {
+            "info": {
+              "seed": 26000,
+              "alpha": 0.1,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 800,
+              "validation_loss": 1.6116016373560744,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.10099999999999999,
+              "effective_rank": 1.5792614356069699,
+              "purity": 0.61,
+              "nuisance_response": 0.8640298853043972,
+              "probe_alignment": 1.6772466694102552,
+              "uniformity": -2.9501385289149358,
+              "head_effective_rank": 7.901476743007854
+            }
+          },
+          {
+            "info": {
+              "seed": 26001,
+              "alpha": 0.1,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 720,
+              "best_epoch": 600,
+              "validation_loss": 1.6250139702292465,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.11933333333333332,
+              "effective_rank": 1.9062287065208667,
+              "purity": 0.5363333333333333,
+              "nuisance_response": 0.6658329403529545,
+              "probe_alignment": 1.5264003927307117,
+              "uniformity": -2.9341725067003774,
+              "head_effective_rank": 7.872757283614248
+            }
+          },
+          {
+            "info": {
+              "seed": 26002,
+              "alpha": 0.1,
+              "nuisance_aware": false,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 800,
+              "validation_loss": 1.6114884122042623,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.12449999999999999,
+              "effective_rank": 1.9435432225706093,
+              "purity": 0.5658333333333333,
+              "nuisance_response": 0.6351588914581898,
+              "probe_alignment": 1.6979680673305173,
+              "uniformity": -2.9568355788812433,
+              "head_effective_rank": 7.911807278472038
+            }
+          }
+        ],
+        "Nuisance-aware views": [
+          {
+            "info": {
+              "seed": 26000,
+              "alpha": 0.1,
+              "nuisance_aware": true,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 770,
+              "validation_loss": 1.9697069092754111,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.52,
+              "effective_rank": 1.593874316846418,
+              "purity": 1.0,
+              "nuisance_response": 1.5088512559364811e-05,
+              "probe_alignment": 0.10535915447479076,
+              "uniformity": -2.7782200907610295,
+              "head_effective_rank": 7.890265962157358
+            }
+          },
+          {
+            "info": {
+              "seed": 26001,
+              "alpha": 0.1,
+              "nuisance_aware": true,
+              "max_epochs": 800,
+              "stopped_epoch": 800,
+              "best_epoch": 780,
+              "validation_loss": 1.9778459498504404,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5205,
+              "effective_rank": 1.7016021504634287,
+              "purity": 1.0,
+              "nuisance_response": 4.851170994231871e-05,
+              "probe_alignment": 0.10943687435694227,
+              "uniformity": -2.772368555395975,
+              "head_effective_rank": 7.879765046120829
+            }
+          },
+          {
+            "info": {
+              "seed": 26002,
+              "alpha": 0.1,
+              "nuisance_aware": true,
+              "max_epochs": 800,
+              "stopped_epoch": 790,
+              "best_epoch": 670,
+              "validation_loss": 1.9868307723062493,
+              "batch_size": 60,
+              "patience": 120,
+              "temperature": 0.2,
+              "learning_rate": 0.001,
+              "dimension": 2,
+              "width": 48,
+              "head_width": 16,
+              "projection": 8
+            },
+            "metrics": {
+              "retention": 0.5168333333333334,
+              "effective_rank": 1.6195454596853365,
+              "purity": 1.0,
+              "nuisance_response": 1.0356496835597768e-05,
+              "probe_alignment": 0.10193723251928868,
+              "uniformity": -2.7465468611317596,
+              "head_effective_rank": 7.775859977547364
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_download_required": false,
+  "files": {
+    "assets/figure-26-2.png": "1bb4ecaea1cd085566de1ed5eaf4651119a94b9a54127c3581c13ea26bf869d2",
+    "examples/figure-26-2/figure_26_2.py": "80dd766abc4f6b071056538e477f53a52c87b8d3d23c423b508e6d4352785576",
+    "examples/figure-26-2/figure_26_2.ipynb": "832cd4bc2f4c21d9c82e90e026342d23ce76680fa16d9cf99dedd81df9fb6201",
+    "examples/figure-26-2/README.txt": "0538c6b88286aee6c1b951d479ac73fc786b7c949b2cb9995e053d216e766b9e",
+    "examples/figure-26-2/DATA_SOURCE.txt": "18080262f4d15cef7e14cc2b78e3528f2c96e7c7d93186f9fcec9df15b25e493",
+    "examples/figure-26-2/requirements.txt": "277d46f166ef9bd069781d581fe147bafdaff1eec981ddcabe0763f87f94c359",
+    "examples/figure-26-2/data/experiment.json": "8757d28f738fe7d2b5695b3e0bf7d132ee98ab75497bf237d9e03084ea1b337a",
+    "examples/figure-26-2/data/fit.npz": "3ef92eda1408938ef12e6200d5a25bdf4d39feeb6fb1d444ceed849d6c4f2d3d",
+    "examples/figure-26-2/data/coordinates.csv": "2e9e7117ed8c57a0d723a9ebf6f55c60292cf82ff77137eae4a9f4f7ab91a9cf",
+    "examples/figure-26-2/data/runs.csv": "cc2a521d26f68839fc21a33c401581bc9683ee0f87bf9f83f69b147f82e3a888",
+    "examples/figure-26-2/data/table_26_1.csv": "5a0261f9483a1126cb7f66da57f2b0ba482d4401d0450a83ba0480974f1cbc3c",
+    "examples/figure-26-2/data/history.csv": "195b9249c44985558a4d9093c721f31e5aaece72c64259201417eeed96d312c0",
+    "examples/figure-26-2/data/pairs.csv": "7cad8f431394af5cee0ff189c226ab87ffc14507ff1b8e9ce3613b52af286e26"
+  }
+}

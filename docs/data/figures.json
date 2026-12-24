@@ -2181,6 +2181,160 @@
       "recompute_heading": "Train the networks from scratch",
       "recompute_note": "Regenerate the data and train all twelve networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
       "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "26.1",
+      "slug": "figure-26-1",
+      "chapter": 26,
+      "chapter_title": "Contrastive Learning",
+      "title": "Augmentation strength and geometric recovery",
+      "summary": "Compare two amounts of Gaussian perturbation on a rolled surface. Stronger perturbations improve agreement on common test pairs but reduce the fraction of original neighbors recovered by the encoder.",
+      "tags": [
+        "contrastive learning",
+        "positive pairs",
+        "NT-Xent",
+        "Table 26.1",
+        "projection head",
+        "alignment",
+        "neighborhood retention",
+        "augmentation",
+        "rolled surface",
+        "Swiss roll",
+        "Gaussian noise"
+      ],
+      "stem": "figure_26_1",
+      "image": "assets/figure-26-1.png",
+      "width": 1200,
+      "height": 1133,
+      "alt": "Paired points on a spiral have short connecting segments under weak noise and longer ones under strong noise. The two code plots below mix colors from different turns.",
+      "caption": "Circles and crosses show pairs of views in the first and third measurement coordinates. The pale spiral traces the noiseless surface in this projection. Below, colors indicate position along the roll, not a class label.",
+      "facts": [
+        "36 example pairs",
+        "600 test observations",
+        "12 measured features"
+      ],
+      "notes": [
+        "Both policies use the same noise draws. Increasing the noise scale from 0.10 to 0.75 multiplies the root mean squared separation of the views by 7.5.",
+        "On common weak test pairs, mean squared discrepancy in the normalized head drops from 0.0525 to 0.0086.",
+        "The two layers give opposite answers in all three runs. With stronger noise, mean 10-neighbor retention increases from 0.5170 to 0.5554 in the normalized head but falls from 0.5616 to 0.5435 in the two-dimensional code."
+      ],
+      "data_note": "Each example includes the original synthetic splits, all twelve fitted models and the code to reproduce both designs in Table 26.1. The plots use the first paired initialization. Each code is centered and divided by its root mean squared radius for display only.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 26.1: both designs (.csv)",
+          "path": "examples/figure-26-1/data/table_26_1.csv"
+        },
+        {
+          "label": "Metrics by fit (.csv)",
+          "path": "examples/figure-26-1/data/runs.csv"
+        },
+        {
+          "label": "Plotted coordinates (.csv)",
+          "path": "examples/figure-26-1/data/coordinates.csv"
+        },
+        {
+          "label": "Plotted positive pairs (.csv)",
+          "path": "examples/figure-26-1/data/pairs.csv"
+        },
+        {
+          "label": "Validation histories (.csv)",
+          "path": "examples/figure-26-1/data/history.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-26-1/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-26-1/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-26-1/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate the data and train all twelve networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "26.2",
+      "slug": "figure-26-2",
+      "chapter": 26,
+      "chapter_title": "Contrastive Learning",
+      "title": "Learning an explicitly supplied invariance",
+      "summary": "Compare generic views with views that independently resample the third coordinate. Supplying this nuisance assumption separates two populations, but does not recover every neighbor within them.",
+      "tags": [
+        "contrastive learning",
+        "positive pairs",
+        "NT-Xent",
+        "Table 26.1",
+        "projection head",
+        "alignment",
+        "neighborhood retention",
+        "nuisance invariance",
+        "curved populations",
+        "purity",
+        "coordinate swap"
+      ],
+      "stem": "figure_26_2",
+      "image": "assets/figure-26-2.png",
+      "width": 1200,
+      "height": 1133,
+      "alt": "The upper right panel shows much greater vertical displacement after resampling the third coordinate. The two colors overlap in the generic code and trace two separate arcs in the nuisance-aware code.",
+      "caption": "A segment joins two views of one observation in the second and third measurement coordinates. Both policies add the same weak Gaussian noise. Only the right column resamples the third coordinate. Below, the encoder receives the original test observations.",
+      "facts": [
+        "36 example pairs",
+        "600 test observations",
+        "2 populations"
+      ],
+      "notes": [
+        "The third coordinate varies independently of the scientific target. The second policy explicitly uses this knowledge. The encoder never receives population labels.",
+        "Across the three matched starts, mean 10-neighbor retention in the code rises from 0.1149 to 0.5191. All ten neighbors have the correct population label under the nuisance-aware policy, but only about five are the original neighbors.",
+        "Replacing only the third coordinate changes the generic code much more than the nuisance-aware code. Their relative squared displacements are 0.722 and 0.0000247, respectively."
+      ],
+      "data_note": "Each example includes the original synthetic splits, all twelve fitted models and the code to reproduce both designs in Table 26.1. The plots use the first paired initialization. Each code is centered and divided by its root mean squared radius for display only.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 26.1: both designs (.csv)",
+          "path": "examples/figure-26-2/data/table_26_1.csv"
+        },
+        {
+          "label": "Metrics by fit (.csv)",
+          "path": "examples/figure-26-2/data/runs.csv"
+        },
+        {
+          "label": "Plotted coordinates (.csv)",
+          "path": "examples/figure-26-2/data/coordinates.csv"
+        },
+        {
+          "label": "Plotted positive pairs (.csv)",
+          "path": "examples/figure-26-2/data/pairs.csv"
+        },
+        {
+          "label": "Validation histories (.csv)",
+          "path": "examples/figure-26-2/data/history.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-26-2/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-26-2/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-26-2/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate the data and train all twelve networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
     }
   ]
 }
