@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, 21.1-21.3, 22.1-22.2, and 23.1.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, 21.1-21.3, 22.1-22.2, 23.1, and 24.1-24.2.
 
 ## Website
 
@@ -644,6 +644,19 @@ have executed notebooks. The data directory includes per-run results.
 
 Package the reviewed image with
 `python tools/prepare_chapter_23.py --figure-dir PATH --preview stability_circle_basis.png`.
+
+## Reproduce Figures 24.1 and 24.2 and Table 24.1
+
+Run `python figure_24_1.py --rgb` or `python figure_24_2.py --rgb`
+from the corresponding extracted directory. The default uses saved
+models. Add `--recompute` to generate new fits with the published seeds.
+Each notebook shows its figure and supplementary diagnostics. Each
+script reproduces its own three rows of the combined table.
+
+Package each example with
+`python tools/prepare_chapter_24.py --figure-dir PATH --preview PNG`,
+using the source image name `autoencoder_surface_layouts.png` or
+`autoencoder_populations_layouts.png`.
 
 ## Updates
 

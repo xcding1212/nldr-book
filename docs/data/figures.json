@@ -1864,6 +1864,167 @@
         }
       ],
       "recompute": false
+    },
+    {
+      "number": "24.1",
+      "slug": "figure-24-1",
+      "chapter": 24,
+      "chapter_title": "Autoencoders",
+      "title": "Reconstruction and geometric recovery",
+      "summary": "Can a decoder reconstruct a rolled surface without the encoder unfolding it? Compare the reference strip with PCA and two neural codes, then change the code geometry without retraining.",
+      "tags": [
+        "PCA",
+        "autoencoder",
+        "AE",
+        "denoising autoencoder",
+        "DAE",
+        "Table 24.1",
+        "reconstruction",
+        "nearest neighbors",
+        "Swiss roll",
+        "intrinsic geometry",
+        "retention",
+        "rescaling",
+        "identifiability"
+      ],
+      "stem": "figure_24_1",
+      "image": "assets/figure-24-1.png",
+      "width": 1200,
+      "height": 1020,
+      "alt": "A long strip grades from purple to yellow. PCA retains a spiral. The two neural codes bend the strip so that colors from opposite ends are close.",
+      "caption": "The reference uses arc length and height on the unrolled surface. Color tracks the roll parameter for the same held-out points in each panel. Both axes use equal units within each panel, with a separate scale per panel.",
+      "facts": [
+        "600 test observations",
+        "12 input features",
+        "2 code coordinates"
+      ],
+      "notes": [
+        "The denoising autoencoder reduces observed reconstruction MSE by about 78% compared with PCA. On average it retains 57.3% of the reference ten nearest neighbors.",
+        "In the first autoencoder fit, multiplying one coordinate by 8 and dividing the other by 8 lowers ten-neighbor retention from 60.4% to 18.2%. The inverse change in the decoder preserves the reconstructions.",
+        "The neural panels show the first paired initialization. Table 24.1 reports the mean and sample standard deviation across three initializations on fixed data. The notebook also plots the loss histories and neighborhood diagnostics."
+      ],
+      "data_note": "Simulated observations with independent training, validation and test splits of 1,200, 300 and 600 (seeds 24024, 24025 and 24026). Use the complete example to run the notebook with the archived weights. No external data are needed.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 24.1: both designs (.csv)",
+          "path": "examples/figure-24-1/data/table_24_1.csv"
+        },
+        {
+          "label": "Errors and retention by fit (.csv)",
+          "path": "examples/figure-24-1/data/runs.csv"
+        },
+        {
+          "label": "Plotted test coordinates (.csv)",
+          "path": "examples/figure-24-1/data/coordinates.csv"
+        },
+        {
+          "label": "Training and validation errors (.csv)",
+          "path": "examples/figure-24-1/data/history.csv"
+        },
+        {
+          "label": "Retention at four neighborhood sizes (.csv)",
+          "path": "examples/figure-24-1/data/retention.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-24-1/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-24-1/data/experiment.json"
+        },
+        {
+          "label": "Compensated rescaling results (.csv)",
+          "path": "examples/figure-24-1/data/rescaling.csv"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-24-1/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate all three splits, refit PCA and train both networks for each of the three paired seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "24.2",
+      "slug": "figure-24-2",
+      "chapter": 24,
+      "chapter_title": "Autoencoders",
+      "title": "Reconstruction and nuisance variation",
+      "summary": "The two reference curves differ in a low-variance coordinate. Compare how PCA and two autoencoders represent the curves when a third coordinate varies independently.",
+      "tags": [
+        "PCA",
+        "autoencoder",
+        "AE",
+        "denoising autoencoder",
+        "DAE",
+        "Table 24.1",
+        "reconstruction",
+        "nearest neighbors",
+        "purity",
+        "populations",
+        "nuisance variable",
+        "parabolas"
+      ],
+      "stem": "figure_24_2",
+      "image": "assets/figure-24-2.png",
+      "width": 1200,
+      "height": 990,
+      "alt": "The reference shows two separate parabolas. In PCA, blue and orange points mix. Both autoencoders partly separate the populations near the edges but leave substantial overlap.",
+      "caption": "The reference uses two noiseless features. All three methods receive twelve observed features, including a high-variance third coordinate. Blue and orange mark the generating populations and do not enter fitting or checkpoint selection.",
+      "facts": [
+        "600 test observations",
+        "12 input features",
+        "2 code coordinates"
+      ],
+      "notes": [
+        "The third coordinate varies more than either coordinate in the reference. Population PCA retains the third and first axes, leaving out the coordinate that distinguishes the two groups.",
+        "Across three initializations, 64.0% of the autoencoder's ten nearest neighbors belong to the same group, but only 18.1% match the reference neighbors. Even the clean reconstruction target includes the nuisance coordinate.",
+        "The neural panels show the first paired initialization. Table 24.1 reports the mean and sample standard deviation across three initializations on fixed data. The notebook also plots the loss histories and neighborhood diagnostics."
+      ],
+      "data_note": "Simulated observations with independent training, validation and test splits of 1,200, 300 and 600 (seeds 24124, 24125 and 24126). Use the complete example to run the notebook with the archived weights. No external data are needed.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 24.1: both designs (.csv)",
+          "path": "examples/figure-24-2/data/table_24_1.csv"
+        },
+        {
+          "label": "Errors and retention by fit (.csv)",
+          "path": "examples/figure-24-2/data/runs.csv"
+        },
+        {
+          "label": "Plotted test coordinates (.csv)",
+          "path": "examples/figure-24-2/data/coordinates.csv"
+        },
+        {
+          "label": "Training and validation errors (.csv)",
+          "path": "examples/figure-24-2/data/history.csv"
+        },
+        {
+          "label": "Retention at four neighborhood sizes (.csv)",
+          "path": "examples/figure-24-2/data/retention.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-24-2/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-24-2/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-24-2/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate all three splits, refit PCA and train both networks for each of the three paired seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
     }
   ]
 }

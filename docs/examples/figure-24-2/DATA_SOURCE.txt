@@ -1,0 +1,21 @@
+Synthetic data for Figure 24.2. No external data or third-party files.
+Train/validation/test sizes: 1200/300/600; independent data seeds:
+24124/24125/24126. Initialization seeds: 24000, 24001, 24002.
+Two populations. Independent t, q uniform on [-1,1], G Bernoulli(1/2).
+First three clean features: (t, 0.6t^2+0.28(2G-1), 1.7q). Feature 3 is
+a nuisance only for the two-dimensional reference. Noise SD 0.035.
+Population 1 is G=0 and Population 2 is G=1.
+The last nine clean features are zero. All 12 features receive iid
+Gaussian measurement noise. Every test row appears in every panel.
+
+fit.npz: split arrays, fitted parameters, code and reconstruction for
+PCA and each of the six neural fits. Keys use split or METHOD_RUN suffix
+conventions, e.g. test_x, AE_0_code. Run numbering starts at zero.
+experiment.json: settings, seeds, checkpoints and fit metrics.
+coordinates.csv: reference and first-run test coordinates before display
+centering and uniform rescaling, plus the display variable.
+runs.csv: observed and clean MSE per feature, 10-neighbor retention,
+and purity.
+table_24_1.csv: all six rows; blank entries indicate quantities not defined.
+history.csv: observed MSE against epoch for all six networks.
+retention.csv: test neighbor overlap at k=5, 10, 20 and 40.

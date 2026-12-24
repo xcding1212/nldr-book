@@ -1,0 +1,21 @@
+Synthetic data for Figure 24.1. No external data or third-party files.
+Train/validation/test sizes: 1200/300/600; independent data seeds:
+24024/24025/24026. Initialization seeds: 24000, 24001, 24002.
+Rolled surface. Independent t uniform on [3pi/2,9pi/2], h on [-10,10].
+First three clean features: (t cos(t), h, t sin(t))/10. Noise SD 0.04.
+The reference uses arc length and height, each scaled by 1/10.
+The last nine clean features are zero. All 12 features receive iid
+Gaussian measurement noise. Every test row appears in every panel.
+
+fit.npz: split arrays, fitted parameters, code and reconstruction for
+PCA and each of the six neural fits. Keys use split or METHOD_RUN suffix
+conventions, e.g. test_x, AE_0_code. Run numbering starts at zero.
+experiment.json: settings, seeds, checkpoints and fit metrics.
+coordinates.csv: reference and first-run test coordinates before display
+centering and uniform rescaling, plus the display variable.
+runs.csv: observed and clean MSE per feature, 10-neighbor retention.
+table_24_1.csv: all six rows; blank entries indicate quantities not defined.
+history.csv: observed MSE against epoch for all six networks.
+retention.csv: test neighbor overlap at k=5, 10, 20 and 40.
+rescaling.csv: first AE test results before and after the compensated
+diagonal transformation (8,1/8), without refitting.

@@ -1,0 +1,148 @@
+{
+  "design": "surface",
+  "master_seed": 24024,
+  "sizes": {
+    "train": 1200,
+    "validation": 300,
+    "test": 600
+  },
+  "fits": {
+    "PCA": [
+      {
+        "seed": null,
+        "metrics": {
+          "observed_mse": 0.03157362283740485,
+          "clean_mse": 0.030542930895984685,
+          "retention": 0.38600000000000007
+        }
+      }
+    ],
+    "AE": [
+      {
+        "seed": 24000,
+        "best_epoch": 1190,
+        "stopped_epoch": 1200,
+        "validation_mse": 0.0057933796623547825,
+        "corruption": 0.0,
+        "dimension": 2,
+        "width": 48,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "l2": 1e-05,
+        "max_epochs": 1200,
+        "patience": 120,
+        "metrics": {
+          "observed_mse": 0.005330912964699541,
+          "clean_mse": 0.004325225843624303,
+          "retention": 0.6036666666666666
+        }
+      },
+      {
+        "seed": 24001,
+        "best_epoch": 480,
+        "stopped_epoch": 600,
+        "validation_mse": 0.010640650508811151,
+        "corruption": 0.0,
+        "dimension": 2,
+        "width": 48,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "l2": 1e-05,
+        "max_epochs": 1200,
+        "patience": 120,
+        "metrics": {
+          "observed_mse": 0.011172221978197588,
+          "clean_mse": 0.010038944459373967,
+          "retention": 0.48783333333333334
+        }
+      },
+      {
+        "seed": 24002,
+        "best_epoch": 840,
+        "stopped_epoch": 960,
+        "validation_mse": 0.009791154231886319,
+        "corruption": 0.0,
+        "dimension": 2,
+        "width": 48,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "l2": 1e-05,
+        "max_epochs": 1200,
+        "patience": 120,
+        "metrics": {
+          "observed_mse": 0.007975568413581432,
+          "clean_mse": 0.006854310816046441,
+          "retention": 0.5391666666666667
+        }
+      }
+    ],
+    "DAE": [
+      {
+        "seed": 24000,
+        "best_epoch": 1190,
+        "stopped_epoch": 1200,
+        "validation_mse": 0.005208914056043382,
+        "corruption": 0.15,
+        "dimension": 2,
+        "width": 48,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "l2": 1e-05,
+        "max_epochs": 1200,
+        "patience": 120,
+        "metrics": {
+          "observed_mse": 0.005266564434064339,
+          "clean_mse": 0.0042106067702950885,
+          "retention": 0.629
+        }
+      },
+      {
+        "seed": 24001,
+        "best_epoch": 1190,
+        "stopped_epoch": 1200,
+        "validation_mse": 0.008077335677869451,
+        "corruption": 0.15,
+        "dimension": 2,
+        "width": 48,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "l2": 1e-05,
+        "max_epochs": 1200,
+        "patience": 120,
+        "metrics": {
+          "observed_mse": 0.008039666709211822,
+          "clean_mse": 0.006892799952286968,
+          "retention": 0.5446666666666666
+        }
+      },
+      {
+        "seed": 24002,
+        "best_epoch": 800,
+        "stopped_epoch": 920,
+        "validation_mse": 0.008303874789281303,
+        "corruption": 0.15,
+        "dimension": 2,
+        "width": 48,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "l2": 1e-05,
+        "max_epochs": 1200,
+        "patience": 120,
+        "metrics": {
+          "observed_mse": 0.007596470103256567,
+          "clean_mse": 0.006441738450394787,
+          "retention": 0.5461666666666667
+        }
+      }
+    ]
+  },
+  "architecture": [
+    12,
+    48,
+    2,
+    48,
+    12
+  ],
+  "test_display_run": 0,
+  "description": "Synthetic data. Test references and labels are evaluation-only."
+}
