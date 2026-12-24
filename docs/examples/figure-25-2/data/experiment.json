@@ -1,0 +1,524 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "betas": [
+    1.0,
+    4.0
+  ],
+  "test_draws": 32,
+  "test_seed": 25090,
+  "generation_seed": 25100,
+  "architecture": [
+    12,
+    48,
+    "2 mean + 2 log variance",
+    48,
+    12
+  ],
+  "designs": [
+    {
+      "name": "surface",
+      "master_seed": 24024,
+      "sizes": {
+        "train": 1200,
+        "validation": 300,
+        "test": 600
+      },
+      "fits": {
+        "1": [
+          {
+            "info": {
+              "seed": 25000,
+              "beta": 1.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1480,
+              "stopped_epoch": 1500,
+              "best_validation_objective": 5.515078277744143
+            },
+            "metrics": {
+              "observed_mse": 0.009117334010866389,
+              "clean_mse": 0.008098214559152609,
+              "retention": 0.5619999999999999,
+              "expected_mse": 0.00951851194239743,
+              "kl": 6.196107317801349,
+              "negative_elbo": 4.811572558023567,
+              "coordinate_kl": [
+                3.1844524844498343,
+                3.0116548333515154
+              ],
+              "mean_code_variance": [
+                1.4294840572083232,
+                1.1298420250317265
+              ],
+              "mean_posterior_variance": [
+                0.0037149096950562883,
+                0.0033655146521147086
+              ],
+              "posterior_mean_mse": 0.009096392276339973
+            }
+          },
+          {
+            "info": {
+              "seed": 25001,
+              "beta": 1.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1350,
+              "stopped_epoch": 1500,
+              "best_validation_objective": 1.433646671518055
+            },
+            "metrics": {
+              "observed_mse": 0.006938201566940684,
+              "clean_mse": 0.005823998448474061,
+              "retention": 0.6046666666666667,
+              "expected_mse": 0.007349996125757498,
+              "kl": 5.998054041895675,
+              "negative_elbo": -0.8033958512526249,
+              "coordinate_kl": [
+                3.104452012300921,
+                2.89360202959475
+              ],
+              "mean_code_variance": [
+                1.055340532030935,
+                1.15865302520742
+              ],
+              "mean_posterior_variance": [
+                0.0032826768975190808,
+                0.004408843359544543
+              ],
+              "posterior_mean_mse": 0.006918496101607686
+            }
+          },
+          {
+            "info": {
+              "seed": 25002,
+              "beta": 1.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1500,
+              "stopped_epoch": 1500,
+              "best_validation_objective": 3.737172389433412
+            },
+            "metrics": {
+              "observed_mse": 0.009496773614993972,
+              "clean_mse": 0.008355466911178153,
+              "retention": 0.5458333333333333,
+              "expected_mse": 0.009916853082182965,
+              "kl": 6.4289637381871705,
+              "negative_elbo": 6.03947827977522,
+              "coordinate_kl": [
+                3.269277339803547,
+                3.159686398383622
+              ],
+              "mean_code_variance": [
+                1.23724382921487,
+                1.5120231415950665
+              ],
+              "mean_posterior_variance": [
+                0.0020801935383101405,
+                0.0033869375373391016
+              ],
+              "posterior_mean_mse": 0.009489955735088094
+            }
+          }
+        ],
+        "4": [
+          {
+            "info": {
+              "seed": 25000,
+              "beta": 4.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1130,
+              "stopped_epoch": 1330,
+              "best_validation_objective": 21.718387242377784
+            },
+            "metrics": {
+              "observed_mse": 0.009712182396870338,
+              "clean_mse": 0.00858763403262599,
+              "retention": 0.5559999999999999,
+              "expected_mse": 0.011241240230944886,
+              "kl": 4.6568898323164545,
+              "negative_elbo": 7.575700644339816,
+              "coordinate_kl": [
+                2.070600333973838,
+                2.5862894983426195
+              ],
+              "mean_code_variance": [
+                1.0415080045883762,
+                1.2119251647268008
+              ],
+              "mean_posterior_variance": [
+                0.019687582814599713,
+                0.00844543446023298
+              ],
+              "posterior_mean_mse": 0.009643271017741137
+            }
+          },
+          {
+            "info": {
+              "seed": 25001,
+              "beta": 4.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1500,
+              "stopped_epoch": 1500,
+              "best_validation_objective": 14.008878778283707
+            },
+            "metrics": {
+              "observed_mse": 0.005633113202677298,
+              "clean_mse": 0.004618875148195852,
+              "retention": 0.6494999999999999,
+              "expected_mse": 0.007205063942634076,
+              "kl": 4.99424624734298,
+              "negative_elbo": -2.169241741192682,
+              "coordinate_kl": [
+                2.425776849175741,
+                2.568469398167241
+              ],
+              "mean_code_variance": [
+                0.9496562845347535,
+                1.066160773198283
+              ],
+              "mean_posterior_variance": [
+                0.00871494373780168,
+                0.008262485100477073
+              ],
+              "posterior_mean_mse": 0.005649088243841474
+            }
+          },
+          {
+            "info": {
+              "seed": 25002,
+              "beta": 4.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1380,
+              "stopped_epoch": 1500,
+              "best_validation_objective": 24.183821279808427
+            },
+            "metrics": {
+              "observed_mse": 0.009583174783178243,
+              "clean_mse": 0.008447754124734787,
+              "retention": 0.5425,
+              "expected_mse": 0.011084516686545054,
+              "kl": 4.7201608213776165,
+              "negative_elbo": 7.247478920781363,
+              "coordinate_kl": [
+                2.167273562743363,
+                2.552887258634256
+              ],
+              "mean_code_variance": [
+                0.9350745141771898,
+                1.1102504736560965
+              ],
+              "mean_posterior_variance": [
+                0.014772858099699577,
+                0.008452150157278572
+              ],
+              "posterior_mean_mse": 0.009544096492812647
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "populations",
+      "master_seed": 24124,
+      "sizes": {
+        "train": 1200,
+        "validation": 300,
+        "test": 600
+      },
+      "fits": {
+        "1": [
+          {
+            "info": {
+              "seed": 25000,
+              "beta": 1.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 730,
+              "stopped_epoch": 930,
+              "best_validation_objective": -6.124409560532644
+            },
+            "metrics": {
+              "observed_mse": 0.004898297971270478,
+              "clean_mse": 0.00419947570763045,
+              "retention": 0.14416666666666667,
+              "purity": 0.6195,
+              "expected_mse": 0.005349087137107769,
+              "kl": 5.493617501043827,
+              "negative_elbo": -7.095808695985143,
+              "coordinate_kl": [
+                2.607613515536596,
+                2.88600398550723
+              ],
+              "mean_code_variance": [
+                1.0305898065766241,
+                0.9144534815188835
+              ],
+              "mean_posterior_variance": [
+                0.006508847031973318,
+                0.002925738180494196
+              ],
+              "posterior_mean_mse": 0.004888482014032228
+            }
+          },
+          {
+            "info": {
+              "seed": 25001,
+              "beta": 1.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 980,
+              "stopped_epoch": 1180,
+              "best_validation_objective": -6.128968050658847
+            },
+            "metrics": {
+              "observed_mse": 0.004864229088816061,
+              "clean_mse": 0.004164136590162795,
+              "retention": 0.1401666666666667,
+              "purity": 0.62,
+              "expected_mse": 0.005314545696661544,
+              "kl": 5.497362966961472,
+              "negative_elbo": -7.168606170024427,
+              "coordinate_kl": [
+                2.6572457059744727,
+                2.8401172609869962
+              ],
+              "mean_code_variance": [
+                1.0037411609918454,
+                0.8949076058979941
+              ],
+              "mean_posterior_variance": [
+                0.005433271384006413,
+                0.0031601650876018914
+              ],
+              "posterior_mean_mse": 0.004858971911533439
+            }
+          },
+          {
+            "info": {
+              "seed": 25002,
+              "beta": 1.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 750,
+              "stopped_epoch": 950,
+              "best_validation_objective": -6.166299471858716
+            },
+            "metrics": {
+              "observed_mse": 0.004875050851475784,
+              "clean_mse": 0.004179262337185456,
+              "retention": 0.14666666666666667,
+              "purity": 0.6173333333333333,
+              "expected_mse": 0.005325787047399436,
+              "kl": 5.48431409209148,
+              "negative_elbo": -7.156744501979893,
+              "coordinate_kl": [
+                2.639101201839976,
+                2.8452128902515064
+              ],
+              "mean_code_variance": [
+                1.0651493122405074,
+                0.9139845582898097
+              ],
+              "mean_posterior_variance": [
+                0.006492330838742172,
+                0.003198347436950519
+              ],
+              "posterior_mean_mse": 0.004862752877999551
+            }
+          }
+        ],
+        "4": [
+          {
+            "info": {
+              "seed": 25000,
+              "beta": 4.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1310,
+              "stopped_epoch": 1500,
+              "best_validation_objective": 7.6046090378486815
+            },
+            "metrics": {
+              "observed_mse": 0.004978639571272946,
+              "clean_mse": 0.004270183259670094,
+              "retention": 0.14583333333333337,
+              "purity": 0.629,
+              "expected_mse": 0.006729687264325194,
+              "kl": 4.0558512265936235,
+              "negative_elbo": -5.474200744087004,
+              "coordinate_kl": [
+                1.9234912043270838,
+                2.1323600222665458
+              ],
+              "mean_code_variance": [
+                0.982063424547337,
+                0.8664618884029758
+              ],
+              "mean_posterior_variance": [
+                0.02691781112848947,
+                0.014376840660279324
+              ],
+              "posterior_mean_mse": 0.004917765975732252
+            }
+          },
+          {
+            "info": {
+              "seed": 25001,
+              "beta": 4.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 1060,
+              "stopped_epoch": 1260,
+              "best_validation_objective": 7.622992213948513
+            },
+            "metrics": {
+              "observed_mse": 0.004956122924312173,
+              "clean_mse": 0.004244409351458565,
+              "retention": 0.14633333333333332,
+              "purity": 0.6201666666666666,
+              "expected_mse": 0.006791914718558298,
+              "kl": 4.018022409151909,
+              "negative_elbo": -5.374135130042804,
+              "coordinate_kl": [
+                1.9045820666351863,
+                2.1134403425167223
+              ],
+              "mean_code_variance": [
+                0.9889249869817485,
+                0.8373200005576708
+              ],
+              "mean_posterior_variance": [
+                0.02756108911608288,
+                0.014190014357719298
+              ],
+              "posterior_mean_mse": 0.004915712088888175
+            }
+          },
+          {
+            "info": {
+              "seed": 25002,
+              "beta": 4.0,
+              "tau": 0.15,
+              "dimension": 2,
+              "width": 48,
+              "max_epochs": 1500,
+              "batch_size": 128,
+              "patience": 200,
+              "learning_rate": 0.001,
+              "validation_draws": 8,
+              "validation_seed": 25080,
+              "best_epoch": 710,
+              "stopped_epoch": 910,
+              "best_validation_objective": 7.6410052719385515
+            },
+            "metrics": {
+              "observed_mse": 0.00497067457744558,
+              "clean_mse": 0.004265143547545042,
+              "retention": 0.14666666666666667,
+              "purity": 0.6155,
+              "expected_mse": 0.006710553654988872,
+              "kl": 4.08053327718699,
+              "negative_elbo": -5.491918277635748,
+              "coordinate_kl": [
+                1.9101099416529936,
+                2.1704233355339957
+              ],
+              "mean_code_variance": [
+                0.9875167839437453,
+                0.8891151390448525
+              ],
+              "mean_posterior_variance": [
+                0.027878423442705795,
+                0.012366444614627603
+              ],
+              "posterior_mean_mse": 0.004926610197992416
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+Synthetic data for Figure 25.2 and Table 25.1. No external records.
+
+Surface: t uniform on [3*pi/2,9*pi/2], h uniform on [-10,10].
+The first three coordinates are (t*cos(t),h,t*sin(t))/10. The intrinsic
+reference is the unrolled arc length and height, both divided by 10.
+Measurement noise has SD 0.04. Split seeds: 24024, 24025, 24026.
+
+Populations: t and q independent uniform on [-1,1], G Bernoulli(0.5).
+Coordinates: (t,0.6*t^2+0.28*(2*G-1),1.7*q). The reference uses the
+first two clean coordinates. Noise SD 0.035. Seeds: 24124, 24125, 24126.
+Both designs append nine zeros before adding independent Gaussian noise
+to all 12 coordinates. Split sizes: 1200 training, 300 validation, 600 test.
+
+fit.npz: splits, weights, posterior summaries and generated samples.
+experiment.json: settings, checkpoints and test metrics. Indices 0,1,2
+correspond to seeds 25000,25001,25002. The plot uses the first seed.
+history.csv: validation histories. runs.csv: per-fit test scores,
+median 90% ellipse area and counts in the gap where applicable.
+table_25_1.csv: means and sample SD across three seeds, not sampling errors.
+observed_mse is plug-in MSE. expected_mse averages squared errors across
+latent draws, without adding decoder noise. KL is per object. The ordinary
+negative ELBO is in original units with unit KL weight for both fits.
+retention and purity use ten Euclidean neighbors, excluding the point
+itself. Missing purity entries for the surface are intentional.
+gap_counts.csv: abs(x2-0.6*x1^2)<0.14 in the population experiment.
+coordinates.csv: first two coordinates of each plotted point. Indices
+match within panels a/b and within c/d only. Prior samples do not have
+a corresponding test identity. Percentages count points in the gap.

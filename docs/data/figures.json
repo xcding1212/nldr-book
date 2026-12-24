@@ -2025,6 +2025,162 @@
       "recompute_heading": "Train the networks from scratch",
       "recompute_note": "Regenerate all three splits, refit PCA and train both networks for each of the three paired seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
       "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "25.1",
+      "slug": "figure-25-1",
+      "chapter": 25,
+      "chapter_title": "Variational Autoencoders",
+      "title": "The effect of KL regularization",
+      "summary": "What does a plot of encoder means leave out? Compare posterior means and 90% probability ellipses at two KL weights on a rolled surface and two curved populations.",
+      "tags": [
+        "VAE",
+        "variational autoencoder",
+        "KL divergence",
+        "Table 25.1",
+        "ELBO",
+        "beta",
+        "reconstruction",
+        "generation",
+        "posterior means",
+        "uncertainty",
+        "Swiss roll",
+        "probability contours"
+      ],
+      "stem": "figure_25_1",
+      "image": "assets/figure-25-1.png",
+      "width": 1200,
+      "height": 1303,
+      "alt": "The surface and population plots each show five probability ellipses. The outlines enlarge as the KL weight increases, even where the clouds of points look similar.",
+      "caption": "Each point is the encoder mean for a test observation. Top: color marks the roll parameter. Bottom: color marks population membership. The five outlines in each panel use matching observation indices. The axes have the same limits within each row.",
+      "facts": [
+        "Two simulated designs",
+        "600 test points per design",
+        "KL weights 1 and 4"
+      ],
+      "notes": [
+        "An ellipse contains 90% of the encoder probability for one observation. It need not contain 90% of the other dots.",
+        "For the two populations, the median ellipse area increases from 0.0558 to 0.2326 in the displayed fits. Mean ten-neighbor retention across three initializations changes little, from 0.144 to 0.146.",
+        "The notebook also shows the validation KL histories and the test KL versus expected reconstruction error for all twelve fitted models."
+      ],
+      "data_note": "The complete example includes the simulated splits from Chapter 24, saved weights, and results for three paired initializations. Both examples reproduce all four rows of Table 25.1 without external data.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 25.1: both designs (.csv)",
+          "path": "examples/figure-25-1/data/table_25_1.csv"
+        },
+        {
+          "label": "Metrics by fit (.csv)",
+          "path": "examples/figure-25-1/data/runs.csv"
+        },
+        {
+          "label": "Plotted coordinates (.csv)",
+          "path": "examples/figure-25-1/data/coordinates.csv"
+        },
+        {
+          "label": "Gap counts and percentages (.csv)",
+          "path": "examples/figure-25-1/data/gap_counts.csv"
+        },
+        {
+          "label": "Validation histories (.csv)",
+          "path": "examples/figure-25-1/data/history.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-25-1/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-25-1/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-25-1/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate the data and train all twelve networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
+    },
+    {
+      "number": "25.2",
+      "slug": "figure-25-2",
+      "chapter": 25,
+      "chapter_title": "Variational Autoencoders",
+      "title": "Reconstruction versus generation",
+      "summary": "Two separated curves become one band. Compare held-out observations, their reconstructions, decoder means from the prior, and new observations from the fitted model.",
+      "tags": [
+        "VAE",
+        "variational autoencoder",
+        "KL divergence",
+        "Table 25.1",
+        "ELBO",
+        "beta",
+        "reconstruction",
+        "generation",
+        "curved populations",
+        "prior",
+        "plug-in",
+        "gap"
+      ],
+      "stem": "figure_25_2",
+      "image": "assets/figure-25-2.png",
+      "width": 1200,
+      "height": 1023,
+      "alt": "Four plots with the same shaded band between two parabolas. The proportions inside it are 0.0%, 75.5%, 78.3% and 64.5%, respectively.",
+      "caption": "The shaded band covers the central half of the vertical gap between the two noiseless curves. Each panel shows the first two coordinates of 600 points from the first initialization at a KL weight of 1.",
+      "facts": [
+        "600 points per panel",
+        "12 measured features",
+        "KL weight 1"
+      ],
+      "notes": [
+        "None of the 600 test points is in the band. Decoding each encoder mean places 453 reconstructions there, before any sampling from the prior.",
+        "Of 600 independent prior draws, 470 yield decoder means inside the band. After adding decoder noise, 387 generated observations lie inside. The two curves are still indistinct.",
+        "The fraction of plug-in reconstructions in the gap ranges from 74.0% to 76.7% across the three ordinary VAE fits. The gap is specific to this simulation and is used only for evaluation."
+      ],
+      "data_note": "The complete example includes the simulated splits from Chapter 24, saved weights, and results for three paired initializations. Both examples reproduce all four rows of Table 25.1 without external data.",
+      "data_links": [],
+      "resource_links": [
+        {
+          "label": "Table 25.1: both designs (.csv)",
+          "path": "examples/figure-25-2/data/table_25_1.csv"
+        },
+        {
+          "label": "Metrics by fit (.csv)",
+          "path": "examples/figure-25-2/data/runs.csv"
+        },
+        {
+          "label": "Plotted coordinates (.csv)",
+          "path": "examples/figure-25-2/data/coordinates.csv"
+        },
+        {
+          "label": "Gap counts and percentages (.csv)",
+          "path": "examples/figure-25-2/data/gap_counts.csv"
+        },
+        {
+          "label": "Validation histories (.csv)",
+          "path": "examples/figure-25-2/data/history.csv"
+        },
+        {
+          "label": "Data splits and fitted parameters (.npz)",
+          "path": "examples/figure-25-2/data/fit.npz"
+        },
+        {
+          "label": "Experiment settings and metrics (.json)",
+          "path": "examples/figure-25-2/data/experiment.json"
+        },
+        {
+          "label": "Data definitions",
+          "path": "examples/figure-25-2/DATA_SOURCE.txt"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Train the networks from scratch",
+      "recompute_note": "Regenerate the data and train all twelve networks using the original seeds. This takes longer than replaying the archived fits. Numerical libraries can affect the optimization path.",
+      "recompute_command_label": "Refit all models"
     }
   ]
 }
