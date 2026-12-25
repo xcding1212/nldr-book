@@ -1,0 +1,19 @@
+Chapter 32: Protein and Sequence Embeddings. Statistical illustrations by
+Xiucai Ding. Derived from the archived book study; not endorsed by the
+data providers. Figure 32.1 uses only two illustrative strings.
+
+Family example: UniProt Consortium (2025), https://doi.org/10.1093/nar/gkae1010
+Reviewed UniProtKB, archived release 2026_03. CC BY 4.0:
+https://www.uniprot.org/help/license
+https://creativecommons.org/licenses/by/4.0/
+Pfam: Mistry et al. (2021), https://doi.org/10.1093/nar/gkaa913
+Changes: selected cohort, summaries, permuted display layers and annotations.
+
+GB1: Wu et al. (2016), https://doi.org/10.7554/eLife.16965
+Dallago et al. (2021), FLIP, two_vs_rest split:
+https://github.com/J-SNACKKB/FLIP/tree/62cace8735f5610e2743cf06ce0f944b37fffaa6/splits/gb1
+Changes: fixed teaching subset, derived statistics and permuted graphics
+layers, not the full benchmark. The original license is in FLIP_LICENSE.txt.
+Frozen representation: Lin et al. (2023), https://doi.org/10.1126/science.ade2574
+No source sequences, checkpoints, fitted predictors or record identifiers
+are distributed in this example.

@@ -1,0 +1,4 @@
+Role,Proteins,Components,GB1 variants,Substitutions
+Training,116,55,381,0-2
+Validation,30,19,43,1-2
+Test,40,20,1000,3-4

@@ -3986,6 +3986,362 @@
       "recompute_command_label": "Refit from public records",
       "width": 1711,
       "height": 819
+    },
+    {
+      "title": "What does a sequence representation retain?",
+      "summary": "Compare two strings with the same composition but different orders.",
+      "tags": [
+        "composition",
+        "triplets",
+        "context",
+        "pooling"
+      ],
+      "facts": [
+        "Two toy strings",
+        "Five triplets each",
+        "Symbolic pooling"
+      ],
+      "alt": "Two strings have identical frequency bars, one common triplet and separate sets of symbolic contextual vectors.",
+      "caption": "The highlighted residues exchange positions. Four of the five overlapping triplets change. The final row illustrates averaging contextual vectors.",
+      "notes": [
+        "Triplets retain some local order, although a bag of triplets discards their positions.",
+        "The vectors are symbolic. No numerical distance between them is implied."
+      ],
+      "number": "32.1",
+      "chapter": 32,
+      "chapter_title": "Protein and Sequence Embeddings",
+      "slug": "figure-32-1",
+      "stem": "figure_32_1",
+      "image": "assets/figure-32-1.png",
+      "data_note": "Archived teaching displays and summaries from UniProtKB / Pfam and FLIP GB1. Redraw offline without downloading records, fitting models or accessing a service.",
+      "data_links": [
+        {
+          "label": "UniProtKB",
+          "url": "https://doi.org/10.1093/nar/gkae1010"
+        },
+        {
+          "label": "Pfam",
+          "url": "https://doi.org/10.1093/nar/gkaa913"
+        },
+        {
+          "label": "GB1",
+          "url": "https://doi.org/10.7554/eLife.16965"
+        },
+        {
+          "label": "FLIP",
+          "url": "https://github.com/J-SNACKKB/FLIP"
+        },
+        {
+          "label": "ESM-2",
+          "url": "https://doi.org/10.1126/science.ade2574"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 32.1 (.csv)",
+          "path": "examples/figure-32-1/data/table_32_1.csv"
+        },
+        {
+          "label": "Table 32.2 (.csv)",
+          "path": "examples/figure-32-1/data/table_32_2.csv"
+        },
+        {
+          "label": "Neighbor counts (.csv)",
+          "path": "examples/figure-32-1/data/overlap_counts.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-32-1/data/experiment.json"
+        }
+      ],
+      "recompute": false,
+      "width": 1856,
+      "height": 1096
+    },
+    {
+      "title": "Family labels and sequence length",
+      "summary": "Read the same held-out coordinates twice, first by family and then by length.",
+      "tags": [
+        "protein families",
+        "PCA",
+        "diffusion maps",
+        "UMAP",
+        "Pfam"
+      ],
+      "facts": [
+        "40 test proteins",
+        "Three families",
+        "Three displays"
+      ],
+      "alt": "Two rows of three projections show the same proteins by family and sequence length.",
+      "caption": "Each column shows one set of held-out coordinates. Marker shapes indicate family in both rows. The lower row changes only the color scale.",
+      "notes": [
+        "Length varies within families. Matching coarse length bins does not eliminate every length difference.",
+        "The scores use the dimensions listed in the comparison, not these two-dimensional displays."
+      ],
+      "number": "32.2",
+      "chapter": 32,
+      "chapter_title": "Protein and Sequence Embeddings",
+      "slug": "figure-32-2",
+      "stem": "figure_32_2",
+      "image": "assets/figure-32-2.png",
+      "data_note": "Archived teaching displays and summaries from UniProtKB / Pfam and FLIP GB1. Redraw offline without downloading records, fitting models or accessing a service.",
+      "data_links": [
+        {
+          "label": "UniProtKB",
+          "url": "https://doi.org/10.1093/nar/gkae1010"
+        },
+        {
+          "label": "Pfam",
+          "url": "https://doi.org/10.1093/nar/gkaa913"
+        },
+        {
+          "label": "GB1",
+          "url": "https://doi.org/10.7554/eLife.16965"
+        },
+        {
+          "label": "FLIP",
+          "url": "https://github.com/J-SNACKKB/FLIP"
+        },
+        {
+          "label": "ESM-2",
+          "url": "https://doi.org/10.1126/science.ade2574"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 32.1 (.csv)",
+          "path": "examples/figure-32-2/data/table_32_1.csv"
+        },
+        {
+          "label": "Table 32.2 (.csv)",
+          "path": "examples/figure-32-2/data/table_32_2.csv"
+        },
+        {
+          "label": "Neighbor counts (.csv)",
+          "path": "examples/figure-32-2/data/overlap_counts.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-32-2/data/experiment.json"
+        }
+      ],
+      "recompute": false,
+      "width": 1856,
+      "height": 1208
+    },
+    {
+      "title": "Two readings of the GB1 displays",
+      "summary": "Compare recorded response and substitution count without moving any points.",
+      "tags": [
+        "GB1",
+        "PCA",
+        "UMAP",
+        "diffusion maps"
+      ],
+      "facts": [
+        "1,000 test points",
+        "Two count strata",
+        "Three displays"
+      ],
+      "alt": "PCA, diffusion maps and UMAP panels show a continuous response scale above and two count classes below.",
+      "caption": "Rows differ in coloring, not in coordinates. Each count stratum contributes 500 test points from the archived teaching subset.",
+      "notes": [
+        "A color gradient need not imply accurate numerical predictions.",
+        "The subset has equal counts by design. Its scores do not describe the entire benchmark."
+      ],
+      "number": "32.3",
+      "chapter": 32,
+      "chapter_title": "Protein and Sequence Embeddings",
+      "slug": "figure-32-3",
+      "stem": "figure_32_3",
+      "image": "assets/figure-32-3.png",
+      "data_note": "Archived teaching displays and summaries from UniProtKB / Pfam and FLIP GB1. Redraw offline without downloading records, fitting models or accessing a service.",
+      "data_links": [
+        {
+          "label": "UniProtKB",
+          "url": "https://doi.org/10.1093/nar/gkae1010"
+        },
+        {
+          "label": "Pfam",
+          "url": "https://doi.org/10.1093/nar/gkaa913"
+        },
+        {
+          "label": "GB1",
+          "url": "https://doi.org/10.7554/eLife.16965"
+        },
+        {
+          "label": "FLIP",
+          "url": "https://github.com/J-SNACKKB/FLIP"
+        },
+        {
+          "label": "ESM-2",
+          "url": "https://doi.org/10.1126/science.ade2574"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 32.1 (.csv)",
+          "path": "examples/figure-32-3/data/table_32_1.csv"
+        },
+        {
+          "label": "Table 32.2 (.csv)",
+          "path": "examples/figure-32-3/data/table_32_2.csv"
+        },
+        {
+          "label": "Neighbor counts (.csv)",
+          "path": "examples/figure-32-3/data/overlap_counts.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-32-3/data/experiment.json"
+        }
+      ],
+      "recompute": false,
+      "width": 1856,
+      "height": 1208
+    },
+    {
+      "title": "Perfect classification, different neighbors",
+      "summary": "Do five representations that classify every query correctly also retrieve the same ten records?",
+      "tags": [
+        "neighborhood overlap",
+        "classification",
+        "retrieval"
+      ],
+      "facts": [
+        "40 queries",
+        "Ten neighbors",
+        "Five representations"
+      ],
+      "alt": "A heatmap counts shared neighbors with ESM-2. Mean overlap ranges from 52 to 100 percent despite identical classification accuracy.",
+      "caption": "Each row counts the 40 test queries by how many training neighbors coincide with their full ESM-2 list. Blank cells are zeros. The right panel averages the fraction shared.",
+      "notes": [
+        "Composition keeps 52% of individual neighbors. PCA with 30 scores keeps 97.5%.",
+        "ESM-2 is a reference for list agreement, not a definition of correct biological similarity."
+      ],
+      "number": "32.4",
+      "chapter": 32,
+      "chapter_title": "Protein and Sequence Embeddings",
+      "slug": "figure-32-4",
+      "stem": "figure_32_4",
+      "image": "assets/figure-32-4.png",
+      "data_note": "Archived teaching displays and summaries from UniProtKB / Pfam and FLIP GB1. Redraw offline without downloading records, fitting models or accessing a service.",
+      "data_links": [
+        {
+          "label": "UniProtKB",
+          "url": "https://doi.org/10.1093/nar/gkae1010"
+        },
+        {
+          "label": "Pfam",
+          "url": "https://doi.org/10.1093/nar/gkaa913"
+        },
+        {
+          "label": "GB1",
+          "url": "https://doi.org/10.7554/eLife.16965"
+        },
+        {
+          "label": "FLIP",
+          "url": "https://github.com/J-SNACKKB/FLIP"
+        },
+        {
+          "label": "ESM-2",
+          "url": "https://doi.org/10.1126/science.ade2574"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 32.1 (.csv)",
+          "path": "examples/figure-32-4/data/table_32_1.csv"
+        },
+        {
+          "label": "Table 32.2 (.csv)",
+          "path": "examples/figure-32-4/data/table_32_2.csv"
+        },
+        {
+          "label": "Neighbor counts (.csv)",
+          "path": "examples/figure-32-4/data/overlap_counts.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-32-4/data/experiment.json"
+        }
+      ],
+      "recompute": false,
+      "width": 1888,
+      "height": 755
+    },
+    {
+      "title": "How the comparison changes with the task",
+      "summary": "Compare family classification and retrieval with rank agreement and numerical prediction error on GB1.",
+      "tags": [
+        "compression",
+        "balanced accuracy",
+        "precision",
+        "Spearman",
+        "NRMSE"
+      ],
+      "facts": [
+        "Two studies",
+        "Four criteria",
+        "Held-out scores"
+      ],
+      "alt": "Four dot plots compare balanced accuracy, family precision, rank correlation and normalized prediction error.",
+      "caption": "Higher values are preferable for the first three metrics. Lower normalized RMSE is preferable in the fourth. The dashed line marks prediction by the training mean.",
+      "notes": [
+        "The full pooled representation has the highest rank correlation here, but its normalized error exceeds the constant baseline.",
+        "Thirty principal components give the smallest error among the displayed alternatives. These are descriptive comparisons on fixed splits."
+      ],
+      "number": "32.5",
+      "chapter": 32,
+      "chapter_title": "Protein and Sequence Embeddings",
+      "slug": "figure-32-5",
+      "stem": "figure_32_5",
+      "image": "assets/figure-32-5.png",
+      "data_note": "Archived teaching displays and summaries from UniProtKB / Pfam and FLIP GB1. Redraw offline without downloading records, fitting models or accessing a service.",
+      "data_links": [
+        {
+          "label": "UniProtKB",
+          "url": "https://doi.org/10.1093/nar/gkae1010"
+        },
+        {
+          "label": "Pfam",
+          "url": "https://doi.org/10.1093/nar/gkaa913"
+        },
+        {
+          "label": "GB1",
+          "url": "https://doi.org/10.7554/eLife.16965"
+        },
+        {
+          "label": "FLIP",
+          "url": "https://github.com/J-SNACKKB/FLIP"
+        },
+        {
+          "label": "ESM-2",
+          "url": "https://doi.org/10.1126/science.ade2574"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 32.1 (.csv)",
+          "path": "examples/figure-32-5/data/table_32_1.csv"
+        },
+        {
+          "label": "Table 32.2 (.csv)",
+          "path": "examples/figure-32-5/data/table_32_2.csv"
+        },
+        {
+          "label": "Neighbor counts (.csv)",
+          "path": "examples/figure-32-5/data/overlap_counts.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-32-5/data/experiment.json"
+        }
+      ],
+      "recompute": false,
+      "width": 1920,
+      "height": 1352
     }
   ]
 }

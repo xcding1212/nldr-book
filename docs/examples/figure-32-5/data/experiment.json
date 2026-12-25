@@ -1,0 +1,91 @@
+{
+  "figure": "32.5",
+  "title": "How the comparison changes with the task",
+  "caption": "Higher values are preferable for the first three metrics. Lower normalized RMSE is preferable in the fourth. The dashed line marks prediction by the training mean.",
+  "summary": {
+    "families": {
+      "pipelines": {
+        "Control": {
+          "balanced_accuracy": 0.37566137566137564,
+          "balanced_retrieval": 0.4092592592592592
+        },
+        "Composition": {
+          "balanced_accuracy": 1.0,
+          "balanced_retrieval": 0.8889550264550264
+        },
+        "Sequence": {
+          "balanced_accuracy": 1.0,
+          "balanced_retrieval": 0.9575396825396826
+        },
+        "ESM2": {
+          "balanced_accuracy": 1.0,
+          "balanced_retrieval": 0.9439814814814814
+        },
+        "InputPCA": {
+          "balanced_accuracy": 1.0,
+          "balanced_retrieval": 0.9425925925925926
+        },
+        "PCA": {
+          "balanced_accuracy": 0.9861111111111112,
+          "balanced_retrieval": 0.9462962962962963
+        },
+        "Diffusion": {
+          "balanced_accuracy": 1.0,
+          "balanced_retrieval": 0.975
+        },
+        "UMAP": {
+          "balanced_accuracy": 0.9722222222222222,
+          "balanced_retrieval": 0.9611111111111111
+        }
+      }
+    },
+    "gb1": {
+      "pipelines": {
+        "Control": {
+          "spearman": 0.16710996784684237,
+          "nrmse": 1.2535054929784648
+        },
+        "Composition": {
+          "spearman": 0.40741428878646585,
+          "nrmse": 1.2109930387947718
+        },
+        "Sequence": {
+          "spearman": 0.5635658225770368,
+          "nrmse": 1.1184851829039428
+        },
+        "ESM2": {
+          "spearman": 0.6048074678792724,
+          "nrmse": 1.352448517079311
+        },
+        "InputPCA": {
+          "spearman": 0.5572171801772035,
+          "nrmse": 1.0787171714230372
+        },
+        "PCA": {
+          "spearman": 0.10111477700141652,
+          "nrmse": 1.3151703724716945
+        },
+        "Diffusion": {
+          "spearman": 0.1629523606249426,
+          "nrmse": 1.250012675518358
+        },
+        "UMAP": {
+          "spearman": 0.09178876984196736,
+          "nrmse": 1.2719120819294012
+        },
+        "MutationPool": {
+          "spearman": 0.5532406558699862,
+          "nrmse": 1.757044582958526
+        }
+      },
+      "training_mean_nrmse": 1.2474553625230267
+    }
+  },
+  "files_sha256": {
+    "overlap_counts.csv": "02036669fe55c261957364adcc2201eb21ce73e7e750f25ab5a4180b9141b506",
+    "table_32_1.csv": "af71686aa4e446e92b95a0024c10f00c49f3cfd1a4ef952b121b07f0123c06da",
+    "table_32_2.csv": "b5b96dc081dda6c0b04c2c71f48cafa99ff3746c516730e58c804335bf3b03e6"
+  },
+  "external_download_required": false,
+  "mode": "offline redraw of fixed results"
+}
