@@ -1,0 +1,56 @@
+{
+  "figure": "30.3",
+  "measurements": {
+    "eeg": {
+      "subject_agreement_null": 0.0425531914893617,
+      "displays": {
+        "PCA": {
+          "task_agreement": 0.4948116219667944,
+          "subject_agreement": 0.4646376811594203
+        },
+        "Diffusion": {
+          "task_agreement": 0.48978792767359014,
+          "subject_agreement": 0.6665700483091788
+        },
+        "UMAP": {
+          "task_agreement": 0.49013073872420515,
+          "subject_agreement": 0.9921739130434782
+        }
+      }
+    },
+    "ecg": {
+      "MI": 459,
+      "CD": 425,
+      "both": 151,
+      "detail": 1743
+    }
+  },
+  "sources": [
+    "https://physionet.org/content/eegmmidb/1.0.0/",
+    "https://physionet.org/content/ptb-xl/1.0.3/"
+  ],
+  "analysis": "EEG sinusoid relative to trial RMS; ECG delay only (milliseconds); 20 training neighbors.",
+  "table_contrast": "EEG 0.25; ECG 40 ms. Scores: subject-mean balanced accuracy and five-label macro-AUROC.",
+  "files_sha256": {
+    "display.npz": "930062997003810a3d8d20cd57a2585df1cb834d36ef5ea7b02235e5adf9239d",
+    "sweep.csv": "46d8d60857355e3ecbe28332cdc6448ea2418a9c4cb50ca29499d5529408f3e3",
+    "table_30_1.csv": "a114a565eda4964da8eafead7941327afc1eacad3d558cf845945a5539427ca3",
+    "table_30_2.csv": "78008e73efacf6552162592ad6d8f855bce3b22132a38cc7715d3553b228ef4f"
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-30-3.png": "aa7488fd9e8b728738c5a4bb0946624913096dc09e7d515b01f430d66660f1dd",
+    "examples/figure-30-3/figure_30_3.py": "f2c5528e028d83e84eb421688f5438670c6c78e59880562959548157366c4b42",
+    "examples/figure-30-3/figure_30_3.ipynb": "9a803dc49d944a3a72ad222ec55ca6ef52684eba76d18e111c7746bec5f09655",
+    "examples/figure-30-3/reanalysis.py": "1f6ec28e674d50b1568950e91c8f7de594e21ca23ac09ccbfa36273951b084cf",
+    "examples/figure-30-3/README.txt": "54cf2bff09e53768322afdcb6ccc2d50492982656dca0c6752bb49608e5e9aaa",
+    "examples/figure-30-3/DATA_SOURCE.txt": "82b52b585cfd60e40f8d7f186bb7cfa7244afd2dd92943fc6f286db7abef83d7",
+    "examples/figure-30-3/requirements.txt": "95b95ef19e8e5abaca99b83a760bae8bfa863b7c4b0c5ec45e04bbb6592772ef",
+    "examples/figure-30-3/requirements-refit.txt": "de477b719252a386410dd2ce432855df76984a3298ef87435b97bea24439a683",
+    "examples/figure-30-3/data/experiment.json": "fe2148a793729bdabcd11fdad128319491b2a956a60ce61c214ffb0caeef331c",
+    "examples/figure-30-3/data/table_30_1.csv": "a114a565eda4964da8eafead7941327afc1eacad3d558cf845945a5539427ca3",
+    "examples/figure-30-3/data/table_30_2.csv": "78008e73efacf6552162592ad6d8f855bce3b22132a38cc7715d3553b228ef4f",
+    "examples/figure-30-3/data/sweep.csv": "46d8d60857355e3ecbe28332cdc6448ea2418a9c4cb50ca29499d5529408f3e3",
+    "examples/figure-30-3/data/display.npz": "930062997003810a3d8d20cd57a2585df1cb834d36ef5ea7b02235e5adf9239d"
+  }
+}

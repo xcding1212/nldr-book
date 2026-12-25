@@ -1,0 +1,7 @@
+dataset,split,people,observations
+eeg,train,23,1035
+eeg,val,6,267
+eeg,test,6,270
+ecg,train,1760,1800
+ecg,val,379,400
+ecg,test,662,700

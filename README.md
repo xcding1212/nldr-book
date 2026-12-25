@@ -5,7 +5,7 @@ and Noisy Data: Theory, Methods, and Applications**, by Xiucai Ding.
 
 - Website: https://xcding1212.github.io/nldr-book/
 - Author: https://xcding1212.github.io/
-- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, 21.1-21.3, 22.1-22.2, 23.1, 24.1-24.2, 25.1-25.2, 26.1-26.2, 27.1-27.2, 28.1-28.5, and 29.1-29.5.
+- Reviewed examples currently available: Figures 1.1-1.4, 2.1-2.3, 3.1-3.3, 4.1-4.2, 5.1-5.2, 6.1-6.2, 7.1-7.4, 8.1-8.3, 9.1-9.2, 10.1-10.2, 11.1-11.2, 12.1-12.4, 13.1-13.2, 14.1-14.12, 15.1-15.4, 16.1-16.2, 17.1-17.2, 18.1-18.2, 19.1-19.2, 20.1-20.3, 21.1-21.3, 22.1-22.2, 23.1, 24.1-24.2, 25.1-25.2, 26.1-26.2, 27.1-27.2, 28.1-28.5, 29.1-29.5, and 30.1-30.5.
 
 ## Website
 
@@ -701,6 +701,16 @@ uses `requirements-refit.txt` and `--recompute` to retrieve and verify the
 GSE100866 CBMC files. Never commit download caches, barcode IDs or count matrices.
 Package each example with
 `python tools/prepare_chapter_28.py --figure-dir PATH --preview PNG`.
+
+## Reproduce Figures 30.1-30.5 and Tables 30.1-30.2
+
+Each EEG and ECG download contains one offline plotting script and an executed
+notebook, plus both tables and a six-level sensitivity sweep. In the extracted
+folder install `requirements.txt`, then run e.g. `python figure_30_5.py --rgb`.
+The optional `--recompute` path requires curl and `requirements-refit.txt`;
+it obtains selected PhysioNet recordings and refits both studies. See
+`DATA_SOURCE.txt` for attribution. The ECG sweep changes delay only.
+Maintainers: `python tools/prepare_chapter_30.py --figure-dir PATH --preview PNG`.
 
 ## Reproduce Figures 29.1-29.5 and Tables 29.1-29.2
 

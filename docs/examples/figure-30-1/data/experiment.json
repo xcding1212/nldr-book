@@ -1,0 +1,40 @@
+{
+  "figure": "30.1",
+  "measurements": {
+    "eeg": {
+      "subject_agreement_null": 0.0425531914893617,
+      "displays": {
+        "PCA": {
+          "task_agreement": 0.4948116219667944,
+          "subject_agreement": 0.4646376811594203
+        },
+        "Diffusion": {
+          "task_agreement": 0.48978792767359014,
+          "subject_agreement": 0.6665700483091788
+        },
+        "UMAP": {
+          "task_agreement": 0.49013073872420515,
+          "subject_agreement": 0.9921739130434782
+        }
+      }
+    },
+    "ecg": {
+      "MI": 459,
+      "CD": 425,
+      "both": 151,
+      "detail": 1743
+    }
+  },
+  "sources": [
+    "https://physionet.org/content/eegmmidb/1.0.0/",
+    "https://physionet.org/content/ptb-xl/1.0.3/"
+  ],
+  "analysis": "EEG sinusoid relative to trial RMS; ECG delay only (milliseconds); 20 training neighbors.",
+  "table_contrast": "EEG 0.25; ECG 40 ms. Scores: subject-mean balanced accuracy and five-label macro-AUROC.",
+  "files_sha256": {
+    "display.npz": "d40ca1badaebaf94adf3449660102f2ab2c7883664013b601b94a64da40ad3e8",
+    "sweep.csv": "46d8d60857355e3ecbe28332cdc6448ea2418a9c4cb50ca29499d5529408f3e3",
+    "table_30_1.csv": "a114a565eda4964da8eafead7941327afc1eacad3d558cf845945a5539427ca3",
+    "table_30_2.csv": "78008e73efacf6552162592ad6d8f855bce3b22132a38cc7715d3553b228ef4f"
+  }
+}

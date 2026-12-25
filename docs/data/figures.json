@@ -3204,6 +3204,389 @@
       "recompute_command_label": "Refit from images",
       "width": 1500,
       "height": 885
+    },
+    {
+      "title": "From waveforms to spectral features",
+      "summary": "Compare a three-second EEG imagery trial with a ten-second ECG record and see which bands enter the signal descriptors.",
+      "tags": [
+        "EEG",
+        "ECG",
+        "Welch",
+        "spectrum",
+        "band power"
+      ],
+      "facts": [
+        "Two recordings",
+        "Three traces",
+        "Welch spectra"
+      ],
+      "alt": "Blue and orange EEG traces and a teal ECG lead above their spectra with shaded feature bands.",
+      "caption": "The first held-out trial and record, with C3 and C4 in microvolts and lead II in millivolts. The lower panels use the same spectral windows and bands as the features.",
+      "notes": [
+        "EEG uses one-second windows and ECG two-second windows, both with 50% overlap. Time zero for the EEG trace is half a second after the cue.",
+        "A single lead or channel illustrates the measurement. Feature construction uses all 21 EEG channels or 12 ECG leads."
+      ],
+      "number": "30.1",
+      "chapter": 30,
+      "chapter_title": "EEG and ECG",
+      "slug": "figure-30-1",
+      "stem": "figure_30_1",
+      "image": "assets/figure-30-1.png",
+      "data_note": "Public PhysioNet data: EEG Motor Movement/Imagery v1.0.0 (Schalk, 2009; ODC-By 1.0) and PTB-XL v1.0.3 (Wagner et al., 2022; CC BY 4.0). Filtered examples and derived summaries for teaching, not clinical use.",
+      "data_links": [
+        {
+          "label": "EEG Motor Movement/Imagery",
+          "url": "https://physionet.org/content/eegmmidb/1.0.0/"
+        },
+        {
+          "label": "PTB-XL",
+          "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+        },
+        {
+          "label": "ODC-By 1.0",
+          "url": "https://opendatacommons.org/licenses/by/1-0/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 30.1 (.csv)",
+          "path": "examples/figure-30-1/data/table_30_1.csv"
+        },
+        {
+          "label": "Table 30.2 (.csv)",
+          "path": "examples/figure-30-1/data/table_30_2.csv"
+        },
+        {
+          "label": "All six levels (.csv)",
+          "path": "examples/figure-30-1/data/sweep.csv"
+        },
+        {
+          "label": "Measurements (.json)",
+          "path": "examples/figure-30-1/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-30-1/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Refit from PhysioNet",
+      "recompute_note": "Optional: install requirements-refit.txt and curl first. This downloads selected public recordings for both datasets and refits the study on CPU. Allow several GB of free space. Default redraws work offline.",
+      "recompute_command_label": "Refit from recordings",
+      "width": 1590,
+      "height": 990
+    },
+    {
+      "title": "Imagery task or participant identity?",
+      "summary": "Recolor each EEG map without moving any point: motor imagery and participant identity tell different stories.",
+      "tags": [
+        "EEG",
+        "UMAP",
+        "PCA",
+        "diffusion maps",
+        "participant",
+        "log covariance"
+      ],
+      "facts": [
+        "1,035 trials",
+        "23 participants",
+        "20 neighbors"
+      ],
+      "alt": "The same three maps show mixed imagery colors above and strongly participant-specific UMAP islands below.",
+      "caption": "Each column uses the same training coordinates twice. The top percentages average within-task agreement equally across tasks; the bottom percentages report same-participant neighbors.",
+      "notes": [
+        "In the two-dimensional UMAP display, 99.2% of neighbors share a participant, but only 49.0% match the task under class-balanced averaging.",
+        "These are training-neighborhood summaries, not accuracy estimates on new participants. The UMAP graph has six components."
+      ],
+      "number": "30.2",
+      "chapter": 30,
+      "chapter_title": "EEG and ECG",
+      "slug": "figure-30-2",
+      "stem": "figure_30_2",
+      "image": "assets/figure-30-2.png",
+      "data_note": "Public PhysioNet data: EEG Motor Movement/Imagery v1.0.0 (Schalk, 2009; ODC-By 1.0) and PTB-XL v1.0.3 (Wagner et al., 2022; CC BY 4.0). Filtered examples and derived summaries for teaching, not clinical use.",
+      "data_links": [
+        {
+          "label": "EEG Motor Movement/Imagery",
+          "url": "https://physionet.org/content/eegmmidb/1.0.0/"
+        },
+        {
+          "label": "PTB-XL",
+          "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+        },
+        {
+          "label": "ODC-By 1.0",
+          "url": "https://opendatacommons.org/licenses/by/1-0/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 30.1 (.csv)",
+          "path": "examples/figure-30-2/data/table_30_1.csv"
+        },
+        {
+          "label": "Table 30.2 (.csv)",
+          "path": "examples/figure-30-2/data/table_30_2.csv"
+        },
+        {
+          "label": "All six levels (.csv)",
+          "path": "examples/figure-30-2/data/sweep.csv"
+        },
+        {
+          "label": "Measurements (.json)",
+          "path": "examples/figure-30-2/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-30-2/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Refit from PhysioNet",
+      "recompute_note": "Optional: install requirements-refit.txt and curl first. This downloads selected public recordings for both datasets and refits the study on CPU. Allow several GB of free space. Default redraws work offline.",
+      "recompute_command_label": "Refit from recordings",
+      "width": 1620,
+      "height": 1035
+    },
+    {
+      "title": "Overlapping ECG annotations",
+      "summary": "Inspect two nonexclusive annotations on the same set of PTB-XL recordings.",
+      "tags": [
+        "ECG",
+        "PTB-XL",
+        "MI",
+        "CD",
+        "UMAP",
+        "diffusion maps",
+        "PCA"
+      ],
+      "facts": [
+        "1,800 records",
+        "Two annotations",
+        "151 carry both"
+      ],
+      "alt": "PCA, diffusion maps and UMAP with MI in orange and CD in blue in separate rows; diffusion maps include a detail view.",
+      "caption": "Of 1,800 training records, 459 carry MI and 425 carry CD. The two rows use identical coordinates. Gray means only that the displayed annotation is absent.",
+      "notes": [
+        "MI denotes myocardial infarction and CD conduction disturbance in the source annotation scheme. The two categories overlap.",
+        "Full retains every observation. Detail uses separate first-to-99th percentile limits on each diffusion axis, showing 1,743 records. No fit changes."
+      ],
+      "number": "30.3",
+      "chapter": 30,
+      "chapter_title": "EEG and ECG",
+      "slug": "figure-30-3",
+      "stem": "figure_30_3",
+      "image": "assets/figure-30-3.png",
+      "data_note": "Public PhysioNet data: EEG Motor Movement/Imagery v1.0.0 (Schalk, 2009; ODC-By 1.0) and PTB-XL v1.0.3 (Wagner et al., 2022; CC BY 4.0). Filtered examples and derived summaries for teaching, not clinical use.",
+      "data_links": [
+        {
+          "label": "EEG Motor Movement/Imagery",
+          "url": "https://physionet.org/content/eegmmidb/1.0.0/"
+        },
+        {
+          "label": "PTB-XL",
+          "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+        },
+        {
+          "label": "ODC-By 1.0",
+          "url": "https://opendatacommons.org/licenses/by/1-0/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 30.1 (.csv)",
+          "path": "examples/figure-30-3/data/table_30_1.csv"
+        },
+        {
+          "label": "Table 30.2 (.csv)",
+          "path": "examples/figure-30-3/data/table_30_2.csv"
+        },
+        {
+          "label": "All six levels (.csv)",
+          "path": "examples/figure-30-3/data/sweep.csv"
+        },
+        {
+          "label": "Measurements (.json)",
+          "path": "examples/figure-30-3/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-30-3/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Refit from PhysioNet",
+      "recompute_note": "Optional: install requirements-refit.txt and curl first. This downloads selected public recordings for both datasets and refits the study on CPU. Allow several GB of free space. Default redraws work offline.",
+      "recompute_command_label": "Refit from recordings",
+      "width": 1650,
+      "height": 1012
+    },
+    {
+      "title": "Which signals are neighbors?",
+      "summary": "Retrieve the same query using two descriptions of each signal and inspect the actual traces.",
+      "tags": [
+        "EEG",
+        "ECG",
+        "retrieval",
+        "band power",
+        "covariance",
+        "waveform",
+        "nearest neighbors"
+      ],
+      "facts": [
+        "Two queries",
+        "Four feature spaces",
+        "Three matches per row"
+      ],
+      "alt": "EEG channel C3 and ECG lead II are shown next to three training neighbors in each of two feature spaces.",
+      "caption": "The first held-out example of each kind stays fixed. Retrieval uses complete multichannel features before PCA; only three seconds of one channel are shown.",
+      "notes": [
+        "The EEG query is from S013. All six displayed matches are from S009, but their task labels differ. One trial appears in both lists.",
+        "The ECG waveform and descriptor lists have no common record in their first three. NORM and CD can occur together under the original annotation mapping."
+      ],
+      "number": "30.4",
+      "chapter": 30,
+      "chapter_title": "EEG and ECG",
+      "slug": "figure-30-4",
+      "stem": "figure_30_4",
+      "image": "assets/figure-30-4.png",
+      "data_note": "Public PhysioNet data: EEG Motor Movement/Imagery v1.0.0 (Schalk, 2009; ODC-By 1.0) and PTB-XL v1.0.3 (Wagner et al., 2022; CC BY 4.0). Filtered examples and derived summaries for teaching, not clinical use.",
+      "data_links": [
+        {
+          "label": "EEG Motor Movement/Imagery",
+          "url": "https://physionet.org/content/eegmmidb/1.0.0/"
+        },
+        {
+          "label": "PTB-XL",
+          "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+        },
+        {
+          "label": "ODC-By 1.0",
+          "url": "https://opendatacommons.org/licenses/by/1-0/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 30.1 (.csv)",
+          "path": "examples/figure-30-4/data/table_30_1.csv"
+        },
+        {
+          "label": "Table 30.2 (.csv)",
+          "path": "examples/figure-30-4/data/table_30_2.csv"
+        },
+        {
+          "label": "All six levels (.csv)",
+          "path": "examples/figure-30-4/data/sweep.csv"
+        },
+        {
+          "label": "Measurements (.json)",
+          "path": "examples/figure-30-4/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-30-4/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Refit from PhysioNet",
+      "recompute_note": "Optional: install requirements-refit.txt and curl first. This downloads selected public recordings for both datasets and refits the study on CPU. Allow several GB of free space. Default redraws work offline.",
+      "recompute_command_label": "Refit from recordings",
+      "width": 1650,
+      "height": 1095
+    },
+    {
+      "title": "When signals change, what stays stable?",
+      "summary": "Vary interference amplitude in EEG or delay in ECG and compare neighborhood retention with prediction on unseen people.",
+      "tags": [
+        "EEG",
+        "ECG",
+        "perturbation",
+        "UMAP",
+        "diffusion maps",
+        "PCA",
+        "sensitivity",
+        "retention"
+      ],
+      "facts": [
+        "Six levels",
+        "20 neighbors",
+        "Frozen models"
+      ],
+      "alt": "Four line plots compare neighbor retention and prediction as EEG interference or ECG delay increases.",
+      "caption": "Each row changes one quantity. Left: fraction of original training neighbors retained. Right: participant-mean balanced accuracy for EEG and five-label macro-AUROC for ECG.",
+      "notes": [
+        "At 40 ms of delay alone, the coarse waveform retains 61.6% of its neighbors and the descriptors retain 97.7%. The delay uses first-sample padding, without additional drift or noise.",
+        "The EEG disturbance adds a 20 Hz sinusoid before restoring the channel average reference. The three compressed codes have ten coordinates. The CSV also includes the 30-PC input."
+      ],
+      "number": "30.5",
+      "chapter": 30,
+      "chapter_title": "EEG and ECG",
+      "slug": "figure-30-5",
+      "stem": "figure_30_5",
+      "image": "assets/figure-30-5.png",
+      "data_note": "Public PhysioNet data: EEG Motor Movement/Imagery v1.0.0 (Schalk, 2009; ODC-By 1.0) and PTB-XL v1.0.3 (Wagner et al., 2022; CC BY 4.0). Filtered examples and derived summaries for teaching, not clinical use.",
+      "data_links": [
+        {
+          "label": "EEG Motor Movement/Imagery",
+          "url": "https://physionet.org/content/eegmmidb/1.0.0/"
+        },
+        {
+          "label": "PTB-XL",
+          "url": "https://physionet.org/content/ptb-xl/1.0.3/"
+        },
+        {
+          "label": "ODC-By 1.0",
+          "url": "https://opendatacommons.org/licenses/by/1-0/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 30.1 (.csv)",
+          "path": "examples/figure-30-5/data/table_30_1.csv"
+        },
+        {
+          "label": "Table 30.2 (.csv)",
+          "path": "examples/figure-30-5/data/table_30_2.csv"
+        },
+        {
+          "label": "All six levels (.csv)",
+          "path": "examples/figure-30-5/data/sweep.csv"
+        },
+        {
+          "label": "Measurements (.json)",
+          "path": "examples/figure-30-5/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-30-5/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Refit from PhysioNet",
+      "recompute_note": "Optional: install requirements-refit.txt and curl first. This downloads selected public recordings for both datasets and refits the study on CPU. Allow several GB of free space. Default redraws work offline.",
+      "recompute_command_label": "Refit from recordings",
+      "width": 1650,
+      "height": 1185
     }
   ]
 }
