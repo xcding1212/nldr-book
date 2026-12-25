@@ -1,158 +1,153 @@
-"""Figure 29.4: How spatial weight changes the comparison."""
-import argparse
-import os
-from pathlib import Path
-import hashlib
+"""Figure 29.4: Which images remain neighbors?. Redraw offline or refit explicitly."""
 import json
-import shutil
-import subprocess
-import tempfile
-import urllib.request
-
-import numpy as np
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize
+from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FuncFormatter
+from matplotlib.patches import Rectangle
+import numpy as np
 
-HOME = Path(__file__).resolve().parent
-DATA = HOME/"data"
-STEM = "spatial_parameter_sensitivity"
-SAMPLES = ("151673", "151507")
-WEIGHTS = (0,.25,.5,.75,1)
-KEYS = ("pca", "eta0_ks6", "eta0.5_ks6", "eta1_ks6")
-TITLES = ("PCA", "Expression graph", "Joint graph", "Spatial graph")
-LABELS = ("L1","L2","L3","L4","L5","L6","WM","Unassigned")
-LAYERS = np.array(["#633c8a","#3d70b5","#49b3cb","#208164","#e2b13e","#d66a40","#353849","#bfc6cd"])
-GROUPS = np.array(["#3463a6","#dc8935","#15847f","#925580","#bc4941","#83a045","#6daed6"])
-INK, GRAY = "#12365b", "#42566b"
-BLUE, RUST = "#156998", "#be521e"
-MOL = LinearSegmentedColormap.from_list("marker", ["#e4ebef","#98d8d1","#24a191","#046473","#102f53"])
-DEPTH = LinearSegmentedColormap.from_list("depth", ["#382255","#3a5791","#137d86","#64b572","#f7db51"])
-METRICS = ("reserved_gene_concordance","annotation_ari","boundary_separation","interior_splitting")
-plt.rcParams.update({
-    "font.family":"DejaVu Sans","font.size":8.1,"text.color":INK,
-    "axes.labelcolor":"#293a4a","axes.edgecolor":"#738491","axes.linewidth":0.6,
-    "xtick.color":"#425266","ytick.color":"#425266","xtick.labelsize":7.1,"ytick.labelsize":7.1,
-    "pdf.fonttype":42,"ps.fonttype":42,"mathtext.fontset":"dejavusans",
-    "figure.facecolor":"white","savefig.facecolor":"white","savefig.bbox":None,
-})
+import argparse
+import shutil
+import subprocess
+import os
+from pathlib import Path
+BASE = Path(__file__).resolve().parent
+NUMBER = 4
+NAME = 'imaging_neighbor_gallery'
+SETS = ('pathmnist', 'octmnist')
+CODES = ('CNN', 'input', 'PCA', 'Diffusion', 'UMAP')
+ABBR = {'pathmnist': ['ADI', 'BACK', 'DEB', 'LYM', 'MUC', 'MUS', 'NORM', 'STR', 'TUM'], 'octmnist': ['CNV', 'DME', 'Drusen', 'Normal']}
+INK, SUB, LIGHT = "#173655", "#41576b", "#c9d4de"
+TEAL, BLUE, GOLD = "#037d77", "#32629a", "#be5c19"
+COLOR = {"pathmnist": ["#2874ac","#a4a6b6","#de7a19","#068b7c","#8555a6",
+                        "#be4660","#7a9024","#44b5c8","#8e492d"],
+         "octmnist": ["#2457a1","#df781e","#098877","#a54478"]}
+HEAD = ["Histology", "Retinal OCT"]
 
-def to_cmyk(rgb, output):
-    gs = os.environ.get("GHOSTSCRIPT_BIN") or next(
-        (p for cmd in ("gswin64c", "gswin32c", "gs", "mgs")
-         if (p := shutil.which(cmd))), None)
-    if not gs:
-        raise RuntimeError("Set GHOSTSCRIPT_BIN or install Ghostscript for --cmyk.")
-    subprocess.run([
-        gs, "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite",
-        "-dCompatibilityLevel=1.4", "-dPDFSETTINGS=/prepress",
-        "-r600", "-dDownsampleColorImages=false", "-dAutoFilterColorImages=false",
-        "-dColorImageFilter=/FlateEncode",
-        "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
-        "-dOverrideICC", "-dEmbedAllFonts=true", "-dSubsetFonts=true",
-        "-dAutoRotatePages=/None", f"-sOutputFile={output}", str(rgb),
-    ], check=True)
+plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":13, "text.color":INK,
+                      "axes.labelcolor":INK, "pdf.fonttype":42, "mathtext.fontset":"dejavusans",
+                      "axes.titleweight":"bold", "axes.titlecolor":INK, "figure.facecolor":"white"})
 
 
-
-def canvas(h):
-    return plt.figure(figsize=(364/72,h/72))
-
-
-def panel(fig,x,y,s,fs=9.35):
-    return fig.text(x,y,s,ha="center",va="center",weight="bold",fontsize=fs)
-
-
-def weights(all_data):
-    fig=canvas(284)
-    titles=("Gene concordance, $Q_G$","Layer agreement (ARI)","Boundary separation, $B$","Within-layer splits, $I$")
-    for j,(metric,title) in enumerate(zip(METRICS,titles)):
-        x,y = (.296,.789)[j%2],(.953,.525)[j//2]
-        panel(fig,x,y,f"({chr(97+j)}) "+title,8.42)
-        ax=fig.add_axes((x-.181,y-.321,.362,.27))
-        ax.set_xlim(-.055,1.055)
-        ax.set_xticks(WEIGHTS,labels=["0","0.25","0.5","0.75","1"])
-        if j==0:
-            ax.set_ylim(0,.05)
-            ax.set_yticks(np.arange(0,.051,.01))
-            ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:f"{x:.2f}"))
-        elif j==1:
-            ax.set_ylim(.15,.25)
-            ax.set_yticks(np.arange(.15,.251,.025))
-            ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:f"{x:.3f}"))
-        else:
-            ax.set_ylim(0,.56)
-            ax.set_yticks(np.arange(0,.51,.1))
-            ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:f"{x:.0%}"))
-        ax.grid(axis="y",color="#dfe6e9",lw=.48,zorder=-2)
-        ax.axvline(.5,linestyle=(0,(3,3)),lw=.83,color="#8996a1",zorder=1)
-        ax.spines[["right","top"]].set_visible(False)
-        ax.tick_params(length=2.25,pad=2.2,width=.55)
-        for tick in ax.get_xticklabels()+ax.get_yticklabels():
-            tick.set_weight("semibold")
-        for a,col,marker,style in zip(all_data,(BLUE,RUST),("o","D"),("-",(0,(3,1.5)))):
-            series=[a["scores"][f"eta{w:g}_ks6"][metric] for w in WEIGHTS]
-            ax.plot(WEIGHTS,series,marker=marker,ms=4.8 if marker=="o" else 4.4,color=col,
-                    lw=1.42,mec="white",mew=.48,ls=style,zorder=3,label="Section "+a["sample"])
-        if j>=2:
-            ax.set_xlabel(r"Spatial weight $\eta$",weight="semibold",labelpad=3)
-    fig.legend(*ax.get_legend_handles_labels(),ncol=2,loc="center",bbox_to_anchor=(.504,.053),
-               frameon=False,handlelength=2.5,columnspacing=2.6,markerscale=1.25,
-               prop=dict(size=8.0,weight="semibold"),labelcolor=GRAY)
-    return fig
-
-def load_data(folder):
-    info = json.loads((DATA/"experiment.json").read_text(encoding="utf-8"))
-    if info["figure"] != "29.4":
-        raise ValueError("Wrong figure data.")
-    sections = []
-    arrays={}
-    for sample in SAMPLES:
-        a={k.split("_",1)[1]:v for k,v in arrays.items() if k.startswith(sample+"_")}
-        a["sample"]=sample
-        a["scores"]={k:r["10"] for k,r in info["scores"][sample].items()}
-        sections.append(a)
-    return sections
-
-
-def main(output_dir="outputs", *, recompute=False, cmyk=False):
-    folder=Path(output_dir).resolve()
-    if folder.is_relative_to(DATA):
-        raise ValueError("Use a separate output folder.")
-    folder.mkdir(parents=True,exist_ok=True)
-    if recompute:
-        from reanalysis import recompute as refit
-        sections=refit(folder/"reanalysis")
-    else:
-        sections=load_data(folder)
-    fig=weights(sections)
-    png=folder/(STEM+".png")
-    pdf=folder/(STEM+".pdf")
-    fig.savefig(png,dpi=216)
-    for bar in getattr(fig,"_scale_bars",[]):
-        bar.solids.set_rasterized(False)
-        bar.solids.set_edgecolor("face")
-        bar.solids.set_linewidth(.7)
-    if cmyk:
-        with tempfile.TemporaryDirectory(dir=folder) as tmp:
-            rgb=Path(tmp)/"plot.pdf"
-            fig.savefig(rgb)
-            to_cmyk(rgb,pdf)
-    else:
-        fig.savefig(pdf)
+def save(fig, number):
+    base = OUT / NAME
+    fig.savefig(base.with_suffix(".png"), dpi=150)
+    fig.savefig(base.with_suffix(".pdf"), dpi=320)
     plt.close(fig)
-    return png
+
+
+def txt(fig, x, y, label, size=13, color=INK, ha="center", weight="bold"):
+    w, h = fig.get_size_inches()
+    fig.text(x/w, 1-y/h, label, fontsize=size, color=color, ha=ha, va="center", weight=weight)
+
+
+def line(fig, a, b, y, color=LIGHT, lw=.9):
+    w,h = fig.get_size_inches()
+    fig.add_artist(Line2D([a/w,b/w], [1-y/h]*2, lw=lw, color=color, transform=fig.transFigure))
+
+
+def tile(fig, image, x, y, side, outline=None):
+    w, h = fig.get_size_inches()
+    ax = fig.add_axes([x/w, 1-(y+side)/h, side/w, side/h])
+    ax.imshow(image.squeeze(), cmap="gray", interpolation="nearest", vmin=0, vmax=255)
+    ax.set_axis_off()
+    if outline:
+        d = .024
+        fig.add_artist(Rectangle(((x-d)/w, 1-(y+side+d)/h), (side+2*d)/w, (side+2*d)/h,
+                                 transform=fig.transFigure, lw=2.1, ec=outline, fc="none"))
+
+
+def gallery():
+    fig = plt.figure(figsize=(10,7.38))
+    rowlab = ("CNN\n512D", "PCA\n30D", "PCA\n10D", "Diffusion\n10D", "UMAP\n10D")
+    for i, s in enumerate(SETS):
+        left = 1.45 + 4.36*i
+        images = dict(zip(g[s+"_ids"],g[s+"_images"]))
+        query = g[s+"_query"]
+        tile(fig, query, left, .045, 1.08)
+        txt(fig,left+1.31,.38,"("+chr(97+i)+") "+HEAD[i],15,ha="left")
+        txt(fig,left+1.31,.81,"Test query at left",12,SUB,ha="left",weight="normal")
+        for j in range(4):
+            txt(fig,left+.463+1.038*j,1.39,str(j+1),12.6,SUB)
+        ref = R[s]["input"]["top4"]
+        for row, name in enumerate(CODES):
+            y = 1.63 + row*1.025
+            if not i:
+                a,b = rowlab[row].split("\n")
+                txt(fig,1.21,y+.32,a,12.7,ha="right")
+                txt(fig,1.21,y+.60,b,11.8,SUB,ha="right",weight="normal")
+            for j,idx in enumerate(R[s][name]["top4"]):
+                tile(fig, images[idx], left+j*1.038,y,.926, GOLD if idx in ref and row!=1 else None)
+    txt(fig,1.21,1.39,"Rank",12.4,SUB,ha="right")
+    line(fig,.05,9.94,6.815)
+    fig.add_artist(Rectangle((.207, .025),.023,.031,transform=fig.transFigure,lw=2,ec=GOLD,fc="none"))
+    txt(fig,2.49,7.08,"Also among the four nearest images in 30-PC space",12.5,ha="left",weight="normal")
+    save(fig,4)
+
+
+def check_measurements():
+    if NUMBER in (2,3):
+        from scipy.spatial.distance import cdist
+        def ten(x):
+            d=cdist(x,x,metric="sqeuclidean")
+            np.fill_diagonal(d,np.inf)
+            return np.argsort(d,axis=1,kind="stable")[:,:10]
+        ref=ten(g["input"])
+        for i,row in enumerate(R[SETS[NUMBER-2]]["displays"]):
+            ids=ten(g[f"display_{i}"])
+            assert np.isclose(row["Q10"],overlap(ref,ids))
+    if NUMBER==5:
+        for s in SETS:
+            for name in CODES[2:]:
+                t=g[s+"_test_"+name]
+                assert np.isclose(R[s][name]["Q20"],overlap(t,g[s+"_ref"]))
+                assert np.isclose(R[s][name]["R20"],overlap(t,g[s+"_perturbed_"+name]))
+
+
+def overlap(a,b):
+    return (a[:,:,None] == b[:,None,:]).any(axis=2).mean()
+
+
+def to_cmyk(path):
+    gs = os.getenv("GHOSTSCRIPT_BIN") or next((shutil.which(n) for n in
+            ("gswin64c","gs","mgs") if shutil.which(n)),None)
+    if not gs:
+        raise RuntimeError("Install Ghostscript or set GHOSTSCRIPT_BIN.")
+    dest=path.with_suffix(".print.pdf")
+    subprocess.run([gs,"-q","-dSAFER","-dBATCH","-dNOPAUSE","-sDEVICE=pdfwrite",
+                    "-dPDFSETTINGS=/prepress","-dCompatibilityLevel=1.4","-dAutoRotatePages=/None",
+                    "-sColorConversionStrategy=CMYK","-sProcessColorModel=DeviceCMYK","-dOverrideICC",
+                    "-dDownsampleColorImages=false","-dEmbedAllFonts=true","-dSubsetFonts=true",
+                    "-sOutputFile="+str(dest),str(path)],check=True)
+    dest.replace(path)
+
+
+def main(output_dir="outputs",cmyk=False,recompute=False):
+    global OUT, g, R
+    OUT=Path(output_dir).resolve()
+    OUT.mkdir(parents=True,exist_ok=True)
+    data=BASE/"data"
+    if recompute:
+        from reanalysis import refit
+        data=OUT
+        R=refit(NUMBER,data)
+    else:
+        R=json.loads((data/"experiment.json").read_text(encoding="utf-8"))["measurements"]
+    with np.load(data/"display.npz",allow_pickle=False) as g:
+        check_measurements()
+        gallery()
+    if cmyk:
+        to_cmyk(OUT/(NAME+".pdf"))
+    return OUT/(NAME+".png")
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir",type=Path,default=Path("outputs"))
-    parser.add_argument("--recompute",action="store_true",help="Rebuild both sections from study files.")
-    flags=parser.add_mutually_exclusive_group()
-    flags.add_argument("--rgb",dest="cmyk",action="store_false")
-    flags.add_argument("--cmyk",dest="cmyk",action="store_true",help="Requires Ghostscript.")
-    parser.set_defaults(cmyk=False)
-    print(main(**vars(parser.parse_args())).name)
+    ap=argparse.ArgumentParser(description=__doc__)
+    mode=ap.add_mutually_exclusive_group()
+    mode.add_argument("--rgb",action="store_true")
+    mode.add_argument("--cmyk",action="store_true")
+    ap.add_argument("--recompute",action="store_true",help="Download both studies and refit on CPU.")
+    ap.add_argument("--output-dir",default="outputs")
+    args=ap.parse_args()
+    print(main(args.output_dir,args.cmyk,args.recompute))

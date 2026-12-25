@@ -13,76 +13,15 @@ import nbformat
 
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+NAMES = ("imaging_source_tiles", "imaging_pathmnist", "imaging_octmnist",
+         "imaging_neighbor_gallery", "imaging_evaluation")
 PACKAGES = {
-    "spatial_data_audit": ("figure-29-1", "figure_29_1", "experiment", (
-        "figure_29_1.py",
-        "figure_29_1.ipynb",
-        "reanalysis.py",
-        "README.txt",
-        "DATA_SOURCE.txt",
-        "requirements.txt",
-        "data/experiment.json",
-        "data/table_29_1.csv",
-        "data/table_29_2.csv",
-        "data/scores.csv",
-        "data/display.npz",
-        "requirements-refit.txt",
-    )),
-    "spatial_embeddings": ("figure-29-2", "figure_29_2", "experiment", (
-        "figure_29_2.py",
-        "figure_29_2.ipynb",
-        "reanalysis.py",
-        "README.txt",
-        "DATA_SOURCE.txt",
-        "requirements.txt",
-        "data/experiment.json",
-        "data/table_29_1.csv",
-        "data/table_29_2.csv",
-        "data/scores.csv",
-        "data/display.npz",
-        "requirements-refit.txt",
-    )),
-    "spatial_tissue_domains": ("figure-29-3", "figure_29_3", "experiment", (
-        "figure_29_3.py",
-        "figure_29_3.ipynb",
-        "reanalysis.py",
-        "README.txt",
-        "DATA_SOURCE.txt",
-        "requirements.txt",
-        "data/experiment.json",
-        "data/table_29_1.csv",
-        "data/table_29_2.csv",
-        "data/scores.csv",
-        "data/display.npz",
-        "requirements-refit.txt",
-    )),
-    "spatial_parameter_sensitivity": ("figure-29-4", "figure_29_4", "experiment", (
-        "figure_29_4.py",
-        "figure_29_4.ipynb",
-        "reanalysis.py",
-        "README.txt",
-        "DATA_SOURCE.txt",
-        "requirements.txt",
-        "data/experiment.json",
-        "data/table_29_1.csv",
-        "data/table_29_2.csv",
-        "data/scores.csv",
-        "requirements-refit.txt",
-    )),
-    "spatial_second_section": ("figure-29-5", "figure_29_5", "experiment", (
-        "figure_29_5.py",
-        "figure_29_5.ipynb",
-        "reanalysis.py",
-        "README.txt",
-        "DATA_SOURCE.txt",
-        "requirements.txt",
-        "data/experiment.json",
-        "data/table_29_1.csv",
-        "data/table_29_2.csv",
-        "data/scores.csv",
-        "data/display.npz",
-        "requirements-refit.txt",
-    )),
+    name: (f"figure-29-{j}", f"figure_29_{j}", "experiment", (
+        f"figure_29_{j}.py", f"figure_29_{j}.ipynb", "reanalysis.py",
+        "README.txt", "DATA_SOURCE.txt", "requirements.txt", "requirements-refit.txt",
+        "data/experiment.json", "data/table_29_1.csv", "data/table_29_2.csv",
+        "data/scores.csv", "data/display.npz",
+    )) for j, name in enumerate(NAMES, 1)
 }
 
 
@@ -121,7 +60,7 @@ def prepare(source, preview):
         for name in files:
             archive.write(destination / name, name)
     manifest = json.loads((destination / f"data/{data_name}.json").read_text(encoding="utf-8"))
-    manifest["external_download_required"] = slug == "figure-29-1"
+    manifest["external_download_required"] = False
     manifest["files"] = {
         path.relative_to(DOCS).as_posix(): sha256(path.read_bytes()).hexdigest()
         for path in [image, *(destination / name for name in files)]

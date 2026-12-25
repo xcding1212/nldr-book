@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Figure 29.2: Compare PCA and three graph representations of the same spots using a common layer palette. Code, notebook, data notes, and reproduction instructions.">
+  <meta name="description" content="Figure 29.2: Compare four two-dimensional displays fitted to the same histology features. Code, notebook, data notes, and reproduction instructions.">
   <meta name="theme-color" content="#102d3d">
-  <title>Figure 29.2 | Expression and spatial representations</title>
+  <title>Figure 29.2 | Tissue neighborhoods in PathMNIST</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=f8b98c2f01c3">
   <script src="../site.js?v=ab9aa35bb31a" defer></script>
@@ -23,18 +23,18 @@
   <main id="main" class="section-width figure-page-main">
     <div class="figure-page-heading">
       <p class="figure-breadcrumb"><a href="../index.html#code">Code &amp; figures</a><span aria-hidden="true"> / </span><a href="../index.html#chapter-29">Chapter 29</a></p>
-      <p class="eyebrow">Spatial Transcriptomics <span class="dot-separator">/</span> Figure 29.2</p>
-      <h1>Expression and spatial representations</h1>
-      <ul class="figure-facts" aria-label="Example details"><li>3,631 spots</li><li>10 fitted coordinates</li><li>2 display coordinates</li></ul>
+      <p class="eyebrow">Medical Imaging <span class="dot-separator">/</span> Figure 29.2</p>
+      <h1>Tissue neighborhoods in PathMNIST</h1>
+      <ul class="figure-facts" aria-label="Example details"><li>2,000 training images</li><li>30 input PCs</li><li>9 categories</li></ul>
     </div>
     <figure class="figure-artwork">
-      <img src="../assets/figure-29-2.png" width="1092" height="963" alt="Four projections colored by published layer. An enlarged panel and a full view show how extreme joint graph coordinates compress the central cloud." decoding="async">
-      <figcaption><strong>Figure 29.2.</strong> The fitted codes use RNA, location, or both. Every panel displays a two-dimensional PCA projection. Colors are applied only after fitting.</figcaption>
+      <img src="../assets/figure-29-2.png" width="1500" height="1282" alt="Histology points in PCA, diffusion maps, t-SNE and UMAP with colors for nine tissue categories." decoding="async">
+      <figcaption><strong>Figure 29.2.</strong> The colors identify annotations. Q10 is the mean fraction of the ten nearest neighbors in the 30-PC representation that remain neighbors in the display.</figcaption>
     </figure>
     <div class="figure-page-resources">
       <section class="figure-context" aria-labelledby="about-figure">
-        <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2><p>The joint panel enlarges 3,593 spots and shows all 3,631 in a separate full-range view.</p><p>Neighbor scores and clustering use the ten-dimensional codes, not these projections.</p>
-        <div class="resource-downloads"><a class="button button-primary" href="../downloads/figure-29-2.zip" download>Download complete example</a><a class="text-link" href="../examples/figure-29-2/figure_29_2.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/figure-29-2/figure_29_2.py" download>Python script (.py)</a><a class="text-link" href="../examples/figure-29-2/README.txt">Reproduction notes</a><a class="text-link" href="../examples/figure-29-2/DATA_SOURCE.txt">Data source and license</a><a class="text-link" href="../examples/figure-29-2/data/table_29_1.csv">Table 29.1 (.csv)</a><a class="text-link" href="../examples/figure-29-2/data/table_29_2.csv">Table 29.2 (.csv)</a><a class="text-link" href="../examples/figure-29-2/data/scores.csv">All 66 evaluations (.csv)</a><a class="text-link" href="../examples/figure-29-2/data/experiment.json">Settings and checksums (.json)</a><a class="text-link" href="../examples/figure-29-2/reanalysis.py">Full analysis (.py)</a></div>
+        <p class="eyebrow">About this example</p><h2 id="about-figure">Read the figure.</h2><p>The t-SNE map retains about five of the original ten neighbors per image on average. Even a largely single-color region can contain many new neighbors.</p><p>The colors are added after fitting. A category match need not be a match of individual images.</p>
+        <div class="resource-downloads"><a class="button button-primary" href="../downloads/figure-29-2.zip" download>Download complete example</a><a class="text-link" href="../examples/figure-29-2/figure_29_2.ipynb" download>Jupyter notebook (.ipynb)</a><a class="text-link" href="../examples/figure-29-2/figure_29_2.py" download>Python script (.py)</a><a class="text-link" href="../examples/figure-29-2/README.txt">Reproduction notes</a><a class="text-link" href="../examples/figure-29-2/DATA_SOURCE.txt">Data source and license</a><a class="text-link" href="../examples/figure-29-2/data/table_29_1.csv">Table 29.1 (.csv)</a><a class="text-link" href="../examples/figure-29-2/data/table_29_2.csv">Table 29.2 (.csv)</a><a class="text-link" href="../examples/figure-29-2/data/scores.csv">Neighborhood scores (.csv)</a><a class="text-link" href="../examples/figure-29-2/data/experiment.json">Settings and measurements (.json)</a><a class="text-link" href="../examples/figure-29-2/reanalysis.py">Full analysis (.py)</a></div>
         <p class="download-note">Use the complete package to keep the required files together. Individual script and notebook links are also provided for inspection.</p>
       </section>
       <section class="terminal-guide" aria-label="Reproduction commands">
@@ -44,10 +44,10 @@
         <div class="command-block"><div><span class="command-label">Generate the screen artwork</span><button type="button" class="copy-button" data-copy="python figure_29_2.py --rgb --output-dir outputs" aria-label="Copy generate the screen artwork command">Copy</button></div><pre><code>python figure_29_2.py --rgb --output-dir outputs</code></pre></div>
         <p>The PNG and PDF are saved in <code>outputs/</code>. Open <code>figure_29_2.ipynb</code> in Jupyter or VS Code using the same Python environment for the notebook version.</p>
         <details><summary>Prepare CMYK artwork</summary><p>Install Ghostscript on PATH or set <code>GHOSTSCRIPT_BIN</code>, then use <code>--cmyk</code> instead of <code>--rgb</code>. RGB export does not require Ghostscript.</p></details>
-        <details><summary>Recompute from HumanPilot</summary><p>Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.</p><div class="command-block"><div><span class="command-label">Refit both sections</span><button type="button" class="copy-button" data-copy="python figure_29_2.py --recompute --rgb --output-dir outputs" aria-label="Copy refit both sections command">Copy</button></div><pre><code>python figure_29_2.py --recompute --rgb --output-dir outputs</code></pre></div></details>
+        <details><summary>Refit using MedMNIST+</summary><p>Optional: install requirements-refit.txt first. This downloads two image archives and frozen ResNet-18 weights. Allow several GB of disk space. The default redraw is offline.</p><div class="command-block"><div><span class="command-label">Refit from images</span><button type="button" class="copy-button" data-copy="python figure_29_2.py --recompute --rgb --output-dir outputs" aria-label="Copy refit from images command">Copy</button></div><pre><code>python figure_29_2.py --recompute --rgb --output-dir outputs</code></pre></div></details>
       </section>
     </div>
-    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.</p><div class="data-source-links"><a class="text-link" href="https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376">HumanPilot study files</a><a class="text-link" href="https://doi.org/10.1038/s41593-020-00787-0">DLPFC study</a></div></section>
+    <section class="figure-data-note" aria-labelledby="data-heading"><p class="eyebrow">Data &amp; provenance</p><h2 id="data-heading">Know the source.</h2><p>PathMNIST and OCTMNIST, MedMNIST+ v3 (Yang et al., 2024), CC BY 4.0. Selected images and derived measurements for educational use. No clinical evaluation is implied.</p><div class="data-source-links"><a class="text-link" href="https://zenodo.org/records/10519652">MedMNIST+ v3</a><a class="text-link" href="https://doi.org/10.1371/journal.pmed.1002730">Histology study</a><a class="text-link" href="https://doi.org/10.1016/j.cell.2018.02.010">OCT study</a><a class="text-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></section>
     <nav class="figure-pagination" aria-label="Figure navigation"><a href="figure-29-1.html">Previous: Figure 29.1</a><a href="figure-29-3.html">Next: Figure 29.3</a></nav>
     <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
   </main>

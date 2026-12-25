@@ -704,12 +704,14 @@ Package each example with
 
 ## Reproduce Figures 29.1-29.5 and Tables 29.1-29.2
 
-Each spatial transcriptomics ZIP includes a Python script, an executed notebook,
-both tables and 66 evaluations. Run `python figure_29_1.py --rgb` with the
-matching number. Figure 29.1 retrieves one checked image from HumanPilot.
-The other four figures redraw offline. For a full analysis of both sections
-install `requirements-refit.txt` and add `--recompute`. Keep downloaded files
-outside this repository. Package with
+Each Medical Imaging ZIP includes a Python script, an executed notebook,
+the offline display data, two tables and neighborhood scores. Use Python
+3.12, install `requirements.txt`, then run `python figure_29_1.py --rgb`
+with the matching figure number. PathMNIST and OCTMNIST examples are
+from [MedMNIST+](https://zenodo.org/records/10519652) (CC BY 4.0).
+For an optional full refit outside this repository, install
+`requirements-refit.txt` and add `--recompute`. This downloads the original
+archives and pretrained weights. Package each reviewed folder with
 `python tools/prepare_chapter_29.py --figure-dir PATH --preview PNG`.
 
 ## Updates

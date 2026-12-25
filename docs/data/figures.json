@@ -2836,44 +2836,48 @@
       "recompute_command_label": "Run full analysis"
     },
     {
-      "number": "29.1",
-      "slug": "figure-29-1",
-      "chapter": 29,
-      "chapter_title": "Spatial Transcriptomics",
-      "title": "Tissue morphology and molecular measurements",
-      "summary": "Compare the same field of view in histology, RNA depth, cortical annotations and expression of a reserved gene.",
-      "tags": [
-        "DLPFC",
-        "HumanPilot",
-        "histology",
-        "MOBP",
-        "Visium",
+      "summary": "Compare nine categories of colorectal tissue patches with four categories of retinal OCT scans.",
+      "alt": "Nine labeled RGB tissue patches beside four labeled grayscale cross sections.",
+      "caption": "The first retained training image in each category at 64 by 64 pixels. Labels are used to assemble the gallery, not to fit the maps.",
+      "facts": [
+        "13 categories",
+        "64 by 64 pixels",
         "Table 29.1"
       ],
+      "notes": [
+        "The scale of a pixel need not correspond to the same physical distance in different images. The panels illustrate the sampled units, not class prototypes.",
+        "The analysis keeps the published split roles and removes byte-identical duplicates. Image-level results cannot establish independence at the patient level."
+      ],
+      "tags": [
+        "MedMNIST+",
+        "PathMNIST",
+        "OCTMNIST",
+        "histology scans Table 29.1"
+      ],
+      "title": "Histology patches and retinal scans",
+      "number": "29.1",
+      "chapter": 29,
+      "chapter_title": "Medical Imaging",
+      "slug": "figure-29-1",
       "stem": "figure_29_1",
       "image": "assets/figure-29-1.png",
-      "width": 1092,
-      "height": 1125,
-      "alt": "Tissue and spot maps for section 151673. Strong MOBP expression in the lower left coincides with much of the published white matter.",
-      "caption": "UMI counts use only the training genes. The held-out MOBP expression is log-normalized using the training library. Gray marks spots without a published annotation.",
-      "facts": [
-        "Section 151673",
-        "3,631 retained spots",
-        "6,766 reserved genes"
-      ],
-      "notes": [
-        "Read each panel at the same tissue location. WM means white matter; L1 to L6 are cortical layers.",
-        "The histology panel comes from the HumanPilot study. Redrawing this panel retrieves its original image and verifies the published package checksum."
-      ],
-      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. The script downloads the original histology image on first use and checks its SHA-256 digest. Source matrices and barcodes are not bundled.",
+      "data_note": "PathMNIST and OCTMNIST, MedMNIST+ v3 (Yang et al., 2024), CC BY 4.0. Selected images and derived measurements for educational use. No clinical evaluation is implied.",
       "data_links": [
         {
-          "label": "HumanPilot study files",
-          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+          "label": "MedMNIST+ v3",
+          "url": "https://zenodo.org/records/10519652"
         },
         {
-          "label": "DLPFC study",
-          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+          "label": "Histology study",
+          "url": "https://doi.org/10.1371/journal.pmed.1002730"
+        },
+        {
+          "label": "OCT study",
+          "url": "https://doi.org/10.1016/j.cell.2018.02.010"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "resource_links": [
@@ -2886,11 +2890,11 @@
           "path": "examples/figure-29-1/data/table_29_2.csv"
         },
         {
-          "label": "All 66 evaluations (.csv)",
+          "label": "Neighborhood scores (.csv)",
           "path": "examples/figure-29-1/data/scores.csv"
         },
         {
-          "label": "Settings and checksums (.json)",
+          "label": "Settings and measurements (.json)",
           "path": "examples/figure-29-1/data/experiment.json"
         },
         {
@@ -2899,48 +2903,55 @@
         }
       ],
       "recompute": true,
-      "recompute_heading": "Recompute from HumanPilot",
-      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
-      "recompute_command_label": "Refit both sections"
+      "recompute_heading": "Refit using MedMNIST+",
+      "recompute_note": "Optional: install requirements-refit.txt first. This downloads two image archives and frozen ResNet-18 weights. Allow several GB of disk space. The default redraw is offline.",
+      "recompute_command_label": "Refit from images",
+      "width": 1500,
+      "height": 877
     },
     {
-      "number": "29.2",
-      "slug": "figure-29-2",
-      "chapter": 29,
-      "chapter_title": "Spatial Transcriptomics",
-      "title": "Expression and spatial representations",
-      "summary": "Compare PCA and three graph representations of the same spots using a common layer palette.",
-      "tags": [
-        "DLPFC",
-        "HumanPilot",
-        "PCA",
-        "spectral embedding",
-        "spatial weight"
-      ],
-      "stem": "figure_29_2",
-      "image": "assets/figure-29-2.png",
-      "width": 1092,
-      "height": 963,
-      "alt": "Four projections colored by published layer. An enlarged panel and a full view show how extreme joint graph coordinates compress the central cloud.",
-      "caption": "The fitted codes use RNA, location, or both. Every panel displays a two-dimensional PCA projection. Colors are applied only after fitting.",
+      "summary": "Compare four two-dimensional displays fitted to the same histology features.",
+      "alt": "Histology points in PCA, diffusion maps, t-SNE and UMAP with colors for nine tissue categories.",
+      "caption": "The colors identify annotations. Q10 is the mean fraction of the ten nearest neighbors in the 30-PC representation that remain neighbors in the display.",
       "facts": [
-        "3,631 spots",
-        "10 fitted coordinates",
-        "2 display coordinates"
+        "2,000 training images",
+        "30 input PCs",
+        "9 categories"
       ],
       "notes": [
-        "The joint panel enlarges 3,593 spots and shows all 3,631 in a separate full-range view.",
-        "Neighbor scores and clustering use the ten-dimensional codes, not these projections."
+        "The t-SNE map retains about five of the original ten neighbors per image on average. Even a largely single-color region can contain many new neighbors.",
+        "The colors are added after fitting. A category match need not be a match of individual images."
       ],
-      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "tags": [
+        "MedMNIST+",
+        "PathMNIST",
+        "OCTMNIST",
+        "t-SNE UMAP diffusion maps PCA"
+      ],
+      "title": "Tissue neighborhoods in PathMNIST",
+      "number": "29.2",
+      "chapter": 29,
+      "chapter_title": "Medical Imaging",
+      "slug": "figure-29-2",
+      "stem": "figure_29_2",
+      "image": "assets/figure-29-2.png",
+      "data_note": "PathMNIST and OCTMNIST, MedMNIST+ v3 (Yang et al., 2024), CC BY 4.0. Selected images and derived measurements for educational use. No clinical evaluation is implied.",
       "data_links": [
         {
-          "label": "HumanPilot study files",
-          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+          "label": "MedMNIST+ v3",
+          "url": "https://zenodo.org/records/10519652"
         },
         {
-          "label": "DLPFC study",
-          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+          "label": "Histology study",
+          "url": "https://doi.org/10.1371/journal.pmed.1002730"
+        },
+        {
+          "label": "OCT study",
+          "url": "https://doi.org/10.1016/j.cell.2018.02.010"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "resource_links": [
@@ -2953,11 +2964,11 @@
           "path": "examples/figure-29-2/data/table_29_2.csv"
         },
         {
-          "label": "All 66 evaluations (.csv)",
+          "label": "Neighborhood scores (.csv)",
           "path": "examples/figure-29-2/data/scores.csv"
         },
         {
-          "label": "Settings and checksums (.json)",
+          "label": "Settings and measurements (.json)",
           "path": "examples/figure-29-2/data/experiment.json"
         },
         {
@@ -2966,48 +2977,55 @@
         }
       ],
       "recompute": true,
-      "recompute_heading": "Recompute from HumanPilot",
-      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
-      "recompute_command_label": "Refit both sections"
+      "recompute_heading": "Refit using MedMNIST+",
+      "recompute_note": "Optional: install requirements-refit.txt first. This downloads two image archives and frozen ResNet-18 weights. Allow several GB of disk space. The default redraw is offline.",
+      "recompute_command_label": "Refit from images",
+      "width": 1500,
+      "height": 1282
     },
     {
-      "number": "29.3",
-      "slug": "figure-29-3",
-      "chapter": 29,
-      "chapter_title": "Spatial Transcriptomics",
-      "title": "Tissue domains and anatomical boundaries",
-      "summary": "Compare expression, joint and spatial partitions with the published layers at measured tissue positions.",
-      "tags": [
-        "DLPFC",
-        "HumanPilot",
-        "K-means",
-        "boundaries",
-        "Table 29.2"
-      ],
-      "stem": "figure_29_3",
-      "image": "assets/figure-29-3.png",
-      "width": 1092,
-      "height": 1089,
-      "alt": "The joint graph gives smoother groups than the expression graph, but splits fewer edges across the published layer boundaries.",
-      "caption": "B measures the fraction of cross-layer edges split by a partition. I measures the corresponding fraction within layers. Both use edges with two annotated endpoints.",
+      "summary": "Compare four maps of the same retinal scans without interpreting category order as disease severity.",
+      "alt": "Four scatterplots with partially overlapping CNV, DME, drusen and normal categories.",
+      "caption": "Each map uses the same 30 principal components. Q10 compares sets of ten training neighbors, excluding the query itself.",
       "facts": [
-        "7 groups",
-        "1,065 cross-layer edges",
-        "9,997 within-layer edges"
+        "2,000 training images",
+        "30 input PCs",
+        "4 categories"
       ],
       "notes": [
-        "C1 to C7 are independent group identifiers in each fit. The layer legend applies only to the reference map.",
-        "In section 151673, changing from expression to joint reduces within-layer splits from 45.0% to 10.3% and boundary separation from 47.1% to 11.7%."
+        "The annotation colors overlap even where the display shows a clear gradient. The categories do not define a severity axis.",
+        "The t-SNE map retains 35.9% of the ten-neighbor relations, compared with 18.9% for UMAP. These proportions describe the training displays, not diagnostic accuracy."
       ],
-      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "tags": [
+        "MedMNIST+",
+        "PathMNIST",
+        "OCTMNIST",
+        "retina t-SNE UMAP diffusion PCA"
+      ],
+      "title": "Retinal image neighborhoods in OCTMNIST",
+      "number": "29.3",
+      "chapter": 29,
+      "chapter_title": "Medical Imaging",
+      "slug": "figure-29-3",
+      "stem": "figure_29_3",
+      "image": "assets/figure-29-3.png",
+      "data_note": "PathMNIST and OCTMNIST, MedMNIST+ v3 (Yang et al., 2024), CC BY 4.0. Selected images and derived measurements for educational use. No clinical evaluation is implied.",
       "data_links": [
         {
-          "label": "HumanPilot study files",
-          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+          "label": "MedMNIST+ v3",
+          "url": "https://zenodo.org/records/10519652"
         },
         {
-          "label": "DLPFC study",
-          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+          "label": "Histology study",
+          "url": "https://doi.org/10.1371/journal.pmed.1002730"
+        },
+        {
+          "label": "OCT study",
+          "url": "https://doi.org/10.1016/j.cell.2018.02.010"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "resource_links": [
@@ -3020,11 +3038,11 @@
           "path": "examples/figure-29-3/data/table_29_2.csv"
         },
         {
-          "label": "All 66 evaluations (.csv)",
+          "label": "Neighborhood scores (.csv)",
           "path": "examples/figure-29-3/data/scores.csv"
         },
         {
-          "label": "Settings and checksums (.json)",
+          "label": "Settings and measurements (.json)",
           "path": "examples/figure-29-3/data/experiment.json"
         },
         {
@@ -3033,49 +3051,55 @@
         }
       ],
       "recompute": true,
-      "recompute_heading": "Recompute from HumanPilot",
-      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
-      "recompute_command_label": "Refit both sections"
+      "recompute_heading": "Refit using MedMNIST+",
+      "recompute_note": "Optional: install requirements-refit.txt first. This downloads two image archives and frozen ResNet-18 weights. Allow several GB of disk space. The default redraw is offline.",
+      "recompute_command_label": "Refit from images",
+      "width": 1500,
+      "height": 1221
     },
     {
-      "number": "29.4",
-      "slug": "figure-29-4",
-      "chapter": 29,
-      "chapter_title": "Spatial Transcriptomics",
-      "title": "How spatial weight changes the comparison",
-      "summary": "Follow four criteria as the spatial contribution increases from zero to one in each cortical section.",
-      "tags": [
-        "DLPFC",
-        "HumanPilot",
-        "sensitivity",
-        "ARI",
-        "held-out genes",
-        "Table 29.2"
-      ],
-      "stem": "figure_29_4",
-      "image": "assets/figure-29-4.png",
-      "width": 1092,
-      "height": 852,
-      "alt": "Four line plots show modest changes in held-out gene concordance and layer agreement, alongside large declines in both types of edge splitting.",
-      "caption": "The vertical line marks the prespecified weight of 0.5. Each code uses ten coordinates. The spatial graph has six neighbors before symmetrization.",
+      "summary": "Follow two fixed queries through a CNN, a 30-PC reference and three ten-dimensional codes.",
+      "alt": "One query per dataset above five rows of four retrieved images. Orange outlines mark matches to the 30-PC row.",
+      "caption": "Within each panel, the training library and query are fixed. Orange frames mark images that occur among the four nearest in the 30-PC row, regardless of rank.",
       "facts": [
-        "2 sections",
-        "5 spatial weights",
-        "4 criteria"
+        "2 test queries",
+        "4 neighbors",
+        "5 representations"
       ],
       "notes": [
-        "Spatial smoothing can reduce both fragmentation and boundary resolution. Read the lower two panels together.",
-        "The scores file also gives dimension, neighbor-count and coordinate-permutation checks for both sections."
+        "The query is the first retained test image in source order. Its annotation is not used for retrieval. Compare the identities of the images, not just their appearance.",
+        "For the OCT query, PCA, diffusion maps and UMAP in ten dimensions retain two, zero and one of the four reference images. A single query is illustrative."
       ],
-      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "tags": [
+        "MedMNIST+",
+        "PathMNIST",
+        "OCTMNIST",
+        "image retrieval CNN"
+      ],
+      "title": "Which images remain neighbors?",
+      "number": "29.4",
+      "chapter": 29,
+      "chapter_title": "Medical Imaging",
+      "slug": "figure-29-4",
+      "stem": "figure_29_4",
+      "image": "assets/figure-29-4.png",
+      "data_note": "PathMNIST and OCTMNIST, MedMNIST+ v3 (Yang et al., 2024), CC BY 4.0. Selected images and derived measurements for educational use. No clinical evaluation is implied.",
       "data_links": [
         {
-          "label": "HumanPilot study files",
-          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+          "label": "MedMNIST+ v3",
+          "url": "https://zenodo.org/records/10519652"
         },
         {
-          "label": "DLPFC study",
-          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+          "label": "Histology study",
+          "url": "https://doi.org/10.1371/journal.pmed.1002730"
+        },
+        {
+          "label": "OCT study",
+          "url": "https://doi.org/10.1016/j.cell.2018.02.010"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "resource_links": [
@@ -3088,11 +3112,11 @@
           "path": "examples/figure-29-4/data/table_29_2.csv"
         },
         {
-          "label": "All 66 evaluations (.csv)",
+          "label": "Neighborhood scores (.csv)",
           "path": "examples/figure-29-4/data/scores.csv"
         },
         {
-          "label": "Settings and checksums (.json)",
+          "label": "Settings and measurements (.json)",
           "path": "examples/figure-29-4/data/experiment.json"
         },
         {
@@ -3101,49 +3125,55 @@
         }
       ],
       "recompute": true,
-      "recompute_heading": "Recompute from HumanPilot",
-      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
-      "recompute_command_label": "Refit both sections"
+      "recompute_heading": "Refit using MedMNIST+",
+      "recompute_note": "Optional: install requirements-refit.txt first. This downloads two image archives and frozen ResNet-18 weights. Allow several GB of disk space. The default redraw is offline.",
+      "recompute_command_label": "Refit from images",
+      "width": 1500,
+      "height": 1107
     },
     {
-      "number": "29.5",
-      "slug": "figure-29-5",
-      "chapter": 29,
-      "chapter_title": "Spatial Transcriptomics",
-      "title": "Spatial domains in a second donor",
-      "summary": "Read the two tissue sections side by side by column, comparing the same fitting policy without retuning.",
-      "tags": [
-        "DLPFC",
-        "HumanPilot",
-        "replication",
-        "donors",
-        "spatial domains",
-        "Table 29.2"
-      ],
-      "stem": "figure_29_5",
-      "image": "assets/figure-29-5.png",
-      "width": 1092,
-      "height": 915,
-      "alt": "In two rows, reference maps show layered cortex, expression partitions appear fragmented, and joint partitions form larger contiguous groups.",
-      "caption": "Each row was fitted independently. The policy is the same, but the learned directions and partition labels are specific to each section.",
+      "summary": "Separate the effects of reducing dimension and changing the appearance of a query.",
+      "alt": "Two rows of dot plots compare overlap after compression and retention after a controlled appearance change.",
+      "caption": "Left: shared training neighbors between 30 and ten dimensions. Right: neighbors retained within the same ten-dimensional map after changing the test image. Each comparison uses 20 neighbors.",
       "facts": [
-        "2 donors",
-        "7,811 retained spots",
-        "7 groups per fit"
+        "1,000 histology queries",
+        "975 OCT queries",
+        "20 neighbors"
       ],
       "notes": [
-        "The main and second sections come from different donors. The second fit is not a frozen predictor transferred from the first.",
-        "Repeated colors among fitted groups do not establish matching biological identities."
+        "The training library stays fixed. Color gains and an offset change histology images; contrast adjustment and noise change OCT scans.",
+        "PCA has the highest mean retention in these comparisons. The balanced accuracy of a linear classifier follows a different ordering; see Table 29.2."
       ],
-      "data_note": "Maynard et al. (2021), HumanPilot DLPFC. Redraw the figure offline with the derived display inputs. Source matrices and barcodes are not bundled.",
+      "tags": [
+        "MedMNIST+",
+        "PathMNIST",
+        "OCTMNIST",
+        "Q20 R20 perturbation Table 29.2"
+      ],
+      "title": "Compression and appearance sensitivity",
+      "number": "29.5",
+      "chapter": 29,
+      "chapter_title": "Medical Imaging",
+      "slug": "figure-29-5",
+      "stem": "figure_29_5",
+      "image": "assets/figure-29-5.png",
+      "data_note": "PathMNIST and OCTMNIST, MedMNIST+ v3 (Yang et al., 2024), CC BY 4.0. Selected images and derived measurements for educational use. No clinical evaluation is implied.",
       "data_links": [
         {
-          "label": "HumanPilot study files",
-          "url": "https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376"
+          "label": "MedMNIST+ v3",
+          "url": "https://zenodo.org/records/10519652"
         },
         {
-          "label": "DLPFC study",
-          "url": "https://doi.org/10.1038/s41593-020-00787-0"
+          "label": "Histology study",
+          "url": "https://doi.org/10.1371/journal.pmed.1002730"
+        },
+        {
+          "label": "OCT study",
+          "url": "https://doi.org/10.1016/j.cell.2018.02.010"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "resource_links": [
@@ -3156,11 +3186,11 @@
           "path": "examples/figure-29-5/data/table_29_2.csv"
         },
         {
-          "label": "All 66 evaluations (.csv)",
+          "label": "Neighborhood scores (.csv)",
           "path": "examples/figure-29-5/data/scores.csv"
         },
         {
-          "label": "Settings and checksums (.json)",
+          "label": "Settings and measurements (.json)",
           "path": "examples/figure-29-5/data/experiment.json"
         },
         {
@@ -3169,9 +3199,11 @@
         }
       ],
       "recompute": true,
-      "recompute_heading": "Recompute from HumanPilot",
-      "recompute_note": "Install requirements-refit.txt with python -m pip install -r requirements-refit.txt. This option verifies the original study files and fits both sections without pooling. It can take several minutes. Numerical libraries can affect fitted coordinates.",
-      "recompute_command_label": "Refit both sections"
+      "recompute_heading": "Refit using MedMNIST+",
+      "recompute_note": "Optional: install requirements-refit.txt first. This downloads two image archives and frozen ResNet-18 weights. Allow several GB of disk space. The default redraw is offline.",
+      "recompute_command_label": "Refit from images",
+      "width": 1500,
+      "height": 885
     }
   ]
 }

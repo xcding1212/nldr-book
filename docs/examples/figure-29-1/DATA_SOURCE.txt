@@ -1,11 +1,13 @@
-Maynard et al. (2021), Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex.
-https://doi.org/10.1038/s41593-020-00787-0
-HumanPilot / Lieber Institute for Brain Development
-https://github.com/LieberInstitute/HumanPilot/tree/044446d6bd8fc154aa74f7be62ec67effb1ec376
-
-Sections 151673 and 151507. The source URLs, identifiers, checksums and
-software versions are in data/experiment.json. Tissue image in Figure 29.1:
-HumanPilot, 10X/151673/tissue_lowres_image.png, displayed in the same field
-of view as the spot maps. Histology, annotations and counts retain their
-original attribution and source terms. No separate source images, count
-matrices or barcode lists are included in the package.
+J. Yang, R. Shi, D. Wei, Z. Liu, L. Zhao, B. Ke, H. Pfister and B. Ni (2024).
+MedMNIST+, version 3.0: PathMNIST and OCTMNIST, 64-pixel release.
+https://zenodo.org/records/10519652 | CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+MedMNIST v2: https://doi.org/10.1038/s41597-022-01721-8
+Histology source: Kather et al. (2019), https://doi.org/10.1371/journal.pmed.1002730
+OCT source: Kermany et al. (2018), https://doi.org/10.1016/j.cell.2018.02.010
+Adaptations: subset selection and exact-image deduplication, galleries, learned
+coordinates, neighbor lists and summaries. Only the examples needed to draw
+this figure are included. No endorsement by the data creators is implied.
+Source archives and the torchvision ResNet-18 IMAGENET1K_V1 checkpoint
+are not bundled. Their URLs and hashes are recorded in data/experiment.json.
+Image-level educational example, not a clinical decision tool.

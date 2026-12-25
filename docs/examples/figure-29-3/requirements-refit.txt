@@ -1,4 +1,8 @@
 -r requirements.txt
-scipy==1.17.1
+umap-learn==0.5.8
 scikit-learn==1.8.0
-h5py==3.16.0
+numba==0.61.2
+pynndescent==0.6.0
+pillow==12.1.1
+torch==2.8.0
+torchvision==0.23.0

@@ -1,215 +1,143 @@
-"""Figure 29.1: Tissue morphology and molecular measurements."""
-import argparse
-import os
-from pathlib import Path
-import hashlib
+"""Figure 29.1: Histology patches and retinal scans. Redraw offline or refit explicitly."""
 import json
-import shutil
-import subprocess
-import tempfile
-import urllib.request
-
-import numpy as np
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize
+from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FuncFormatter
+from matplotlib.patches import Rectangle
+import numpy as np
 
-HOME = Path(__file__).resolve().parent
-DATA = HOME/"data"
-STEM = "spatial_data_audit"
-SAMPLES = ("151673", "151507")
-WEIGHTS = (0,.25,.5,.75,1)
-KEYS = ("pca", "eta0_ks6", "eta0.5_ks6", "eta1_ks6")
-TITLES = ("PCA", "Expression graph", "Joint graph", "Spatial graph")
-LABELS = ("L1","L2","L3","L4","L5","L6","WM","Unassigned")
-LAYERS = np.array(["#633c8a","#3d70b5","#49b3cb","#208164","#e2b13e","#d66a40","#353849","#bfc6cd"])
-GROUPS = np.array(["#3463a6","#dc8935","#15847f","#925580","#bc4941","#83a045","#6daed6"])
-INK, GRAY = "#12365b", "#42566b"
-BLUE, RUST = "#156998", "#be521e"
-MOL = LinearSegmentedColormap.from_list("marker", ["#e4ebef","#98d8d1","#24a191","#046473","#102f53"])
-DEPTH = LinearSegmentedColormap.from_list("depth", ["#382255","#3a5791","#137d86","#64b572","#f7db51"])
-METRICS = ("reserved_gene_concordance","annotation_ari","boundary_separation","interior_splitting")
-plt.rcParams.update({
-    "font.family":"DejaVu Sans","font.size":8.1,"text.color":INK,
-    "axes.labelcolor":"#293a4a","axes.edgecolor":"#738491","axes.linewidth":0.6,
-    "xtick.color":"#425266","ytick.color":"#425266","xtick.labelsize":7.1,"ytick.labelsize":7.1,
-    "pdf.fonttype":42,"ps.fonttype":42,"mathtext.fontset":"dejavusans",
-    "figure.facecolor":"white","savefig.facecolor":"white","savefig.bbox":None,
-})
+import argparse
+import shutil
+import subprocess
+import os
+from pathlib import Path
+BASE = Path(__file__).resolve().parent
+NUMBER = 1
+NAME = 'imaging_source_tiles'
+SETS = ('pathmnist', 'octmnist')
+CODES = ('CNN', 'input', 'PCA', 'Diffusion', 'UMAP')
+ABBR = {'pathmnist': ['ADI', 'BACK', 'DEB', 'LYM', 'MUC', 'MUS', 'NORM', 'STR', 'TUM'], 'octmnist': ['CNV', 'DME', 'Drusen', 'Normal']}
+INK, SUB, LIGHT = "#173655", "#41576b", "#c9d4de"
+TEAL, BLUE, GOLD = "#037d77", "#32629a", "#be5c19"
+COLOR = {"pathmnist": ["#2874ac","#a4a6b6","#de7a19","#068b7c","#8555a6",
+                        "#be4660","#7a9024","#44b5c8","#8e492d"],
+         "octmnist": ["#2457a1","#df781e","#098877","#a54478"]}
+HEAD = ["Histology", "Retinal OCT"]
 
-def to_cmyk(rgb, output):
-    gs = os.environ.get("GHOSTSCRIPT_BIN") or next(
-        (p for cmd in ("gswin64c", "gswin32c", "gs", "mgs")
-         if (p := shutil.which(cmd))), None)
-    if not gs:
-        raise RuntimeError("Set GHOSTSCRIPT_BIN or install Ghostscript for --cmyk.")
-    subprocess.run([
-        gs, "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite",
-        "-dCompatibilityLevel=1.4", "-dPDFSETTINGS=/prepress",
-        "-r600", "-dDownsampleColorImages=false", "-dAutoFilterColorImages=false",
-        "-dColorImageFilter=/FlateEncode",
-        "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
-        "-dOverrideICC", "-dEmbedAllFonts=true", "-dSubsetFonts=true",
-        "-dAutoRotatePages=/None", f"-sOutputFile={output}", str(rgb),
-    ], check=True)
+plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":13, "text.color":INK,
+                      "axes.labelcolor":INK, "pdf.fonttype":42, "mathtext.fontset":"dejavusans",
+                      "axes.titleweight":"bold", "axes.titlecolor":INK, "figure.facecolor":"white"})
 
 
-
-def canvas(h):
-    return plt.figure(figsize=(364/72,h/72))
-
-
-def panel(fig,x,y,s,fs=9.35):
-    return fig.text(x,y,s,ha="center",va="center",weight="bold",fontsize=fs)
-
-
-def rowkey(fig,y,x0,x1,labels,colors,size=7.7,r=5.5):
-    # Measure the text so that "Unassigned" cannot collide with the other labels.
-    from matplotlib.textpath import TextPath
-    from matplotlib.font_manager import FontProperties
-    fp = FontProperties(family="DejaVu Sans",weight="semibold",size=size)
-    widths = np.array([TextPath((0,0),s,prop=fp).get_extents().width for s in labels])
-    space = ((x1-x0)*364-sum(widths)-len(labels)*(r+3.2))/(len(labels)-1)
-    assert space>2.5,space
-    x = x0*364
-    for s,c,w in zip(labels,colors,widths):
-        fig.add_artist(Line2D([(x+r/2)/364],[y],transform=fig.transFigure,marker="o",
-                              markeredgewidth=0,ms=r,color=c,linestyle="none"))
-        fig.text((x+r+3.2)/364,y,s,ha="left",va="center",fontproperties=fp,color="#344353")
-        x += r+3.2+w+space
-
-
-def layer_key(fig,y):
-    rowkey(fig,y,.046,.954,LABELS,LAYERS)
-
-
-def tissue(fig,rect,a,colors=None,*,values=None,cmap=None,norm=None,histology=False):
-    ax = fig.add_axes(rect)
-    xy = a["xy"]
-    margin = 1.7*a["step"]
-    lo = xy.min(0)-margin
-    hi = xy.max(0)+margin
-    ax.set(xlim=(lo[0],hi[0]),ylim=(hi[1],lo[1]))
-    ax.set_aspect("equal",adjustable="box")
-    ax.set_axis_off()
-    if histology:
-        source = plt.imread(a["histology"])
-        ax.imshow(source,origin="upper",interpolation="none")
-        ax.set(xlim=(lo[0],hi[0]),ylim=(hi[1],lo[1]))
-        return
-    points_per_pixel = min(rect[2]*364/(hi[0]-lo[0]),rect[3]*fig.get_figheight()*72/(hi[1]-lo[1]))
-    area = (a["step"]*points_per_pixel*1.025)**2
-    if values is not None:
-        colors = cmap(norm(values))
-    ax.scatter(*xy.T,c=colors,s=area,linewidths=0,edgecolors="none",clip_on=True)
-
-
-def scale(fig,cx,y,norm,cmap,ticks,labels):
-    ax = fig.add_axes([cx-.176,y,.352,.019])
-    bar = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm,cmap=cmap),cax=ax,orientation="horizontal")
-    bar.outline.set_visible(False)
-    fig._scale_bars = getattr(fig, "_scale_bars", []) + [bar]
-    bar.ax.minorticks_off()
-    bar.set_ticks(ticks,labels=labels)
-    bar.ax.tick_params(length=2,pad=1.8,width=.6,labelsize=7)
-    for t in bar.ax.get_xticklabels():
-        t.set_weight("bold")
-
-
-def audit(a):
-    fig = canvas(375)
-    for j,title in enumerate(("Tissue morphology","Training RNA (UMIs)","Published layers",r"$\it{MOBP}$ expression")):
-        x = (.254,.746)[j%2]
-        y = (.975,.492)[j//2]
-        panel(fig,x,y,f"({chr(97+j)}) "+title,9.25)
-        area = (x-.225,y-.369,.45,.337)
-        if j==0:
-            tissue(fig,area,a,histology=True)
-        elif j==1:
-            norm = LogNorm(500,15000)
-            tissue(fig,area,a,values=a["umi"],cmap=DEPTH,norm=norm)
-            scale(fig,x,y-.404,norm,DEPTH,[500,1000,2000,5000,10000],["500","1k","2k","5k","10k"])
-        elif j==2:
-            tissue(fig,area,a,LAYERS[a["reference"]])
-        else:
-            norm = Normalize(0,4)
-            tissue(fig,area,a,values=a["marker_mobp"],cmap=MOL,norm=norm)
-            scale(fig,x,y-.404,norm,MOL,[0,1,2,3,4],["0","1","2","3","4"])
-    layer_key(fig,.018)
-    return fig
-
-def tissue_image(folder, info):
-    name = "151673_histology.png"
-    source = info["source"]["files"][name]
-    path = Path(os.environ.get("DLPFC_RAW",folder/"raw"))/name
-    if not path.exists():
-        if "DLPFC_RAW" in os.environ:
-            raise FileNotFoundError(path)
-        path.parent.mkdir(exist_ok=True,parents=True)
-        with urllib.request.urlopen(source["url"],timeout=90) as response:
-            buf=response.read()
-        if hashlib.sha256(buf).hexdigest()!=source["sha256"]:
-            raise ValueError("Image checksum mismatch.")
-        path.write_bytes(buf)
-    if hashlib.sha256(path.read_bytes()).hexdigest()!=source["sha256"]:
-        raise ValueError("The cached histology image has changed.")
-    return path
-
-
-def load_data(folder):
-    info = json.loads((DATA/"experiment.json").read_text(encoding="utf-8"))
-    if info["figure"] != "29.1":
-        raise ValueError("Wrong figure data.")
-    sections = []
-    with np.load(DATA/"display.npz",allow_pickle=False) as archive:
-        arrays={key:archive[key] for key in archive.files}
-    for sample in SAMPLES[:1]:
-        a={k.split("_",1)[1]:v for k,v in arrays.items() if k.startswith(sample+"_")}
-        a["sample"]=sample
-        a["scores"]={k:r["10"] for k,r in info["scores"][sample].items()}
-        a["histology"]=tissue_image(folder,info)
-        sections.append(a)
-    return sections
-
-
-def main(output_dir="outputs", *, recompute=False, cmyk=False):
-    folder=Path(output_dir).resolve()
-    if folder.is_relative_to(DATA):
-        raise ValueError("Use a separate output folder.")
-    folder.mkdir(parents=True,exist_ok=True)
-    if recompute:
-        from reanalysis import recompute as refit
-        sections=refit(folder/"reanalysis")
-    else:
-        sections=load_data(folder)
-    fig=audit(sections[0])
-    png=folder/(STEM+".png")
-    pdf=folder/(STEM+".pdf")
-    fig.savefig(png,dpi=216)
-    for bar in getattr(fig,"_scale_bars",[]):
-        bar.solids.set_rasterized(False)
-        bar.solids.set_edgecolor("face")
-        bar.solids.set_linewidth(.7)
-    if cmyk:
-        with tempfile.TemporaryDirectory(dir=folder) as tmp:
-            rgb=Path(tmp)/"plot.pdf"
-            fig.savefig(rgb)
-            to_cmyk(rgb,pdf)
-    else:
-        fig.savefig(pdf)
+def save(fig, number):
+    base = OUT / NAME
+    fig.savefig(base.with_suffix(".png"), dpi=150)
+    fig.savefig(base.with_suffix(".pdf"), dpi=320)
     plt.close(fig)
-    return png
+
+
+def txt(fig, x, y, label, size=13, color=INK, ha="center", weight="bold"):
+    w, h = fig.get_size_inches()
+    fig.text(x/w, 1-y/h, label, fontsize=size, color=color, ha=ha, va="center", weight=weight)
+
+
+def line(fig, a, b, y, color=LIGHT, lw=.9):
+    w,h = fig.get_size_inches()
+    fig.add_artist(Line2D([a/w,b/w], [1-y/h]*2, lw=lw, color=color, transform=fig.transFigure))
+
+
+def tile(fig, image, x, y, side, outline=None):
+    w, h = fig.get_size_inches()
+    ax = fig.add_axes([x/w, 1-(y+side)/h, side/w, side/h])
+    ax.imshow(image.squeeze(), cmap="gray", interpolation="nearest", vmin=0, vmax=255)
+    ax.set_axis_off()
+    if outline:
+        d = .024
+        fig.add_artist(Rectangle(((x-d)/w, 1-(y+side+d)/h), (side+2*d)/w, (side+2*d)/h,
+                                 transform=fig.transFigure, lw=2.1, ec=outline, fc="none"))
+
+
+def examples():
+    fig = plt.figure(figsize=(10,5.85))
+    for i,s in enumerate(SETS):
+        x = .10 if not i else 5.22
+        n = 3 - i
+        width = 4.68
+        side = (width - (n-1)*.12)/n
+        ystep = (5.29+.06)/n
+        txt(fig, x + width/2, .20, ["(a) Histology: PathMNIST","(b) Retinal OCT: OCTMNIST"][i], 16)
+        images = g[s+"_images"]
+        for c,label in enumerate(ABBR[s]):
+            y = .49 + (c//n)*ystep
+            x0 = x + (c%n)*(side+.12)
+            tile(fig, images[c], x0,y,side)
+            txt(fig, x0+side/2, y+side+.155, label, 12.6)
+    save(fig,1)
+
+
+def check_measurements():
+    if NUMBER in (2,3):
+        from scipy.spatial.distance import cdist
+        def ten(x):
+            d=cdist(x,x,metric="sqeuclidean")
+            np.fill_diagonal(d,np.inf)
+            return np.argsort(d,axis=1,kind="stable")[:,:10]
+        ref=ten(g["input"])
+        for i,row in enumerate(R[SETS[NUMBER-2]]["displays"]):
+            ids=ten(g[f"display_{i}"])
+            assert np.isclose(row["Q10"],overlap(ref,ids))
+    if NUMBER==5:
+        for s in SETS:
+            for name in CODES[2:]:
+                t=g[s+"_test_"+name]
+                assert np.isclose(R[s][name]["Q20"],overlap(t,g[s+"_ref"]))
+                assert np.isclose(R[s][name]["R20"],overlap(t,g[s+"_perturbed_"+name]))
+
+
+def overlap(a,b):
+    return (a[:,:,None] == b[:,None,:]).any(axis=2).mean()
+
+
+def to_cmyk(path):
+    gs = os.getenv("GHOSTSCRIPT_BIN") or next((shutil.which(n) for n in
+            ("gswin64c","gs","mgs") if shutil.which(n)),None)
+    if not gs:
+        raise RuntimeError("Install Ghostscript or set GHOSTSCRIPT_BIN.")
+    dest=path.with_suffix(".print.pdf")
+    subprocess.run([gs,"-q","-dSAFER","-dBATCH","-dNOPAUSE","-sDEVICE=pdfwrite",
+                    "-dCompatibilityLevel=1.3","-dPDFSETTINGS=/prepress","-dAutoRotatePages=/None",
+                    "-sColorConversionStrategy=CMYK","-sProcessColorModel=DeviceCMYK","-dOverrideICC",
+                    "-dDownsampleColorImages=false","-dEmbedAllFonts=true","-dSubsetFonts=true",
+                    "-sOutputFile="+str(dest),str(path)],check=True)
+    dest.replace(path)
+
+
+def main(output_dir="outputs",cmyk=False,recompute=False):
+    global OUT, g, R
+    OUT=Path(output_dir).resolve()
+    OUT.mkdir(parents=True,exist_ok=True)
+    data=BASE/"data"
+    if recompute:
+        from reanalysis import refit
+        data=OUT
+        R=refit(NUMBER,data)
+    else:
+        R=json.loads((data/"experiment.json").read_text(encoding="utf-8"))["measurements"]
+    with np.load(data/"display.npz",allow_pickle=False) as g:
+        check_measurements()
+        examples()
+    if cmyk:
+        to_cmyk(OUT/(NAME+".pdf"))
+    return OUT/(NAME+".png")
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir",type=Path,default=Path("outputs"))
-    parser.add_argument("--recompute",action="store_true",help="Rebuild both sections from study files.")
-    flags=parser.add_mutually_exclusive_group()
-    flags.add_argument("--rgb",dest="cmyk",action="store_false")
-    flags.add_argument("--cmyk",dest="cmyk",action="store_true",help="Requires Ghostscript.")
-    parser.set_defaults(cmyk=False)
-    print(main(**vars(parser.parse_args())).name)
+    ap=argparse.ArgumentParser(description=__doc__)
+    mode=ap.add_mutually_exclusive_group()
+    mode.add_argument("--rgb",action="store_true")
+    mode.add_argument("--cmyk",action="store_true")
+    ap.add_argument("--recompute",action="store_true",help="Download both studies and refit on CPU.")
+    ap.add_argument("--output-dir",default="outputs")
+    args=ap.parse_args()
+    print(main(args.output_dir,args.cmyk,args.recompute))
