@@ -1,0 +1,7 @@
+dataset,split,patients,units,available_targets,readmissions
+diabetes,train,1970,2000,2000,229
+diabetes,val,583,600,600,69
+diabetes,test,970,1000,1000,104
+mimic,train,55,128,116,
+mimic,val,19,50,44,
+mimic,test,18,48,47,

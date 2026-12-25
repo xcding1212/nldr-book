@@ -3587,6 +3587,405 @@
       "recompute_command_label": "Refit from recordings",
       "width": 1650,
       "height": 1185
+    },
+    {
+      "title": "From irregular events to laboratory windows",
+      "summary": "Follow one admission from measurement to recorded availability, then compare coverage across held-out windows.",
+      "tags": [
+        "EHR",
+        "MIMIC-IV",
+        "missingness",
+        "laboratory",
+        "time windows"
+      ],
+      "facts": [
+        "12 hours",
+        "10 tests",
+        "48 test windows"
+      ],
+      "alt": "One timeline with two retained windows above a count matrix and bars showing the proportion of windows containing each test.",
+      "caption": "An input result counts only if measured in the window and available by its end. The bottom panels show all 48 retained test windows, not just those of the admission above.",
+      "notes": [
+        "The first window has just one eligible input type. The second and fourth have nine each and meet the three-type threshold.",
+        "Sodium is recorded in 47 of 48 windows and lactate in 14. A blank test history does not mean a normal result."
+      ],
+      "number": "31.1",
+      "chapter": 31,
+      "chapter_title": "Electronic Health Records",
+      "slug": "figure-31-1",
+      "stem": "figure_31_1",
+      "image": "assets/figure-31-1.png",
+      "data_note": "UCI Diabetes 130-US Hospitals (Clore et al., 2014; CC BY 4.0) and the MIMIC-IV Clinical Database Demo v2.2 (Johnson et al., 2023; ODbL 1.0). Derived teaching examples, not clinical tools.",
+      "data_links": [
+        {
+          "label": "UCI Diabetes",
+          "url": "https://doi.org/10.24432/C5230J"
+        },
+        {
+          "label": "MIMIC-IV Demo",
+          "url": "https://physionet.org/content/mimic-iv-demo/2.2/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "ODbL 1.0",
+          "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 31.1 (.csv)",
+          "path": "examples/figure-31-1/data/table_31_1.csv"
+        },
+        {
+          "label": "Table 31.2 (.csv)",
+          "path": "examples/figure-31-1/data/table_31_2.csv"
+        },
+        {
+          "label": "Process weights (.csv)",
+          "path": "examples/figure-31-1/data/weights.csv"
+        },
+        {
+          "label": "Thinning runs (.csv)",
+          "path": "examples/figure-31-1/data/replicates.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-31-1/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-31-1/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Reproduce the analysis",
+      "recompute_note": "Optional: install requirements-refit.txt and curl. A refit downloads the public UCI table and MIMIC-IV Demo, not the credentialed database. Default redraws use only the included data.",
+      "recompute_command_label": "Refit from public records",
+      "width": 1624,
+      "height": 1131
+    },
+    {
+      "title": "Readmission and the intensity of care",
+      "summary": "Color the same hospital encounters twice, first by recorded readmission and then by how many laboratory procedures were performed.",
+      "tags": [
+        "EHR",
+        "UCI",
+        "diabetes",
+        "readmission",
+        "PCA",
+        "diffusion maps",
+        "UMAP"
+      ],
+      "facts": [
+        "2,000 encounters",
+        "30 input PCs",
+        "Three maps"
+      ],
+      "alt": "PCA, diffusion maps with an enlarged detail, and UMAP colored by readmission status and laboratory count.",
+      "caption": "Each column repeats the same training coordinates. Orange marks the 229 encounters with a recorded readmission in under 30 days. The lower row uses a log color scale with ticks in original counts.",
+      "notes": [
+        "The diffusion detail uses the 2.5th to 97.5th percentile of each axis and contains 1,833 encounters. The full view retains all 2,000.",
+        "Procedure count helps construct the geometry. Readmission does not. Displaying the former is a check on the fitted representation, not an independent prediction test."
+      ],
+      "number": "31.2",
+      "chapter": 31,
+      "chapter_title": "Electronic Health Records",
+      "slug": "figure-31-2",
+      "stem": "figure_31_2",
+      "image": "assets/figure-31-2.png",
+      "data_note": "UCI Diabetes 130-US Hospitals (Clore et al., 2014; CC BY 4.0) and the MIMIC-IV Clinical Database Demo v2.2 (Johnson et al., 2023; ODbL 1.0). Derived teaching examples, not clinical tools.",
+      "data_links": [
+        {
+          "label": "UCI Diabetes",
+          "url": "https://doi.org/10.24432/C5230J"
+        },
+        {
+          "label": "MIMIC-IV Demo",
+          "url": "https://physionet.org/content/mimic-iv-demo/2.2/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "ODbL 1.0",
+          "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 31.1 (.csv)",
+          "path": "examples/figure-31-2/data/table_31_1.csv"
+        },
+        {
+          "label": "Table 31.2 (.csv)",
+          "path": "examples/figure-31-2/data/table_31_2.csv"
+        },
+        {
+          "label": "Process weights (.csv)",
+          "path": "examples/figure-31-2/data/weights.csv"
+        },
+        {
+          "label": "Thinning runs (.csv)",
+          "path": "examples/figure-31-2/data/replicates.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-31-2/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-31-2/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Reproduce the analysis",
+      "recompute_note": "Optional: install requirements-refit.txt and curl. A refit downloads the public UCI table and MIMIC-IV Demo, not the credentialed database. Default redraws use only the included data.",
+      "recompute_command_label": "Refit from public records",
+      "width": 1624,
+      "height": 1116
+    },
+    {
+      "title": "Which encounters stay neighbors?",
+      "summary": "Vary the weight of the care-process block before compression and track the identities of the nearest training encounters.",
+      "tags": [
+        "EHR",
+        "UCI",
+        "weighting",
+        "neighbors",
+        "sensitivity"
+      ],
+      "facts": [
+        "41 weights",
+        "15 neighbors",
+        "1,000 queries"
+      ],
+      "alt": "A matrix of neighbor ranks for four process weights and a curve of average retention peaking at the reference weight of one.",
+      "caption": "Numbers in the top panel are ranks in the reference list, not patient identifiers. The lower panel averages the fraction retained across all held-out encounters.",
+      "notes": [
+        "With process weight zero the first query keeps 4 of its 15 reference neighbors. The test-set mean is 22.5%.",
+        "The peak at one is forced by the reference definition. It does not identify an optimal clinical weight."
+      ],
+      "number": "31.3",
+      "chapter": 31,
+      "chapter_title": "Electronic Health Records",
+      "slug": "figure-31-3",
+      "stem": "figure_31_3",
+      "image": "assets/figure-31-3.png",
+      "data_note": "UCI Diabetes 130-US Hospitals (Clore et al., 2014; CC BY 4.0) and the MIMIC-IV Clinical Database Demo v2.2 (Johnson et al., 2023; ODbL 1.0). Derived teaching examples, not clinical tools.",
+      "data_links": [
+        {
+          "label": "UCI Diabetes",
+          "url": "https://doi.org/10.24432/C5230J"
+        },
+        {
+          "label": "MIMIC-IV Demo",
+          "url": "https://physionet.org/content/mimic-iv-demo/2.2/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "ODbL 1.0",
+          "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 31.1 (.csv)",
+          "path": "examples/figure-31-3/data/table_31_1.csv"
+        },
+        {
+          "label": "Table 31.2 (.csv)",
+          "path": "examples/figure-31-3/data/table_31_2.csv"
+        },
+        {
+          "label": "Process weights (.csv)",
+          "path": "examples/figure-31-3/data/weights.csv"
+        },
+        {
+          "label": "Thinning runs (.csv)",
+          "path": "examples/figure-31-3/data/replicates.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-31-3/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-31-3/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Reproduce the analysis",
+      "recompute_note": "Optional: install requirements-refit.txt and curl. A refit downloads the public UCI table and MIMIC-IV Demo, not the credentialed database. Default redraws use only the included data.",
+      "recompute_command_label": "Refit from public records",
+      "width": 1624,
+      "height": 1007
+    },
+    {
+      "title": "Withheld creatinine and measurement frequency",
+      "summary": "Compare creatinine with the number of available input measurements on three maps of the same hospital windows.",
+      "tags": [
+        "EHR",
+        "MIMIC-IV",
+        "creatinine",
+        "PCA",
+        "diffusion maps",
+        "UMAP"
+      ],
+      "facts": [
+        "128 windows",
+        "55 patients",
+        "116 targets"
+      ],
+      "alt": "Three training maps colored first by creatinine, using crosses for unavailable results, and then by input event count.",
+      "caption": "The two rows use identical coordinates in each column. Creatinine is excluded from all input values, masks, counts and recencies. Color bars show original units on log-transformed scales.",
+      "notes": [
+        "The upper row is a same-window annotation, not a future outcome. Gray crosses denote windows without an available target.",
+        "Input counts are part of the observation process. Their spatial pattern can differ from that of withheld creatinine."
+      ],
+      "number": "31.4",
+      "chapter": 31,
+      "chapter_title": "Electronic Health Records",
+      "slug": "figure-31-4",
+      "stem": "figure_31_4",
+      "image": "assets/figure-31-4.png",
+      "data_note": "UCI Diabetes 130-US Hospitals (Clore et al., 2014; CC BY 4.0) and the MIMIC-IV Clinical Database Demo v2.2 (Johnson et al., 2023; ODbL 1.0). Derived teaching examples, not clinical tools.",
+      "data_links": [
+        {
+          "label": "UCI Diabetes",
+          "url": "https://doi.org/10.24432/C5230J"
+        },
+        {
+          "label": "MIMIC-IV Demo",
+          "url": "https://physionet.org/content/mimic-iv-demo/2.2/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "ODbL 1.0",
+          "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 31.1 (.csv)",
+          "path": "examples/figure-31-4/data/table_31_1.csv"
+        },
+        {
+          "label": "Table 31.2 (.csv)",
+          "path": "examples/figure-31-4/data/table_31_2.csv"
+        },
+        {
+          "label": "Process weights (.csv)",
+          "path": "examples/figure-31-4/data/weights.csv"
+        },
+        {
+          "label": "Thinning runs (.csv)",
+          "path": "examples/figure-31-4/data/replicates.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-31-4/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-31-4/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Reproduce the analysis",
+      "recompute_note": "Optional: install requirements-refit.txt and curl. A refit downloads the public UCI table and MIMIC-IV Demo, not the credentialed database. Default redraws use only the included data.",
+      "recompute_command_label": "Refit from public records",
+      "width": 1624,
+      "height": 1116
+    },
+    {
+      "title": "What changes when measurements are removed?",
+      "summary": "Remove input events from fixed test windows and compare the effects on neighbor identity and reconstruction error.",
+      "tags": [
+        "EHR",
+        "MIMIC-IV",
+        "missingness",
+        "sensitivity",
+        "thinning",
+        "creatinine"
+      ],
+      "facts": [
+        "30 paired draws",
+        "Six representations",
+        "15 neighbors"
+      ],
+      "alt": "Two line plots showing falling neighbor retention and rising normalized reconstruction error as fewer events are retained.",
+      "caption": "Left: original training neighbors retained across 48 test windows. Right: normalized reconstruction error on the 47 windows with creatinine. Each retention probability below one uses 30 paired draws.",
+      "notes": [
+        "At half retention the content-only description keeps about 62% of its original neighbors, compared with 39% for the joint representation.",
+        "The ten-coordinate PCA code has lower mean error than content alone at this level. The draws vary available inputs, not the sampled people or the fitted models."
+      ],
+      "number": "31.5",
+      "chapter": 31,
+      "chapter_title": "Electronic Health Records",
+      "slug": "figure-31-5",
+      "stem": "figure_31_5",
+      "image": "assets/figure-31-5.png",
+      "data_note": "UCI Diabetes 130-US Hospitals (Clore et al., 2014; CC BY 4.0) and the MIMIC-IV Clinical Database Demo v2.2 (Johnson et al., 2023; ODbL 1.0). Derived teaching examples, not clinical tools.",
+      "data_links": [
+        {
+          "label": "UCI Diabetes",
+          "url": "https://doi.org/10.24432/C5230J"
+        },
+        {
+          "label": "MIMIC-IV Demo",
+          "url": "https://physionet.org/content/mimic-iv-demo/2.2/"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "ODbL 1.0",
+          "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "resource_links": [
+        {
+          "label": "Table 31.1 (.csv)",
+          "path": "examples/figure-31-5/data/table_31_1.csv"
+        },
+        {
+          "label": "Table 31.2 (.csv)",
+          "path": "examples/figure-31-5/data/table_31_2.csv"
+        },
+        {
+          "label": "Process weights (.csv)",
+          "path": "examples/figure-31-5/data/weights.csv"
+        },
+        {
+          "label": "Thinning runs (.csv)",
+          "path": "examples/figure-31-5/data/replicates.csv"
+        },
+        {
+          "label": "Study metadata (.json)",
+          "path": "examples/figure-31-5/data/experiment.json"
+        },
+        {
+          "label": "Full analysis (.py)",
+          "path": "examples/figure-31-5/reanalysis.py"
+        }
+      ],
+      "recompute": true,
+      "recompute_heading": "Reproduce the analysis",
+      "recompute_note": "Optional: install requirements-refit.txt and curl. A refit downloads the public UCI table and MIMIC-IV Demo, not the credentialed database. Default redraws use only the included data.",
+      "recompute_command_label": "Refit from public records",
+      "width": 1711,
+      "height": 819
     }
   ]
 }

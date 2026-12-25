@@ -1,0 +1,71 @@
+{
+  "figure": "31.5",
+  "neighbors": 15,
+  "pc_inputs": [
+    30,
+    15
+  ],
+  "code_dimension": 10,
+  "test_retention": "15 training neighbors. Reference: gamma=1 for encounters; unthinned for lab windows.",
+  "sources": [
+    "https://doi.org/10.24432/C5230J",
+    "https://doi.org/10.13026/dp1f-ex47"
+  ],
+  "licenses": [
+    "CC BY 4.0 (UCI)",
+    "ODbL 1.0 (MIMIC-IV demo, derived databases)"
+  ],
+  "displays": {
+    "diabetes": {
+      "PCA": {
+        "trustworthiness": 0.8190707986898463,
+        "care_neighbor_difference": 0.6242536776281613
+      },
+      "Diffusion": {
+        "trustworthiness": 0.7363033509700176,
+        "care_neighbor_difference": 0.6396966997058913
+      },
+      "UMAP": {
+        "trustworthiness": 0.9486708742756362,
+        "care_neighbor_difference": 0.5697956693776254
+      }
+    },
+    "mimic": {
+      "PCA": {
+        "trustworthiness": 0.8332708333333333,
+        "care_neighbor_difference": 0.18147802229157856
+      },
+      "Diffusion": {
+        "trustworthiness": 0.7931319444444445,
+        "care_neighbor_difference": 0.17968066002455482
+      },
+      "UMAP": {
+        "trustworthiness": 0.8884652777777777,
+        "care_neighbor_difference": 0.20308239578281664
+      }
+    }
+  },
+  "files_sha256": {
+    "replicates.csv": "3db779f81107746d0d3cd3864ea0c7fe43ac36d68ae52dc425bcfc3f16c104df",
+    "table_31_1.csv": "4020613947001220b31aa4fe562c2f5dcdb4a980f26a18deea9ddc9d3790643c",
+    "table_31_2.csv": "60931a7aa14cdb2804be0b40941a43a1109630cb7d0783a34abd4758f799fb6a",
+    "weights.csv": "e690d024d25c6b01da0d0ab88d7df2663f249c607d42ae761a29f3b488508bd6"
+  },
+  "external_download_required": false,
+  "files": {
+    "assets/figure-31-5.png": "a6bb17ec9d6032b943427ab341df9b70cb0b33d6347b061b239ce0c567b68b62",
+    "examples/figure-31-5/figure_31_5.py": "86d94a127310439f497dcf51356557fa40a7af762be23d065135efc0cfd16965",
+    "examples/figure-31-5/figure_31_5.ipynb": "1cb178c18e3e3765db42a954a9130f6fe3e6a9694b801d30c9618d82cc3ab0bd",
+    "examples/figure-31-5/reanalysis.py": "09e82bd73037b4e4555c758c7e9be48272bd8b5c6bd946e8c34d1e0cea674eeb",
+    "examples/figure-31-5/README.txt": "fc146d9fb454ba85d62c477ebc5d12d50741b1eba71defe90e1490963500c0b3",
+    "examples/figure-31-5/DATA_SOURCE.txt": "0817171478c0c3d420c7a3ba90dc6222f39fb6f65eb6c0991707a47f91b07d48",
+    "examples/figure-31-5/requirements.txt": "1ed6fe57a2c4c6b5752c236c66b9b450049e5c7ead34970ce230a2a04e38a677",
+    "examples/figure-31-5/requirements-refit.txt": "9d224c2b0b48e39a8d5872f983c3b6a745de5c507a4730e2e501ec71d1abda8e",
+    "examples/figure-31-5/data/experiment.json": "d730281dd95166ae27bbe6294eacfb8ffad4a86e7dc635071fb197754ccdbac6",
+    "examples/figure-31-5/data/table_31_1.csv": "4020613947001220b31aa4fe562c2f5dcdb4a980f26a18deea9ddc9d3790643c",
+    "examples/figure-31-5/data/table_31_2.csv": "60931a7aa14cdb2804be0b40941a43a1109630cb7d0783a34abd4758f799fb6a",
+    "examples/figure-31-5/ODbL.txt": "fa3b6710382eb2b225841ef0270ce2538b4a032d866a1833dd1dede971b1abb2",
+    "examples/figure-31-5/data/weights.csv": "e690d024d25c6b01da0d0ab88d7df2663f249c607d42ae761a29f3b488508bd6",
+    "examples/figure-31-5/data/replicates.csv": "3db779f81107746d0d3cd3864ea0c7fe43ac36d68ae52dc425bcfc3f16c104df"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "figure": "31.4",
+  "neighbors": 15,
+  "pc_inputs": [
+    30,
+    15
+  ],
+  "code_dimension": 10,
+  "test_retention": "15 training neighbors. Reference: gamma=1 for encounters; unthinned for lab windows.",
+  "sources": [
+    "https://doi.org/10.24432/C5230J",
+    "https://doi.org/10.13026/dp1f-ex47"
+  ],
+  "licenses": [
+    "CC BY 4.0 (UCI)",
+    "ODbL 1.0 (MIMIC-IV demo, derived databases)"
+  ],
+  "displays": {
+    "diabetes": {
+      "PCA": {
+        "trustworthiness": 0.8190707986898463,
+        "care_neighbor_difference": 0.6242536776281613
+      },
+      "Diffusion": {
+        "trustworthiness": 0.7363033509700176,
+        "care_neighbor_difference": 0.6396966997058913
+      },
+      "UMAP": {
+        "trustworthiness": 0.9486708742756362,
+        "care_neighbor_difference": 0.5697956693776254
+      }
+    },
+    "mimic": {
+      "PCA": {
+        "trustworthiness": 0.8332708333333333,
+        "care_neighbor_difference": 0.18147802229157856
+      },
+      "Diffusion": {
+        "trustworthiness": 0.7931319444444445,
+        "care_neighbor_difference": 0.17968066002455482
+      },
+      "UMAP": {
+        "trustworthiness": 0.8884652777777777,
+        "care_neighbor_difference": 0.20308239578281664
+      }
+    }
+  },
+  "files_sha256": {
+    "display.npz": "23999e15dc6f8c1e0f74b795e51773a258c9f0744b20212ce40940c83f49c700",
+    "replicates.csv": "3db779f81107746d0d3cd3864ea0c7fe43ac36d68ae52dc425bcfc3f16c104df",
+    "table_31_1.csv": "4020613947001220b31aa4fe562c2f5dcdb4a980f26a18deea9ddc9d3790643c",
+    "table_31_2.csv": "60931a7aa14cdb2804be0b40941a43a1109630cb7d0783a34abd4758f799fb6a",
+    "weights.csv": "e690d024d25c6b01da0d0ab88d7df2663f249c607d42ae761a29f3b488508bd6"
+  }
+}

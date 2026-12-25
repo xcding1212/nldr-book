@@ -1,0 +1,17 @@
+This example uses the following public sources.
+UCI Diabetes 130-US Hospitals for Years 1999-2008. Clore, Cios, DeShazo
+and Strack (2014), https://doi.org/10.24432/C5230J
+Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: encounter selection, feature blocks, maps and aggregate diagnostics.
+
+Contains information from the MIMIC-IV Clinical Database Demo, v2.2.
+Johnson, Bulgarelli, Pollard, Horng, Celi and Mark (2023).
+https://doi.org/10.13026/dp1f-ex47
+https://physionet.org/content/mimic-iv-demo/2.2/
+The original demo database and the derived MIMIC data here are made
+available under the Open Database License (ODbL) v1.0:
+https://opendatacommons.org/licenses/odbl/1-0/ (also see ODbL.txt).
+Changes: selection, relative times, window summaries, feature encodings,
+maps, controlled thinning and aggregate scores. The reanalysis script
+contains the transformations from the public databases. No credentialed
+MIMIC data are used. Neither source endorses this work. For teaching only.
